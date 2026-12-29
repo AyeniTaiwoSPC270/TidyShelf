@@ -1,5 +1,7 @@
 # Credits
 
+Tidyshelf is created by [Ayeni Taiwo](https://github.com/AyeniTaiwoSPC270).
+
 - **Theme wallpapers**: gradients drawn by the app from two colours. Original work, MIT.
 - **Cursor sets** (Midnight, Sunflower): original shapes made by `tools/make_cursors.py`. MIT.
 - **Desktop pet art**: original shapes drawn by the app. MIT.

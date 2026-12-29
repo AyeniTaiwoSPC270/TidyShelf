@@ -16,6 +16,13 @@ jobs:
           dotnet-version: 10.0.x
       - run: dotnet test
       - run: dotnet publish src/Tidyshelf.App -c Release -r win-x64 --self-contained -o publish
+      - name: Build installer
+        run: '& "${env:ProgramFiles(x86)}\NSIS\makensis.exe" installer\tidyshelf.nsi'
+        shell: pwsh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Tidyshelf-Setup
+          path: Tidyshelf-Setup.exe
       - uses: actions/upload-artifact@v4
         with:
           name: Tidyshelf-win-x64
@@ -27,4 +34,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           Compress-Archive -Path publish/* -DestinationPath Tidyshelf-win-x64.zip
-          gh release create $env:GITHUB_REF_NAME Tidyshelf-win-x64.zip --title $env:GITHUB_REF_NAME --generate-notes
+          gh release create $env:GITHUB_REF_NAME Tidyshelf-Setup.exe Tidyshelf-win-x64.zip --title $env:GITHUB_REF_NAME --generate-notes

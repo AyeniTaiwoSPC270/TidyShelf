@@ -50,6 +50,7 @@
   <data name="Tidyshelf is running. Right-click its tray icon for settings and more." xml:space="preserve"><value>Tidyshelf is running. Right-click its tray icon for settings and more.</value></data>
   <data name="These shortcuts are invalid or used by another program: {0}" xml:space="preserve"><value>These shortcuts are invalid or used by another program: {0}</value></data>
   <data name="Create box here" xml:space="preserve"><value>Create box here</value></data>
+  <data name="Open Tidyshelf" xml:space="preserve"><value>Open Tidyshelf</value></data>
   <data name="Show boxes and icons" xml:space="preserve"><value>Show boxes and icons</value></data>
   <data name="Hide boxes and icons" xml:space="preserve"><value>Hide boxes and icons</value></data>
   <data name="Boxes enabled" xml:space="preserve"><value>Boxes enabled</value></data>
@@ -89,6 +90,10 @@
   <data name='Delete the box "{0}"? The files in it are not touched.' xml:space="preserve"><value>Delete the box "{0}"? The files in it are not touched.</value></data>
   <data name="Roll up all" xml:space="preserve"><value>Roll up all</value></data>
   <data name="Roll out all" xml:space="preserve"><value>Roll out all</value></data>
+  <data name="Your desktop, put away." xml:space="preserve"><value>Your desktop, put away.</value></data>
+  <data name="Show or hide boxes" xml:space="preserve"><value>Show or hide boxes</value></data>
+  <data name="Quit Tidyshelf" xml:space="preserve"><value>Quit Tidyshelf</value></data>
+  <data name="Closing this window keeps Tidyshelf running. Find it again by its icon near the clock." xml:space="preserve"><value>Closing this window keeps Tidyshelf running. Find it again by its icon near the clock.</value></data>
   <data name="New Tidyshelf box" xml:space="preserve"><value>New Tidyshelf box</value></data>
   <data name="Sleep" xml:space="preserve"><value>Sleep</value></data>
   <data name="Restart" xml:space="preserve"><value>Restart</value></data>

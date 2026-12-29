@@ -100,6 +100,7 @@ internal static class SelfCheck
             }
             await Step("close settings", () => settings?.Close());
 
+            await Step("main window", host.ShowHome);
             await Step("search", host.ShowSearch);
             await Step("start launcher", host.ShowStart);
             await Step("private box", host.ShowPrivateBox);

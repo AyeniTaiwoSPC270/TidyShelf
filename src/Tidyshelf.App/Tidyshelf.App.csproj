@@ -6,6 +6,9 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
+    <ApplicationIcon>..\..\assets\tidyshelf.ico</ApplicationIcon>
+    <Product>Tidyshelf</Product>
+    <Version>0.2.0</Version>
     <TargetFramework>net10.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -21,6 +24,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="..\..\assets\logo.png" Link="logo.png" />
     <None Include="Cursors\**\*.cur" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 

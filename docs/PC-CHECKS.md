@@ -105,3 +105,9 @@ On your PC, you can first run `Tidyshelf.App.exe --self-check` and send back `se
 - [ ] Menus, Settings and dialogs are dark and readable; arrows in drop-down lists show properly.
 
 A layout saved by an earlier build keeps its old colours: press a finish button to get the glass look.
+
+## Installer and main window (tried only under Wine)
+
+- [ ] `Tidyshelf-Setup.exe` installs, and the logo shows on the shortcuts, tray and Apps list.
+- [ ] The main window opens from the shortcut and from the tray.
+- [ ] Uninstalling while the app runs closes it, restores desktop icons and taskbar, and keeps your data.

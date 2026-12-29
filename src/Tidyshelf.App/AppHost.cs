@@ -25,7 +25,7 @@ internal partial class AppHost
     {
         var loaded = store.Load();
         Boxes = new BoxManager(loaded.State, store);
-        _tray = new TrayIcon(BuildMenu, () => Run("settings"));
+        _tray = new TrayIcon(BuildMenu, ShowHome);
         Boxes.Notify += _tray.Notify;
 
         if (loaded.Source == LoadSource.Backup)
@@ -89,12 +89,30 @@ internal partial class AppHost
             _tray.Notify(L.F("These shortcuts are invalid or used by another program: {0}", string.Join(", ", failed)));
     }
 
+    private HomeWindow? _home;
+
+    public void ShowHome()
+    {
+        if (_home == null)
+        {
+            _home = new HomeWindow(this);
+            _home.Closed += (_, _) => _home = null;
+        }
+        _home.Show();
+        _home.WindowState = WindowState.Normal;
+        _home.Activate();
+    }
+
     public void Run(string command)
     {
         switch (command)
         {
             case "new-box": Boxes.CreateAtDefaultPlace(); break;
-            case "show": if (Boxes.QuickHidden) Boxes.SetQuickHidden(false); break;
+            case "show":
+                if (Boxes.QuickHidden) Boxes.SetQuickHidden(false);
+                ShowHome();
+                break;
+            case "quit": Application.Current.Shutdown(); break;
             default: RunFeature(command); break;
         }
     }
@@ -117,6 +135,7 @@ internal partial class AppHost
 
     private void BuildMenu(Forms.ToolStripItemCollection items)
     {
+        TrayIcon.Add(items, L.T("Open Tidyshelf"), ShowHome);
         TrayIcon.Add(items, Boxes.QuickHidden ? L.T("Show boxes and icons") : L.T("Hide boxes and icons"), () => Boxes.SetQuickHidden(!Boxes.QuickHidden));
         TrayIcon.Add(items, L.T("Boxes enabled"), () => Boxes.SetEnabled(!Boxes.Settings.BoxesEnabled), Boxes.Settings.BoxesEnabled);
         TrayIcon.Add(items, L.T("Organize now"), () => _tray.Notify(L.F("{0} item(s) sorted.", Boxes.Organize(ApplyScope.Unassigned))));

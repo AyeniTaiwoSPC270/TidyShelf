@@ -19,7 +19,7 @@ internal sealed class TrayIcon : IDisposable
         };
         _icon = new Forms.NotifyIcon
         {
-            Icon = System.Drawing.SystemIcons.Application,
+            Icon = System.Drawing.Icon.ExtractAssociatedIcon(Environment.ProcessPath!) ?? System.Drawing.SystemIcons.Application,
             Text = "Tidyshelf",
             ContextMenuStrip = menu,
             Visible = true,

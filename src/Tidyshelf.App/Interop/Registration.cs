@@ -13,7 +13,7 @@ internal static class Registration
     public static void StartWithWindows(bool on)
     {
         using var key = Registry.CurrentUser.CreateSubKey(Run);
-        if (on) key.SetValue("Tidyshelf", $"\"{Exe}\"");
+        if (on) key.SetValue("Tidyshelf", $"\"{Exe}\" --startup");
         else key.DeleteValue("Tidyshelf", false);
     }
 

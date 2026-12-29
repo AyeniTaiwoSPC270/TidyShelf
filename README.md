@@ -1,30 +1,94 @@
+<div align="center">
+
+<img src="assets/logo.png" width="112" alt="Tidyshelf logo">
+
 # Tidyshelf
 
-A free, open-source desktop organizer for Windows 10 and 11. No ads, accounts or telemetry.
+**Your desktop, put away.** A free, open-source desktop organizer for Windows 10 and 11.
 
-**Status: not yet tried on Windows.** The logic has automated tests; the screens have only been
-compiled. Work through [docs/PC-CHECKS.md](docs/PC-CHECKS.md) before relying on it.
-[What leaves your PC](docs/PRIVACY.md) · [Credits](CREDITS.md) · [Translating](docs/TRANSLATING.md)
+[![build](https://github.com/AyeniTaiwoSPC270/TidyShelf/actions/workflows/build.yml/badge.svg)](https://github.com/AyeniTaiwoSPC270/TidyShelf/actions/workflows/build.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6)
+![.NET](https://img.shields.io/badge/.NET-10-512BD4)
+
+<img src="docs/images/desktop.png" alt="Files sorted into glass boxes on a desktop, with clock and timer widgets" width="900">
+
+</div>
+
+> **Early version.** The logic has automated tests, but the app has **not yet been checked on a real
+> Windows PC**. The pictures here were taken running it under Wine on Linux, so icons and fonts look
+> different on Windows. [Help test it](CONTRIBUTING.md).
+
+## What it is for
+A desktop fills up with files and shortcuts until nothing can be found. Tidyshelf groups them into
+tidy glass boxes that sit on your desktop. Your files are never moved or deleted: a box only shows them.
+
+No ads. No account. No telemetry.
+
+## Features
+- **Boxes** you drag files into, rename, resize, roll up and join as tabs
+- **Pages** of boxes, and **folder portals** that show a folder live
+- **Sorting rules**, saved layouts and snapshots
+- **Quick hide**: double-click the desktop to clear it
+- **Search** for apps and files
+- **Widgets**: clock, calendar and reminders, notes, timer, weather
+- **Wallpapers**, themes, icon styles and taskbar looks
+- **Liquid glass** look with Clear, Frost and Night finishes
+- **Private box** that encrypts files with a password
+- Optional AI helper and desktop pet, which use **your own** API key
 
 ## Install
-1. Download `Tidyshelf-win-x64.zip` and unzip it into a folder you will keep.
-2. Run `Tidyshelf.App.exe`. It lives in the tray.
+1. Get `Tidyshelf-Setup.exe` from [Releases](https://github.com/AyeniTaiwoSPC270/TidyShelf/releases).
+   If there is no release yet, download it from the latest run under
+   [Actions](https://github.com/AyeniTaiwoSPC270/TidyShelf/actions) (you need to be signed in to GitHub),
+   or [build it yourself](#build-it-yourself).
+2. Run it. It installs for you only, with no administrator password, and adds Start menu and desktop shortcuts.
 
-The app is **not signed**, so Windows SmartScreen may say "Windows protected your PC".
+The app is **not signed**, so Windows may say "Windows protected your PC".
 Choose *More info* > *Run anyway* only if you got the file from a source you trust.
 
+## How to use it
+<img src="docs/images/main-window.png" alt="The Tidyshelf main window" width="460">
+
+1. Open **Tidyshelf**. You get the main window and your first box.
+2. **Drag files** from your desktop into the box.
+3. Press **New box** for another. Right-click a box to rename, delete or tab it.
+4. Drag a box by its title to move it. The arrow rolls it up.
+5. Close the main window when you are done. Tidyshelf keeps running by the clock.
+
+| Shortcut | Does |
+| --- | --- |
+| Double-click the desktop | Hide or show boxes and icons |
+| Hold `Alt` + `` ` `` | Bring boxes to the front |
+| `Alt` + `T` | Keep boxes in front, or send them back |
+| `Ctrl` + `Alt` + `Right` | Next page |
+| `Ctrl` + `Alt` + `Space` | Search |
+
+Everything else is in **Settings**:
+
+<img src="docs/images/settings.png" alt="The settings window" width="720">
+
 ## Uninstall
-1. In the tray menu turn off *Start with Windows*; in Settings > Quick actions turn off the
-   desktop right-click entry. Quit.
-2. Delete the program folder. Settings are in `%APPDATA%\Tidyshelf`; delete that too if you
-   want nothing left. **Export anything in the private box first** (it is stored there).
+Windows Settings > Apps > Tidyshelf > Uninstall. Your boxes, notes and private box stay in
+`%APPDATA%\Tidyshelf`. Export anything in the private box before deleting that folder.
 
 If desktop icons ever stay hidden, run `Tidyshelf.App.exe --restore-icons`.
 
-## Build
+## Build it yourself
+You need Windows and the [.NET 10 SDK](https://dotnet.microsoft.com/download). The installer also needs
+[NSIS](https://nsis.sourceforge.io/).
+
 ```
 dotnet test
-dotnet publish src/Tidyshelf.App -c Release -r win-x64 --self-contained
+dotnet publish src/Tidyshelf.App -c Release -r win-x64 --self-contained -o publish
+makensis installer/tidyshelf.nsi
 ```
 
-MIT licence.
+## More
+[Contributing](CONTRIBUTING.md) · [Privacy](docs/PRIVACY.md) · [Checks still to do](docs/PC-CHECKS.md) ·
+[Design](DESIGN.md) · [Translating](docs/TRANSLATING.md) · [Credits](CREDITS.md)
+
+## Credits
+Created by **[Ayeni Taiwo](https://github.com/AyeniTaiwoSPC270)**.
+
+Released under the [MIT licence](LICENSE).

@@ -49,11 +49,18 @@ public partial class App : Application
             return;
         }
 
-        var command = e.Args.Contains("--new-box") ? "new-box" : "show";
+        // "--startup" is how Windows starts it at sign-in: quietly. "--quit" is used by the uninstaller.
+        var command = e.Args.Contains("--new-box") ? "new-box" : e.Args.Contains("--quit") ? "quit" : "show";
         _instance = new SingleInstance();
         if (!_instance.IsFirst)
         {
             SingleInstance.Send(command);
+            Shutdown();
+            return;
+        }
+
+        if (command == "quit")
+        {
             Shutdown();
             return;
         }
@@ -70,6 +77,7 @@ public partial class App : Application
         };
         SessionEnding += (_, _) => _host.Shutdown();
         if (command == "new-box") _host.Run(command);
+        else if (!e.Args.Contains("--startup")) _host.ShowHome();
     }
 
     /// <summary>Keeps the details of a crash, so it can be reported.</summary>
