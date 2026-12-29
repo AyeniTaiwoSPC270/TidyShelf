@@ -6,5 +6,8 @@ internal partial class SettingsWindow
     {
         AddPage(L.T("Boxes"), BoxTab);
         AddPage(L.T("Appearance"), AppearanceTab);
+        AddPage(L.T("Organization"), OrganizationTab);
+        AddPage(L.T("Quick actions"), QuickActionsTab);
+        AddPage(L.T("Layout"), LayoutTab);
     }
 }

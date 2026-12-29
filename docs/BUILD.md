@@ -271,9 +271,9 @@ Every task's test cycle is: write the test, run `dotnet test` and see it fail, i
 
 ### Task 13: Settings: organization, quick actions, layout (PC check)
 **Files:** Create `OrganizationTab.xaml`, `QuickActionsTab.xaml`, `LayoutTab.xaml`.
-- [ ] Rules and custom types editor; apply to unassigned / all; notify on new icons; count badge and shortcut-returns options.
-- [ ] Hotkeys, hide/show options, click mode, draw-to-create; per-resolution positions and reset, avoid icons, line up, size to icons, Shift override; "Hide desktop icons while running".
-- [ ] With icons hidden, any unboxed item is shown in an automatic "Desktop" box so nothing disappears. Commit `feat: organization and layout settings`.
+- [x] Rules and custom types editor; apply to unassigned / all; notify on new icons; count badge and shortcut-returns options.
+- [x] Hotkeys, hide/show options, click mode, draw-to-create; per-resolution positions and reset, avoid icons, line up, size to icons, Shift override; "Hide desktop icons while running".
+- [x] With icons hidden, any unboxed item is shown in an automatic "Desktop" box so nothing disappears. Commit `feat: organization and layout settings`.
 
 ### Task 14: Settings: snapshots, and release (PC check)
 **Files:** Create `SnapshotTab.xaml`, `App/Snapshots/Thumbnail.cs`.

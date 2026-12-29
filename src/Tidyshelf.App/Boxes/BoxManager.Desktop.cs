@@ -10,13 +10,12 @@ public partial class BoxManager
 {
     private readonly List<FileSystemWatcher> _watchers = [];
     private DispatcherTimer? _debounce;
-    private Box? _desktopBox;
     private IReadOnlyList<ItemRef> _desktop = [];
 
     public event Action<string>? Notify;
 
     /// <summary>Holds unboxed icons while the real desktop icons are hidden. Not part of any page.</summary>
-    public Box? DesktopBox => Settings.HideDesktopIcons && !QuickHidden ? _desktopBox ??= new Box { Title = L.T("Desktop") } : null;
+    public Box? DesktopBox => Settings.HideDesktopIcons && !QuickHidden ? State.DesktopBox ??= new Box { Title = L.T("Desktop") } : null;
 
     private static string[] DesktopFolders =>
     [
