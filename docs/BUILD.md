@@ -245,10 +245,10 @@ Every task's test cycle is: write the test, run `dotnet test` and see it fail, i
 ### Task 9: Box windows (PC check)
 **Files:** Create `App/Boxes/BoxWindow.xaml(.cs)`, `BoxManager.cs`, `ShellIcons.cs`.
 **Consumes:** Tasks 2 to 7. **Produces:** `class BoxManager(AppState state, Store store) { void ShowPage(); Box Create(string title, Rect bounds); void SetAllRolledUp(bool v); void SetEnabled(bool v); }`
-- [ ] One window per box: title, icon grid with shell icons, move, resize, roll up, drag in, "Remove from box", greyed missing items, open on single/double click or Windows setting, new-item count.
-- [ ] Right-click menu: "Follow system" is the app's own Windows 11 style menu; "Classic" is the shell menu (`IContextMenu`).
-- [ ] Apply Task 7 on move, resize and display change (Shift skips snap and sizing).
-- [ ] PC check each bullet, including unplugging or resizing the display. Commit `feat: box windows`.
+- [x] One window per box: title, icon grid with shell icons, move, resize, roll up, drag in, "Remove from box", greyed missing items, open on single/double click or Windows setting, new-item count.
+- [x] Right-click menu: "Follow system" is the app's own Windows 11 style menu; "Classic" is the shell menu (`IContextMenu`).
+- [x] Apply Task 7 on move, resize and display change (Shift skips snap and sizing).
+- [x] PC check each bullet, including unplugging or resizing the display. Commit `feat: box windows`.
 
 ### Task 10: Tab mode and pages (PC check)
 **Files:** Modify `BoxWindow`, `BoxManager`.

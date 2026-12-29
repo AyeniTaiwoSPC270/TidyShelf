@@ -1,0 +1,297 @@
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Input;
+using System.Windows.Interop;
+using System.Windows.Media;
+using System.Windows.Media.Effects;
+using Tidyshelf.App.Interop;
+using Tidyshelf.Core.Geometry;
+using Tidyshelf.Core.Model;
+using Rect = Tidyshelf.Core.Model.Rect;
+
+namespace Tidyshelf.App.Boxes;
+
+/// <summary>One box, or one group of tabbed boxes, sitting on the desktop.</summary>
+internal partial class BoxWindow : Window
+{
+    private const string ItemFormat = "TidyshelfItem";
+    private const double CellWidth = 80, CellHeight = 86, TitleHeight = 28, Edge = 6;
+
+    private readonly BoxManager _manager;
+    private readonly List<Box> _boxes;
+    private readonly Border _chrome = new() { Padding = new Thickness(Edge) };
+    private readonly DockPanel _title = new() { Height = TitleHeight, LastChildFill = true };
+    private readonly WrapPanel _items = new() { ItemWidth = CellWidth, ItemHeight = CellHeight };
+    private readonly ScrollViewer _scroll = new() { VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
+    private readonly Thumb _grip = new() { Width = 14, Height = 14, Cursor = Cursors.SizeNWSE, Opacity = 0, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom };
+    private Box _active;
+
+    public BoxWindow(BoxManager manager, List<Box> boxes)
+    {
+        _manager = manager;
+        _boxes = boxes;
+        _active = boxes[0];
+
+        WindowStyle = WindowStyle.None;
+        AllowsTransparency = true;
+        Background = Brushes.Transparent;
+        ResizeMode = ResizeMode.NoResize;
+        ShowActivated = false;
+        ShowInTaskbar = false;
+        Title = "Tidyshelf box";
+        MinWidth = CellWidth + 2 * Edge + 8;
+
+        _scroll.Content = _items;
+        DockPanel.SetDock(_title, Dock.Top);
+        var body = new DockPanel();
+        body.Children.Add(_title);
+        body.Children.Add(_scroll);
+        _chrome.Child = body;
+        var root = new Grid();
+        root.Children.Add(_chrome);
+        root.Children.Add(_grip);
+        Content = root;
+
+        Apply(manager.BoundsFor(boxes[0]));
+
+        _title.MouseLeftButtonDown += OnTitleDown;
+        _title.MouseRightButtonUp += (_, e) => { ShowBoxMenu(); e.Handled = true; };
+        _grip.DragDelta += (_, e) =>
+        {
+            Width = Math.Max(MinWidth, Width + e.HorizontalChange);
+            if (!_active.RolledUp) Height = Math.Max(TitleHeight + CellHeight, Height + e.VerticalChange);
+        };
+        _grip.DragCompleted += (_, _) => Commit(resized: true);
+        MouseEnter += (_, _) => Fade(away: false);
+        MouseLeave += (_, _) => Fade(away: true);
+
+        AllowDrop = true;
+        DragOver += OnDragOver;
+        Drop += OnDrop;
+
+        DesktopHost.Attach(this);
+        SourceInitialized += (_, _) => ApplyGlass();
+        Render();
+    }
+
+    public Rect Bounds => new(Left, Top, Width, Height);
+
+    public bool ExcludedFromQuickAccess => _boxes.All(b => b.ExcludeFromQuickAccess);
+
+    private BoxStyle Style_ => _manager.Settings.Style;
+
+    private void Apply(Rect r)
+    {
+        Left = r.X;
+        Top = r.Y;
+        Width = r.W;
+        Height = _active.RolledUp ? TitleHeight + 2 * Edge : r.H;
+    }
+
+    public Rect SizeToItems(Rect r)
+    {
+        var chromeW = 2 * Edge + SystemParameters.VerticalScrollBarWidth;
+        var chromeH = 2 * Edge + TitleHeight;
+        var inner = Placement.SizeToCells(new Rect(r.X, r.Y, r.W - chromeW, r.H - chromeH), CellWidth, CellHeight);
+        return inner with { W = inner.W + chromeW, H = inner.H + chromeH };
+    }
+
+    private void Commit(bool resized)
+    {
+        var bounds = Bounds;
+        var key = BoxManager.ResolutionKey;
+        // While rolled up the window is short; keep the height it will roll out to.
+        if (_active.RolledUp) bounds = bounds with { H = _manager.BoundsFor(_active).H };
+        bounds = _manager.Arrange(this, bounds, resized);
+        foreach (var box in _boxes) box.BoundsByResolution[key] = bounds;
+        Apply(bounds);
+        _manager.Changed();
+    }
+
+    public void Render()
+    {
+        var style = Style_;
+        var color = (Color)ColorConverter.ConvertFromString(IsColor(style.Color) ? style.Color : "#1E2430");
+        color.A = (byte)Math.Clamp(style.Opacity * 255, 1, 255);
+        _chrome.Background = new SolidColorBrush(color);
+        _chrome.BorderBrush = new SolidColorBrush(Color.FromArgb(120, 255, 255, 255));
+        _chrome.BorderThickness = new Thickness(style.Border ? 1 : 0);
+        _chrome.CornerRadius = new CornerRadius(style.RoundedCorners ? 8 : 0);
+        Fade(away: !IsMouseOver);
+        RenderTitle();
+        RenderItems();
+        _scroll.Visibility = _active.RolledUp ? System.Windows.Visibility.Collapsed : System.Windows.Visibility.Visible;
+    }
+
+    private static bool IsColor(string text) =>
+        System.Text.RegularExpressions.Regex.IsMatch(text, "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$");
+
+    private void Fade(bool away)
+    {
+        var style = Style_;
+        _chrome.Opacity = away && style.FadeWhenAway ? Math.Max(0.05, style.AwayOpacity) : 1;
+        var mode = _boxes.Count > 1 ? style.TabTitles : style.Titles;
+        var shown = mode == TitleMode.Always || (mode == TitleMode.Hover && !away);
+        // A hidden title bar still takes the mouse, so the box can always be moved.
+        _title.Opacity = shown || _active.RolledUp ? 1 : 0.01;
+    }
+
+    private void ApplyGlass()
+    {
+        var handle = new WindowInteropHelper(this).Handle;
+        Composition.Set(handle, Style_.Glass ? Composition.Accent.Blur : Composition.Accent.Disabled);
+    }
+
+    private TextBlock Label(string text, double size) => new()
+    {
+        Text = text,
+        Foreground = Brushes.White,
+        FontSize = size,
+        FontFamily = new FontFamily(Style_.TitleFont),
+        TextTrimming = TextTrimming.CharacterEllipsis,
+        Effect = Style_.LabelShadows ? new DropShadowEffect { BlurRadius = 3, ShadowDepth = 1, Opacity = 0.9 } : null,
+    };
+
+    private void RenderItems()
+    {
+        _items.Children.Clear();
+        foreach (var item in _active.Items) _items.Children.Add(Tile(item));
+    }
+
+    private FrameworkElement Tile(ItemRef item)
+    {
+        var missing = _manager.Missing.Contains(item.Path);
+        var image = new Image
+        {
+            Width = 32, Height = 32, Stretch = Stretch.Uniform,
+            Source = ShellIcons.Get(item, Style_.ShortcutArrows, missing),
+        };
+        var name = Label(PathText.DisplayName(item.Path), 12);
+        name.TextWrapping = TextWrapping.Wrap;
+        name.TextAlignment = TextAlignment.Center;
+        name.MaxHeight = 34;
+        name.FontFamily = SystemFonts.IconFontFamily;
+
+        var tile = new StackPanel { Background = Brushes.Transparent, Opacity = missing ? 0.4 : 1 };
+        tile.Children.Add(Decorate(image));
+        tile.Children.Add(name);
+        tile.ToolTip = missing ? L.F("Missing: {0}", item.Path) : item.Path;
+
+        Point? down = null;
+        tile.MouseLeftButtonDown += (_, e) =>
+        {
+            down = e.GetPosition(this);
+            if (e.ClickCount == 2 && !SingleClick) Open(item);
+        };
+        tile.MouseLeftButtonUp += (_, _) =>
+        {
+            if (down != null && SingleClick) Open(item);
+            down = null;
+        };
+        tile.MouseMove += (_, e) =>
+        {
+            if (down is not { } start || e.LeftButton != MouseButtonState.Pressed) return;
+            var moved = e.GetPosition(this) - start;
+            if (Math.Abs(moved.X) < SystemParameters.MinimumHorizontalDragDistance && Math.Abs(moved.Y) < SystemParameters.MinimumVerticalDragDistance) return;
+            down = null;
+            // A private format, so dragging outside a box can never move or copy the file.
+            DragDrop.DoDragDrop(tile, new DataObject(ItemFormat, item.Path), DragDropEffects.Link);
+        };
+        tile.MouseRightButtonUp += (_, e) => { e.Handled = true; ShowItemMenu(tile, item); };
+        return tile;
+    }
+
+    private bool SingleClick => _manager.Settings.ClickMode == ClickMode.Single
+                                || (_manager.Settings.ClickMode == ClickMode.FollowSystem && Shell.SystemUsesSingleClick);
+
+    private void Open(ItemRef item)
+    {
+        if (_manager.Missing.Contains(item.Path)) { Ui.Error(L.F("Missing: {0}", item.Path)); return; }
+        Ui.Safe(() => Shell.Open(item.Path));
+    }
+
+    private void ShowItemMenu(FrameworkElement tile, ItemRef item)
+    {
+        void Remove()
+        {
+            _manager.State.Layout.Remove(item);
+            _manager.Changed();
+            _manager.ItemsChanged();
+        }
+
+        if (_manager.Settings.MenuStyle == MenuStyle.Classic && !_manager.Missing.Contains(item.Path))
+        {
+            Ui.Safe(() => ShellMenu.Show(this, item.Path, L.T("Remove from box"), Remove));
+            return;
+        }
+        var menu = new ContextMenu { PlacementTarget = tile };
+        AddEntry(menu.Items, L.T("Open"), () => Open(item));
+        AddEntry(menu.Items, L.T("Open file location"), () => System.Diagnostics.Process.Start("explorer.exe", $"/select,\"{item.Path}\""));
+        AddEntry(menu.Items, L.T("Remove from box"), Remove);
+        menu.IsOpen = true;
+    }
+
+    private static MenuItem AddEntry(ItemCollection items, string text, Action click, bool? check = null)
+    {
+        var entry = new MenuItem { Header = text, IsChecked = check == true };
+        entry.Click += (_, _) => Ui.Safe(click);
+        items.Add(entry);
+        return entry;
+    }
+
+    private void ShowBoxMenu()
+    {
+        var box = _active;
+        var menu = new ContextMenu();
+        if (box != _manager.DesktopBox)
+        {
+            AddEntry(menu.Items, L.T("Rename"), () =>
+            {
+                if (Ui.Prompt(L.T("Box name"), box.Title) is { Length: > 0 } name) { box.Title = name; _manager.Changed(); Render(); }
+            });
+            AddEntry(menu.Items, box.RolledUp ? L.T("Roll out") : L.T("Roll up"), () => ToggleRoll());
+            AddEntry(menu.Items, L.T("Exclude from quick hide"), () => { box.ExcludeFromQuickHide ^= true; _manager.Changed(); }, box.ExcludeFromQuickHide);
+            AddEntry(menu.Items, L.T("Exclude from quick access"), () => { box.ExcludeFromQuickAccess ^= true; _manager.Changed(); }, box.ExcludeFromQuickAccess);
+            AddTabEntries(menu.Items, box);
+            AddEntry(menu.Items, L.T("Delete box (files stay where they are)"), () =>
+            {
+                if (Ui.Confirm(L.F("Delete the box \"{0}\"? The files in it are not touched.", box.Title))) _manager.Delete(box);
+            });
+            menu.Items.Add(new Separator());
+        }
+        AddEntry(menu.Items, L.T("New box"), () => _manager.CreateAtDefaultPlace());
+        AddEntry(menu.Items, L.T("Roll up all"), () => _manager.SetAllRolledUp(true));
+        AddEntry(menu.Items, L.T("Roll out all"), () => _manager.SetAllRolledUp(false));
+        menu.IsOpen = true;
+    }
+
+    private void ToggleRoll()
+    {
+        var full = _manager.BoundsFor(_active) with { X = Left, Y = Top, W = Width };
+        _active.RolledUp ^= true;
+        foreach (var box in _boxes) box.RolledUp = _active.RolledUp;
+        Apply(full);
+        _manager.Changed();
+        Render();
+    }
+
+    private void OnDragOver(object sender, DragEventArgs e)
+    {
+        var accepts = e.Data.GetDataPresent(ItemFormat) || e.Data.GetDataPresent(DataFormats.FileDrop);
+        // Never answer "Move": the source would then delete the original file.
+        e.Effects = !accepts || _active == _manager.DesktopBox ? DragDropEffects.None
+            : e.AllowedEffects.HasFlag(DragDropEffects.Link) ? DragDropEffects.Link : DragDropEffects.Copy;
+        e.Handled = true;
+    }
+
+    private void OnDrop(object sender, DragEventArgs e)
+    {
+        OnDragOver(sender, e);
+        if (e.Effects == DragDropEffects.None) return;
+        var paths = e.Data.GetData(ItemFormat) is string one ? [one] : e.Data.GetData(DataFormats.FileDrop) as string[] ?? [];
+        foreach (var path in paths) _manager.State.Layout.Place(_active.Id, Core.Desktop.DesktopScanner.Describe(path));
+        _manager.Changed();
+        _manager.ItemsChanged();
+    }
+}
