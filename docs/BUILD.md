@@ -333,8 +333,8 @@ Same method as Stage 1. Logic goes in `Tidyshelf.Core` with tests; screens in `T
 - [x] Tests: JSON round trip; `Undo_restores_previous`. Six original themes. PC check.
 
 ### Task 24: Icon styles and mouse cursors
-- [ ] Original, two phone-like, circle and square backplates for icons **in boxes** (real desktop icons are not rewritten; say this in the app).
-- [ ] Cursor sets (original artwork or licensed): back up `HKCU\Control Panel\Cursors`, apply, restore. Tests for backup and restore against a fake registry. PC check.
+- [x] Original, two phone-like, circle and square backplates for icons **in boxes** (real desktop icons are not rewritten; say this in the app).
+- [x] Cursor sets (original artwork or licensed): back up `HKCU\Control Panel\Cursors`, apply, restore. Tests for backup and restore against a fake registry. PC check.
 
 ### Task 25: Taskbar styles (risky, off by default)
 - [ ] Transparent, blur and colour through undocumented window composition calls. Warn first, check the Windows build, restore on quit and after a crash. If unsupported, disable with a reason. PC check.
