@@ -1,6 +1,6 @@
 # Windows makeover: design
 
-Status: waiting for the owner's approval. Nothing here is built yet.
+Status: approved by the owner on 2026-12-29. The safety test (`tools/DockTest`) is built and waiting for a run on the owner's PC.
 
 **Why:** make Windows look less boring and more organised, as one polished product. No AI.
 
@@ -42,6 +42,10 @@ puts everything back, also after a crash. If it fails on the owner's PC, stop an
 ### 3. Quick preview and Now playing (0.6)
 - Space previews the selected file in a box: pictures, PDF, text, video. Space or Esc closes it.
 - Now playing shows title, cover and controls for whatever Windows reports as playing.
+
+### Glass look
+The owner says the present glass does not look like liquid glass and is sending pictures. The new look
+is settled from those before the dock is drawn, then used for the boxes, widgets and windows too.
 
 ## Left out
 Copies of other products' art, taskbar previews of open windows, app badges, more than one screen's dock.

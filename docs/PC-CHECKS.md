@@ -126,3 +126,13 @@ A layout saved by an earlier build keeps its old colours: press a finish button 
 - [ ] Wallpapers: "Use" changes the wallpaper, and "Restore previous wallpaper" brings yours back
 - [ ] The X on a widget appears when you point at it; dragging an empty part moves it
 - [ ] Menus from the tray icon are dark and readable
+
+## Dock safety test (tools/DockTest, not yet run on Windows)
+
+Under Wine the key was caught and the crash guard ran, but Wine has no real taskbar to hide.
+
+- [ ] The Windows taskbar goes away and stays away, and other windows get its space.
+- [ ] The Windows key alone is caught and the Windows Start menu does not open; Windows + E still works.
+- [ ] A maximised window stops above the dock.
+- [ ] Wi-Fi, sound and notification panels open while the taskbar is hidden.
+- [ ] After "Crash it", and after "Stop the test", the taskbar is back as it was.
