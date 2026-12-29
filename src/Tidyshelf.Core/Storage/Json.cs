@@ -20,7 +20,7 @@ public static class Json
         try
         {
             var state = JsonSerializer.Deserialize<AppState>(text, Options);
-            var complete = state is { Settings.Style: not null, Rules: not null, CustomTypes: not null, KnownDesktopItems: not null }
+            var complete = state is { Settings.Style: not null, Rules: not null, CustomTypes: not null, KnownDesktopItems: not null, Widgets: not null, Notes: not null, ClockZones: not null }
                            && state.Layout?.Pages is { Count: > 0 } pages
                            && pages.All(p => p?.Boxes != null && p.Boxes.All(b => b is { Items: not null, BoundsByResolution: not null }));
             return complete ? state : null;

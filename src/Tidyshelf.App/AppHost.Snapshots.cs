@@ -34,5 +34,6 @@ internal partial class AppHost
         TakeSnapshot(L.T("Before restore"), SnapshotType.Auto);
         Boxes.Replace(saved);
         RegisterHotkeys();
+        ShowWidgets();
     });
 }

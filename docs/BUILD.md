@@ -303,8 +303,8 @@ Same method as Stage 1. Logic goes in `Tidyshelf.Core` with tests; screens in `T
 
 ### Task 18: Widget host, clock and sticky notes
 - **Produces:** `interface IWidget { string Id; UserControl View; void Start(); void Stop(); }`; position and on/off saved in `AppState`.
-- [ ] Tests: widget settings survive save and load; note text survives restart.
-- [ ] Widgets use the box desktop host. Clock includes extra world time zones. PC check.
+- [x] Tests: widget settings survive save and load; note text survives restart.
+- [x] Widgets use the box desktop host. Clock includes extra world time zones. PC check.
 
 ### Task 19: Schedule and Pomodoro
 - **Produces:** `DateTime? Recurrence.Next(Event e, DateTime after)`; `PomodoroTimer(TimeProvider clock)` with Focus 25, Break 5.

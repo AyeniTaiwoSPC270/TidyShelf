@@ -44,7 +44,7 @@ internal partial class AppHost
         {
             // Explorer needs a moment to build its icon view again.
             var timer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
-            timer.Tick += (_, _) => { timer.Stop(); Boxes.ApplyIconVisibility(); Boxes.ShowPage(); };
+            timer.Tick += (_, _) => { timer.Stop(); Boxes.ApplyIconVisibility(); Boxes.ShowPage(); ShowWidgets(); };
             timer.Start();
         };
         SystemEvents.DisplaySettingsChanged += OnDisplayChanged;

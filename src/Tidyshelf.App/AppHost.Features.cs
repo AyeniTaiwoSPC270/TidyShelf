@@ -14,6 +14,7 @@ internal partial class AppHost
         foreach (var (name, kind) in ScreenshotKinds())
             TrayIcon.Add(shots.DropDownItems, name, () => TakeScreenshot(kind));
         items.Add(shots);
+        AddWidgetMenu(items);
         TrayIcon.Add(items, L.T("Settings"), ShowSettings);
     }
 

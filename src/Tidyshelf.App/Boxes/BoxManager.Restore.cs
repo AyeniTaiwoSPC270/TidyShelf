@@ -12,6 +12,9 @@ public partial class BoxManager
         State.CustomTypes = saved.CustomTypes;
         State.Settings = saved.Settings;
         State.DesktopBox = saved.DesktopBox;
+        State.Widgets = saved.Widgets;
+        State.Notes = saved.Notes;
+        State.ClockZones = saved.ClockZones;
         OnReplaced(saved);
         SaveNow();
         ApplyIconVisibility();
