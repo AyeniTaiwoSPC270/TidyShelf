@@ -369,7 +369,7 @@ Same method as Stage 1. Logic goes in `Tidyshelf.Core` with tests; screens in `T
 - [x] "Suggest boxes" from file types, locally, preview before applying.
 
 ### Task 32: Languages
-- [ ] All text in `.resx`; English complete; test that every key exists in each language file. Add others only with review by a speaker.
+- [x] All text in `.resx`; English complete; test that every key exists in each language file. Add others only with review by a speaker.
 
 ### Task 33: Release
 - [ ] Run every automated test and the whole PC-check list; measure idle CPU and memory; README, `CREDITS.md`, privacy note (what is sent, to whom). Ask before publishing.

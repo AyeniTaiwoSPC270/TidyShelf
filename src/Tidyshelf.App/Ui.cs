@@ -73,7 +73,7 @@ internal static class Ui
             or ArgumentException or System.ComponentModel.Win32Exception or System.Runtime.InteropServices.COMException
             or System.Security.Cryptography.CryptographicException or NotSupportedException)
         {
-            Error(e.Message);
+            Error(L.T(e.Message));
         }
     }
 

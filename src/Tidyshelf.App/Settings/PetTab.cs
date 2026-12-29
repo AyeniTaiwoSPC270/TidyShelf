@@ -31,7 +31,7 @@ internal partial class SettingsWindow
 
     private async Task MakePet()
     {
-        var dialog = new OpenFileDialog { Filter = "Photos|*.jpg;*.jpeg;*.png" };
+        var dialog = new OpenFileDialog { Filter = L.T("Photos") + "|*.jpg;*.jpeg;*.png" };
         if (dialog.ShowDialog() != true) return;
         if (!Ui.Confirm(L.F("Upload this photo to {0}?", Options.ImageBaseUrl))) return;
         try

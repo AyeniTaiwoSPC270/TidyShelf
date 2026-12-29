@@ -19,7 +19,7 @@ internal partial class SettingsWindow
         {
             var index = i;
             var rule = state.Rules[i];
-            var what = rule.EverythingElse ? L.T("Everything else") : string.Join(", ", rule.TypeNames);
+            var what = rule.EverythingElse ? L.T("Everything else") : string.Join(", ", rule.TypeNames.Select(L.T));
             if (!string.IsNullOrWhiteSpace(rule.NameContains)) what += " " + L.F("(name contains \"{0}\")", rule.NameContains);
             panel.Children.Add(Ui.Row(
                 new TextBlock { Text = $"{what} → {BoxName(rule.BoxId)}", Width = 390, TextTrimming = TextTrimming.CharacterEllipsis },
@@ -32,7 +32,7 @@ internal partial class SettingsWindow
         else
         {
             var target = new ComboBox { Width = 220, ItemsSource = boxes.Select(b => b.Title).ToList(), SelectedIndex = 0 };
-            var checks = types.Select(t => new CheckBox { Content = t.Name, Margin = new Thickness(0, 0, 12, 4) }).ToList();
+            var checks = types.Select(t => new CheckBox { Content = L.T(t.Name), Margin = new Thickness(0, 0, 12, 4) }).ToList();
             var wrap = new WrapPanel();
             foreach (var check in checks) wrap.Children.Add(check);
             var contains = new TextBox { Width = 220 };

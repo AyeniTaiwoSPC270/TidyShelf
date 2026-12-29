@@ -61,7 +61,7 @@ internal partial class SettingsWindow
             Ui.Row(
                 Ui.Button(L.T("Add files"), () =>
                 {
-                    var dialog = new OpenFileDialog { Multiselect = true, Filter = "Pictures and videos|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.mp4;*.wmv;*.m4v;*.mov" };
+                    var dialog = new OpenFileDialog { Multiselect = true, Filter = L.T("Pictures and videos") + "|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.mp4;*.wmv;*.m4v;*.mov" };
                     if (dialog.ShowDialog() == true) foreach (var file in dialog.FileNames) Add(file);
                 }),
                 Ui.Button(L.T("Add folder"), () => { var dialog = new OpenFolderDialog(); if (dialog.ShowDialog() == true) Add(dialog.FolderName); }),
@@ -79,7 +79,7 @@ internal partial class SettingsWindow
             Ui.Check(L.T("Loop videos"), loop, v => loop = v),
             Ui.Button(L.T("Choose file and create"), () =>
             {
-                var dialog = new OpenFileDialog { Filter = "Pictures and videos|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.mp4;*.wmv;*.m4v;*.mov" };
+                var dialog = new OpenFileDialog { Filter = L.T("Pictures and videos") + "|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.mp4;*.wmv;*.m4v;*.mov" };
                 if (dialog.ShowDialog() != true) return;
                 _host.CreateWallpaper(dialog.FileName, focusX, focusY, loop);
                 Reload();
