@@ -1,0 +1,30 @@
+name: build
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet test
+      - run: dotnet publish src/Tidyshelf.App -c Release -r win-x64 --self-contained -o publish
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Tidyshelf-win-x64
+          path: publish
+      - name: Attach zip to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          Compress-Archive -Path publish/* -DestinationPath Tidyshelf-win-x64.zip
+          gh release create $env:GITHUB_REF_NAME Tidyshelf-win-x64.zip --title $env:GITHUB_REF_NAME --generate-notes

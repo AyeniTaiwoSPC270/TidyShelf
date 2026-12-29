@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- Lets the Windows app be compiled and published from Linux as well. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+</Project>
