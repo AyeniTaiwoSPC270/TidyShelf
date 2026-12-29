@@ -119,6 +119,7 @@ internal partial class BoxWindow : Window
         _chrome.BorderThickness = new Thickness(style.Border ? 1 : 0);
         _chrome.CornerRadius = new CornerRadius(style.RoundedCorners ? 8 : 0);
         Fade(away: !IsMouseOver);
+        ApplyGlass();
         RenderTitle();
         RenderItems();
         _scroll.Visibility = _active.RolledUp ? System.Windows.Visibility.Collapsed : System.Windows.Visibility.Visible;
@@ -140,6 +141,7 @@ internal partial class BoxWindow : Window
     private void ApplyGlass()
     {
         var handle = new WindowInteropHelper(this).Handle;
+        if (handle == IntPtr.Zero) return;
         Composition.Set(handle, Style_.Glass ? Composition.Accent.Blur : Composition.Accent.Disabled);
     }
 

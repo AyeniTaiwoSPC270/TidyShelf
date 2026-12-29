@@ -267,7 +267,7 @@ Every task's test cycle is: write the test, run `dotnet test` and see it fail, i
 
 ### Task 12: Settings window: boxes and appearance (PC check)
 **Files:** Create `App/Settings/SettingsWindow.xaml`, `BoxTab.xaml`, `AppearanceTab.xaml`.
-- [ ] Enable boxes, add box; colour, transparency, cursor-away transparency, title font, titles always/hover/never and in tabs, borders, rounded corners, glass effect, shortcut arrows, label shadows, menu style. Changes apply live. Commit `feat: appearance settings`.
+- [x] Enable boxes, add box; colour, transparency, cursor-away transparency, title font, titles always/hover/never and in tabs, borders, rounded corners, glass effect, shortcut arrows, label shadows, menu style. Changes apply live. Commit `feat: appearance settings`.
 
 ### Task 13: Settings: organization, quick actions, layout (PC check)
 **Files:** Create `OrganizationTab.xaml`, `QuickActionsTab.xaml`, `LayoutTab.xaml`.

@@ -90,10 +90,10 @@ public sealed class DesktopClicks : IDisposable
     private static bool IsDesktop(Point point)
     {
         var window = WindowFromPoint(point);
-        return ClassOf(window) is "Progman" or "WorkerW" or "SHELLDLL_DefView" or "SysListView32"
-               && (ClassOf(window) != "SysListView32" || Native.FindWindowEx(DesktopHost.FindDesktop(), IntPtr.Zero, "SHELLDLL_DefView", null) is var view
-                   && Native.FindWindowEx(view, window, "SysListView32", null) == IntPtr.Zero
-                   && Native.FindWindowEx(view, IntPtr.Zero, "SysListView32", null) == window);
+        if (ClassOf(window) is "Progman" or "WorkerW" or "SHELLDLL_DefView") return true;
+        // Other programs use SysListView32 too, so it must be the desktop's own.
+        var view = Native.FindWindowEx(DesktopHost.FindDesktop(), IntPtr.Zero, "SHELLDLL_DefView", null);
+        return view != IntPtr.Zero && window == Native.FindWindowEx(view, IntPtr.Zero, "SysListView32", null);
     }
 
     /// <summary>A click on an icon selects it, so a selection means the desktop there was not empty.</summary>
