@@ -1,6 +1,6 @@
 # Windows makeover: design
 
-Status: approved by the owner on 2026-12-29. Step 1 is built (0.5.0) and waiting for a run on the owner's PC. The safety test became part of it: a 45 second question and a crash guard.
+Status: approved by the owner on 2026-12-29. All steps are built (0.7.0). The dock runs on the owner's PC. The safety test became part of it: a 45 second question and a crash guard.
 
 **Why:** make Windows look less boring and more organised, as one polished product. No AI.
 
@@ -34,12 +34,12 @@ puts everything back, also after a crash. If it fails on the owner's PC, stop an
 - Both are off until switched on. Quitting, uninstalling or a crash brings the Windows bar back.
 - The old taskbar colours and the separate launcher styles are removed.
 
-### 2. Scenes and Modes (0.6)
+### 2. Scenes and Modes (built, 0.7)
 - A Scene sets wallpaper, boxes, dock, Start, widgets' glass and cursor together, with undo.
 - A Mode (School, Work, Gaming, or your own) has its own boxes, widgets and Scene.
   Switch from the dock or a shortcut. The present desktop becomes the first Mode.
 
-### 3. Quick preview and Now playing (0.7)
+### 3. Quick preview and Now playing (built, 0.7)
 - Space previews the selected file in a box: pictures, PDF, text, video. Space or Esc closes it.
 - Now playing shows title, cover and controls for whatever Windows reports as playing.
 

@@ -38,13 +38,16 @@ internal static class SelfCheck
 
         async Task Step(string name, Action action)
         {
+            var began = System.Diagnostics.Stopwatch.GetTimestamp();
             try
             {
                 action();
                 // Let windows lay out and draw before judging.
                 await app.Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ApplicationIdle);
                 await Task.Delay(300);
-                report.AppendLine("ok   " + name);
+                // Every step waits 0.3 seconds. One that takes much longer kept the interface waiting.
+                var took = System.Diagnostics.Stopwatch.GetElapsedTime(began).TotalSeconds;
+                report.AppendLine("ok   " + name + (took > 1 ? $" (slow: {took:0.0} s)" : ""));
             }
             catch (Exception e)
             {

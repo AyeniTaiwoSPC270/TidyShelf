@@ -1,9 +1,9 @@
 # PC checks
 
-**Almost nothing here has been performed.** The app was built and tested on Linux, where its Windows
-screens cannot run. Version 0.2.0 was tried once on a Windows 11 PC: it installed, opened, showed its
-tray icon, and a box appeared and worked. Version 0.3.0 changed every screen and has not been tried on
-Windows. Tick a box only after you have seen it work on your PC.
+**Most of this has not been performed by a person.** The app is built on Linux. Each build is also opened on a real
+Windows Server, which checks by itself: the dock and taskbar, the Windows key, resizing and raising a box, scenes and
+modes with undo, Quick preview, and Now playing. On the owner's Windows 11 PC, version 0.5.1 showed boxes, widgets and
+the dock with the Windows taskbar hidden. Tick a box only after you have seen it work on your PC.
 
 Everything is in the main window: open Tidyshelf, or double-click the tray icon.
 
@@ -155,3 +155,15 @@ restore command and the crash guard. Wine has no real taskbar to hide and no lay
 - [ ] It still plays with desktop icons hidden (Windows 11 24H2 had trouble with this) and after a restart
 - [ ] Your own videos show a small picture in the gallery
 - [ ] A video Windows cannot play gives a message, and the normal wallpaper stays
+
+## 0.7: scenes, modes, previews and music
+- [ ] Scenes: each one changes the wallpaper, boxes, dock and widgets; Lilac and Dawn also change the mouse pointer
+- [ ] Undo scene brings back the old wallpaper, also a live one, and the old pointer
+- [ ] Save my look as a scene, choose another, and go back to it
+- [ ] With two screens, both get their wallpaper back
+- [ ] Modes: add School, move a box, switch back and forth: each mode keeps its own places
+- [ ] Switch modes from the dock, the tray icon and Ctrl+Alt+M
+- [ ] A file saved to the desktop in one mode is sorted after switching to another
+- [ ] Quick preview: photo (also one taken with the phone upright), PDF, text, video with sound, song, Word file, folder
+- [ ] Space, Esc and the arrow keys work in a preview, and the box has the keyboard again afterwards
+- [ ] Now playing: Spotify, YouTube in a browser: title, picture, pause, next and previous

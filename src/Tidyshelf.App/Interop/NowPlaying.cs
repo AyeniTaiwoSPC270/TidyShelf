@@ -8,7 +8,8 @@ internal sealed class NowPlaying
 {
     public sealed record Song(string Title, string Artist, bool Runs, bool HasPrevious, bool HasNext, BitmapSource? Cover);
 
-    private GlobalSystemMediaTransportControlsSessionManager? _manager;
+    // One for all widgets. Asking for it can take long, so that happens once.
+    private static readonly Lazy<Task<GlobalSystemMediaTransportControlsSessionManager?>> Manager = new(() => Task.Run(Request));
     private GlobalSystemMediaTransportControlsSession? _session;
     private (string App, string Title, string Artist) _known;
     private BitmapSource? _cover;
@@ -17,21 +18,30 @@ internal sealed class NowPlaying
     /// <summary>False where Windows does not offer this.</summary>
     public bool Available { get; private set; } = true;
 
+    private static async Task<GlobalSystemMediaTransportControlsSessionManager?> Request()
+    {
+        try { return await GlobalSystemMediaTransportControlsSessionManager.RequestAsync(); }
+        // Missing on some editions, and it says so in more than one way.
+        catch (Exception e) when (e is not OutOfMemoryException) { return null; }
+    }
+
     /// <returns>Null when nothing is playing or paused.</returns>
     public async Task<Song?> Read()
     {
         if (!Available) return null;
-        try
-        {
-            _manager ??= await GlobalSystemMediaTransportControlsSessionManager.RequestAsync();
-        }
-        // Missing on some editions, and it says so in more than one way.
-        catch (Exception e) when (e is not OutOfMemoryException) { Available = false; return null; }
+        if (await Manager.Value is { } manager) return await Task.Run(() => Read(manager));
+        Available = false;
+        return null;
+    }
+
+    /// <summary>Away from the interface thread, because every question goes to another program that may be slow to answer.</summary>
+    private async Task<Song?> Read(GlobalSystemMediaTransportControlsSessionManager manager)
+    {
         try
         {
             // The one Windows would control with the media keys, unless only another one is really playing.
-            var all = _manager.GetSessions();
-            _session = _manager.GetCurrentSession();
+            var all = manager.GetSessions();
+            _session = manager.GetCurrentSession();
             if (_session == null || !Runs(_session)) _session = all.FirstOrDefault(Runs) ?? _session;
             if (_session == null) return null;
             var about = await _session.TryGetMediaPropertiesAsync();
@@ -76,7 +86,8 @@ internal sealed class NowPlaying
     private async Task Ask(Func<GlobalSystemMediaTransportControlsSession, Windows.Foundation.IAsyncOperation<bool>> what)
     {
         if (_session == null) return;
-        try { await what(_session); }
+        var session = _session;
+        try { await Task.Run(async () => await what(session)); }
         catch (Exception e) when (e is not OutOfMemoryException) { }
     }
 }

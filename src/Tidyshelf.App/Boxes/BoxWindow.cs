@@ -26,7 +26,7 @@ internal partial class BoxWindow : Window
     private readonly Grid _title = new() { Height = TitleHeight };
     private readonly List<UIElement> _tools = [];
     private readonly WrapPanel _items = new() { ItemWidth = CellWidth, ItemHeight = CellHeight };
-    private readonly ScrollViewer _scroll = new() { VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
+    private readonly ScrollViewer _scroll = new() { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Focusable = false }; // It would take the keyboard at every click.
     private Box _active;
     private bool _whiteText = true;
 

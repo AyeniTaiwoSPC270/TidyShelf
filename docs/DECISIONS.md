@@ -104,3 +104,20 @@ Choices made where `BUILD.md` was silent or could not be followed as written.
   round corner. A small mark now shows in the corner under the pointer.
 - **Raised boxes leave the desktop for that moment.** Windows keeps windows that belong to the desktop below all
   other programs, so holding Alt+` did nothing on a real PC. They go back to the desktop when lowered.
+
+## Scenes, Modes, Quick preview and Now playing (0.7.0)
+
+- **Scenes replace the old themes.** They were the same idea with less in it. A ready-made scene only brings colours,
+  so icon shapes and title settings stay as chosen. A saved scene brings back the whole box style.
+- **The glass of the dock, Start and widgets takes a scene's colour.** Without a scene it keeps taking its colour from
+  the wallpaper.
+- **A new mode is a copy of the present desktop**, not an empty one, so nothing seems to be lost. Boxes, sorting rules,
+  widgets, hidden icons and the look belong to a mode. Notes, reminders, the dock's apps and all options are shared.
+- **A file that arrives while another mode is on** is sorted when you next switch, by the rules of that mode.
+- **With only one mode left there are no modes**, and the dock hides its button.
+- **An old snapshot does not delete modes.** It goes into the mode in use.
+- **Quick preview never runs anything.** Web pages and scripts are shown as text. Windows draws PDF pages (the first 40).
+  Office files show the picture File Explorer has for them, or their icon.
+- **Space needs a click on the box first**, because the keyboard belongs to the window in front.
+- **Now playing asks Windows, not the music app.** It works for whatever Windows shows on its own media controls, and
+  sends nothing anywhere.
