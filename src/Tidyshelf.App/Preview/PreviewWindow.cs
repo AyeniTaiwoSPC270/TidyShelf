@@ -24,6 +24,9 @@ internal sealed class PreviewWindow : GlassWindow
     private Action? _stop;
     private int _at, _turn;
 
+    /// <summary>True once Windows has drawn a PDF for this program.</summary>
+    public static bool UsedPdf { get; private set; }
+
     /// <summary>What is on show, for the self-check.</summary>
     public string Showing { get; private set; } = "";
 
@@ -243,6 +246,7 @@ internal sealed class PreviewWindow : GlassWindow
     private async Task<UIElement> Pages(string path, int turn)
     {
         var file = await Windows.Storage.StorageFile.GetFileFromPathAsync(path);
+        UsedPdf = true;
         var document = await Windows.Data.Pdf.PdfDocument.LoadFromFileAsync(file);
         var pages = new StackPanel { Margin = new Thickness(0, 10, 0, 10) };
         async Task Draw(uint number)

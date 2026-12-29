@@ -7,6 +7,8 @@ namespace Tidyshelf.App;
 
 public partial class App : Application
 {
+    [System.Runtime.InteropServices.DllImport("kernel32.dll")] private static extern bool TerminateProcess(IntPtr process, uint exitCode);
+
     private AppHost? _host;
     private SingleInstance? _instance;
 
@@ -129,5 +131,8 @@ public partial class App : Application
         _host?.Shutdown();
         _instance?.Dispose();
         base.OnExit(e);
+        // Windows' own PDF part takes its graphics down while the program is unloading, and can crash there.
+        // Everything is saved and put back by now, so the program ends without that.
+        if (Previews.PreviewWindow.UsedPdf) TerminateProcess(new IntPtr(-1), (uint)e.ApplicationExitCode);
     }
 }

@@ -121,3 +121,6 @@ Choices made where `BUILD.md` was silent or could not be followed as written.
 - **Space needs a click on the box first**, because the keyboard belongs to the window in front.
 - **Now playing asks Windows, not the music app.** It works for whatever Windows shows on its own media controls, and
   sends nothing anywhere.
+- **After a PDF was shown, the app ends itself at the very end of quitting.** `Windows.Data.Pdf` destroys its graphics
+  device while the process unloads, which crashed (c000000d) on the build server. A dump showed it. Everything is saved
+  and the taskbar is back before that point.
