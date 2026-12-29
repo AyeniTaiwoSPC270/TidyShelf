@@ -199,10 +199,10 @@ internal static class SelfCheck
                 await Task.Delay(200);
                 var at = System.Windows.Forms.Cursor.Position;
                 var under = WindowFromPoint(at);
-                Native.GetWindowThreadProcessId(under, out var owner);
-                report.AppendLine($"note: mouse at {at.X},{at.Y} over {Native.ClassOf(under)} of {System.Diagnostics.Process.GetProcessById(owner).ProcessName}"
-                    + $", the box itself: {under == new System.Windows.Interop.WindowInteropHelper(box).Handle}, part {System.Windows.Input.Mouse.DirectlyOver?.GetType().Name}, held by {System.Windows.Input.Mouse.Captured?.GetType().Name}, box {box.Bounds}");
+                var top = System.Windows.Interop.HwndSource.FromHwnd(under)?.RootVisual;
+                report.AppendLine($"note: mouse at {at.X},{at.Y} over {(top == box ? "the box" : $"{top?.GetType().Name ?? Native.ClassOf(under)} \"{(top as Window)?.Title}\"")}, part {System.Windows.Input.Mouse.DirectlyOver?.GetType().Name ?? "none"}, box {box.Bounds}");
             }
+            foreach (Window w in app.Windows) report.AppendLine($"note: window {w.GetType().Name} \"{w.Title}\" {w.Left:0},{w.Top:0} {w.ActualWidth:0}x{w.ActualHeight:0} {(w.IsVisible ? "visible" : "hidden")}{(w.Topmost ? ", on top" : "")}");
             await Expect("REAL box is larger", () => box.Bounds.W > before.W + 30 && box.Bounds.H > before.H + 30, 2);
             report.AppendLine($"note: box was {before.W:0} x {before.H:0}, now {box.Bounds.W:0} x {box.Bounds.H:0}");
 
