@@ -32,12 +32,11 @@ No ads. No account. No telemetry.
 - **Sorting rules**, saved layouts and snapshots
 - **Quick hide**: double-click the desktop to clear it
 - **Search** for apps and files
-- **Widgets**: clock, schedule and reminders, sticky notes, focus timer, weather, quick tools, AI bar
+- **Widgets**: clock, schedule and reminders, sticky notes, focus timer, weather, quick tools
 - **Wallpapers**: 12 original ones, plus your own pictures and videos
 - Themes, icon styles and taskbar looks
 - **Liquid glass** look with Clear, Frost and Night finishes
 - **Private box** that encrypts files with a password
-- Optional AI helper and desktop pet, which use **your own** API key
 
 ## Install
 1. Get `Tidyshelf-Setup.exe` from [Releases](https://github.com/AyeniTaiwoSPC270/TidyShelf/releases).

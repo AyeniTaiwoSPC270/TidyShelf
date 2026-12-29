@@ -35,44 +35,6 @@ internal partial class AppHost
         _private.Activate();
     });
 
-    private Ai.AiWindow? _ai;
-
-    public void ShowAi() => ShowAi(null, null);
-
-    public void ShowAi(Core.Ai.AiMode? mode, string? text) => Ui.Safe(() =>
-    {
-        if (_ai == null)
-        {
-            _ai = new Ai.AiWindow(Boxes.Settings, Boxes.Changed);
-            _ai.Closed += (_, _) => _ai = null;
-            _ai.Show();
-        }
-        _ai.Prepare(mode, text);
-        _ai.Activate();
-    });
-
-    private Pet.PetWindow? _pet;
-
-    public void ShowPet() => Ui.Safe(() =>
-    {
-        _pet?.Close();
-        _pet = null;
-        if (!Boxes.Settings.PetEnabled) return;
-        _pet = new Pet.PetWindow(Boxes.Settings, action =>
-        {
-            switch (action)
-            {
-                case Core.Pet.PetAction.Search: ShowSearch(); break;
-                case Core.Pet.PetAction.NewNote:
-                    Boxes.State.Notes.Add(new Core.Model.StickyNote());
-                    SetWidget("notes", true);
-                    break;
-                default: Pomodoro.Start(); SetWidget("pomodoro", true); break;
-            }
-        });
-        _pet.Show();
-    });
-
     public void ApplyTheme(Theme theme) => Ui.Safe(() =>
     {
         StopLiveWallpaper();

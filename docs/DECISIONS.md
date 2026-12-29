@@ -44,7 +44,6 @@ Choices made where `BUILD.md` was silent or could not be followed as written.
 - **Tidy hides the real icons**, or every icon would show twice. Windows hides the Recycle Bin with
   them, so a Recycle Bin entry goes in the Programs box. Quitting brings the real icons back.
 - **The Desktop box** (unboxed items, while icons are hidden) shows only when it has something in it.
-- **AI bar** opens the AI window with your text filled in. Nothing is sent until you press Send there.
 - **Five themes** use the new wallpapers; Graphite is still two colours drawn by the app.
 
 ## Sharpness and black corners (0.3.1)
@@ -55,3 +54,9 @@ Choices made where `BUILD.md` was silent or could not be followed as written.
   the middle of a large picture are fetched at their normal size instead.
 - **A shortcut without a usable icon** (Store apps, mostly) shows the icon of what it opens.
 - **Label shadows** are a separate layer, because an effect on text blurs the letters.
+
+## AI and pet removed (after 0.3.1)
+
+- The owner does not want AI in Tidyshelf. The AI page, bar and tools, pet chat and pet-from-photo are gone.
+- The owner then asked for the desktop pet to go as well.
+- **Saved AI keys are deleted** the next time the app starts, because nothing can use them.

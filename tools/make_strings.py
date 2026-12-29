@@ -11,7 +11,7 @@ for path in sorted(glob.glob('src/Tidyshelf.Core/**/*.cs', recursive=True)):
     if '/obj/' not in path.replace('\\', '/'):
         text = open(path, encoding='utf-8-sig').read()
         keys += re.findall(r'Exception\("([^"]+)"\)', text)
-        if path.endswith(('Weather.cs', 'TaskbarSupport.cs', 'OpenAiClient.cs', 'PetActions.cs', 'ItemTypes.cs')):
+        if path.endswith(('Weather.cs', 'TaskbarSupport.cs', 'ItemTypes.cs')):
             keys += [s for s in re.findall(r'"([A-Z][^"{}$|]*)"', text) if ' ' in s or s.isalpha()]
 
 header = '''<?xml version="1.0" encoding="utf-8"?>

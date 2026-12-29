@@ -62,16 +62,6 @@ public class Settings
     public string StartMenuKey { get; set; } = "";
     public List<string> Pinned { get; set; } = [];
 
-    public string AiBaseUrl { get; set; } = "https://api.openai.com/v1";
-    public string AiModel { get; set; } = "";
-    public string TranslateTo { get; set; } = "English";
-
-    public bool PetEnabled { get; set; }
-    public string PetPersonality { get; set; } = "cheerful and helpful";
-    public string? PetPicture { get; set; }
-    public string ImageBaseUrl { get; set; } = "";
-    public string ImageModel { get; set; } = "";
-
     public bool AvoidIcons { get; set; }
     public List<string> SearchFolders { get; set; } = [];
     public bool SnapWhenMoving { get; set; } = true;

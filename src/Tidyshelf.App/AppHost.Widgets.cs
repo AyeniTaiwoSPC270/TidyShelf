@@ -18,7 +18,8 @@ internal partial class AppHost
         Widgets = CreateWidgets().ToList();
         ShowWidgets();
         StartLiveWallpaper();
-        ShowPet();
+        // Keys saved for the AI tools of 0.3.1 and earlier. Nothing can use them any more.
+        Ui.Safe(() => { foreach (var old in new[] { "ai.key", "image.key" }) File.Delete(Path.Combine(App.DataFolder, old)); });
         // A crash may have left the taskbar styled: put it back before applying the setting.
         Taskbar.Restore();
         ApplyTaskbar();
@@ -75,7 +76,6 @@ internal partial class AppHost
         yield return new ScheduleWidget(Boxes.State, Boxes.Changed);
         yield return new PomodoroWidget(Pomodoro);
         yield return new WeatherWidget(Boxes.State, Boxes.Changed);
-        yield return new AiBarWidget((mode, text) => ShowAi(mode, text));
         yield return new QuickToolsWidget(QuickTools);
     }
 
@@ -117,7 +117,6 @@ internal partial class AppHost
         _minute.Stop();
         _live?.Dispose();
         _private?.Close();
-        _pet?.Close();
         Taskbar.Restore();
         foreach (var window in _widgetWindows.Values) window.Close();
         _widgetWindows.Clear();

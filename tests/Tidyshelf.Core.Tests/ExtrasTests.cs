@@ -45,7 +45,7 @@ public class ExtrasTests
             PortalPath = @"C:\Users\ada\Pictures",
         });
         state.Notes.Add(new StickyNote { Text = "diary" });
-        state.Settings.PetPicture = @"C:\Users\ada\pet.png";
+        state.Settings.SearchFolders = [@"C:\Users\ada\Documents"];
 
         var file = LayoutTransfer.Export(state, @"C:\Users\ada");
         Assert.DoesNotContain("ada", file);

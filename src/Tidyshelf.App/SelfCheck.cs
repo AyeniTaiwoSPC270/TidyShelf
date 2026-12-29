@@ -104,8 +104,6 @@ internal static class SelfCheck
             await Step("search", host.ShowSearch);
             await Step("start launcher", host.ShowStart);
             await Step("private box", host.ShowPrivateBox);
-            await Step("AI tools", host.ShowAi);
-            await Step("pet", () => { boxes.Settings.PetEnabled = true; host.ShowPet(); });
             await Step("quit", host.Shutdown);
         }
 

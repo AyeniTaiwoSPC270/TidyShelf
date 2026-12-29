@@ -36,7 +36,6 @@ internal partial class SettingsWindow : GlassWindow
             new(Icons.Brush, L.T("Style"),
                 [new(L.T("Themes"), ThemesTab), new(L.T("Icons"), IconsTab), new(L.T("Start and taskbar"), TaskbarTab), new(L.T("Mouse"), CursorsTab)]),
             new(Icons.Widgets, L.T("Widgets"), [new(L.T("Widgets"), WidgetsTab)]),
-            new(Icons.Spark, L.T("AI"), [new(L.T("AI tools"), AiTab), new(L.T("Pet"), PetTab)]),
             new(Icons.Sliders, L.T("General"), [new(L.T("General"), GeneralTab)]),
         ];
         _section = _sections[0];

@@ -4,20 +4,6 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <data name="AI tools" xml:space="preserve"><value>AI tools</value></data>
-  <data name="Translate into" xml:space="preserve"><value>Translate into</value></data>
-  <data name="Chat" xml:space="preserve"><value>Chat</value></data>
-  <data name="Translate" xml:space="preserve"><value>Translate</value></data>
-  <data name="Writing help" xml:space="preserve"><value>Writing help</value></data>
-  <data name="Summarise" xml:space="preserve"><value>Summarise</value></data>
-  <data name="Answers" xml:space="preserve"><value>Answers</value></data>
-  <data name="Your text" xml:space="preserve"><value>Your text</value></data>
-  <data name="Send" xml:space="preserve"><value>Send</value></data>
-  <data name="Stop" xml:space="preserve"><value>Stop</value></data>
-  <data name="Clear" xml:space="preserve"><value>Clear</value></data>
-  <data name="Pressing Send sends your text to {0}." xml:space="preserve"><value>Pressing Send sends your text to {0}.</value></data>
-  <data name="You" xml:space="preserve"><value>You</value></data>
-  <data name="Stopped." xml:space="preserve"><value>Stopped.</value></data>
   <data name="Tidyshelf had a problem and must close. Details are in {0}" xml:space="preserve"><value>Tidyshelf had a problem and must close. Details are in {0}</value></data>
   <data name="Search" xml:space="preserve"><value>Search</value></data>
   <data name="Start launcher" xml:space="preserve"><value>Start launcher</value></data>
@@ -113,25 +99,10 @@
   <data name="Pinned (right-click an app to pin it)" xml:space="preserve"><value>Pinned (right-click an app to pin it)</value></data>
   <data name="All apps" xml:space="preserve"><value>All apps</value></data>
   <data name="Search apps" xml:space="preserve"><value>Search apps</value></data>
-  <data name="Say something to your pet" xml:space="preserve"><value>Say something to your pet</value></data>
-  <data name="open search" xml:space="preserve"><value>open search</value></data>
-  <data name="make a new note" xml:space="preserve"><value>make a new note</value></data>
-  <data name="start a focus timer" xml:space="preserve"><value>start a focus timer</value></data>
-  <data name="Should I {0}?" xml:space="preserve"><value>Should I {0}?</value></data>
   <data name="Copied to the clipboard and saved to {0}" xml:space="preserve"><value>Copied to the clipboard and saved to {0}</value></data>
-  <data name="Chat, translate, get writing help or summarise. Text leaves your PC only when you press Send." xml:space="preserve"><value>Chat, translate, get writing help or summarise. Text leaves your PC only when you press Send.</value></data>
-  <data name="Open AI tools" xml:space="preserve"><value>Open AI tools</value></data>
-  <data name="Your service" xml:space="preserve"><value>Your service</value></data>
-  <data name="Use your own account with any OpenAI-compatible service. Its charges are yours." xml:space="preserve"><value>Use your own account with any OpenAI-compatible service. Its charges are yours.</value></data>
-  <data name="Service address" xml:space="preserve"><value>Service address</value></data>
-  <data name="Model name" xml:space="preserve"><value>Model name</value></data>
-  <data name="An API key is saved." xml:space="preserve"><value>An API key is saved.</value></data>
-  <data name="No API key saved." xml:space="preserve"><value>No API key saved.</value></data>
-  <data name="The key is encrypted for your Windows account and is never put in the settings file." xml:space="preserve"><value>The key is encrypted for your Windows account and is never put in the settings file.</value></data>
-  <data name="Save key" xml:space="preserve"><value>Save key</value></data>
-  <data name="Delete key" xml:space="preserve"><value>Delete key</value></data>
   <data name="School" xml:space="preserve"><value>School</value></data>
   <data name="Glass finish" xml:space="preserve"><value>Glass finish</value></data>
+  <data name="Clear" xml:space="preserve"><value>Clear</value></data>
   <data name="Frost" xml:space="preserve"><value>Frost</value></data>
   <data name="Night" xml:space="preserve"><value>Night</value></data>
   <data name="Box colour" xml:space="preserve"><value>Box colour</value></data>
@@ -252,21 +223,6 @@
   <data name="Notify me when new icons appear" xml:space="preserve"><value>Notify me when new icons appear</value></data>
   <data name="Show the count of newly sorted items on titles" xml:space="preserve"><value>Show the count of newly sorted items on titles</value></data>
   <data name="Return a shortcut to its box after an app updates or reinstalls" xml:space="preserve"><value>Return a shortcut to its box after an app updates or reinstalls</value></data>
-  <data name="Needs an image service of your own." xml:space="preserve"><value>Needs an image service of your own.</value></data>
-  <data name="Image service address" xml:space="preserve"><value>Image service address</value></data>
-  <data name="Image model name" xml:space="preserve"><value>Image model name</value></data>
-  <data name="An image service key is saved." xml:space="preserve"><value>An image service key is saved.</value></data>
-  <data name="No image service key saved." xml:space="preserve"><value>No image service key saved.</value></data>
-  <data name="Make my pet from a photo" xml:space="preserve"><value>Make my pet from a photo</value></data>
-  <data name="The photo is uploaded to {0}, with the key above." xml:space="preserve"><value>The photo is uploaded to {0}, with the key above.</value></data>
-  <data name="Use the original pet" xml:space="preserve"><value>Use the original pet</value></data>
-  <data name="Desktop pet" xml:space="preserve"><value>Desktop pet</value></data>
-  <data name="Show the desktop pet" xml:space="preserve"><value>Show the desktop pet</value></data>
-  <data name="Personality" xml:space="preserve"><value>Personality</value></data>
-  <data name="Chat uses the service and key from the AI tools page." xml:space="preserve"><value>Chat uses the service and key from the AI tools page.</value></data>
-  <data name="A pet made from your photo" xml:space="preserve"><value>A pet made from your photo</value></data>
-  <data name="Photos" xml:space="preserve"><value>Photos</value></data>
-  <data name="Upload this photo to {0}?" xml:space="preserve"><value>Upload this photo to {0}?</value></data>
   <data name="Hide and show" xml:space="preserve"><value>Hide and show</value></data>
   <data name="Double-click empty desktop to hide or show icons" xml:space="preserve"><value>Double-click empty desktop to hide or show icons</value></data>
   <data name="Show icons and boxes at startup" xml:space="preserve"><value>Show icons and boxes at startup</value></data>
@@ -297,8 +253,6 @@
   <data name="Themes" xml:space="preserve"><value>Themes</value></data>
   <data name="Icons" xml:space="preserve"><value>Icons</value></data>
   <data name="Start and taskbar" xml:space="preserve"><value>Start and taskbar</value></data>
-  <data name="AI" xml:space="preserve"><value>AI</value></data>
-  <data name="Pet" xml:space="preserve"><value>Pet</value></data>
   <data name="General" xml:space="preserve"><value>General</value></data>
   <data name="A snapshot holds boxes, rules and options. It never contains your files." xml:space="preserve"><value>A snapshot holds boxes, rules and options. It never contains your files.</value></data>
   <data name="Create snapshot" xml:space="preserve"><value>Create snapshot</value></data>
@@ -374,9 +328,6 @@
   <data name="Landscapes" xml:space="preserve"><value>Landscapes</value></data>
   <data name="Glass and colour" xml:space="preserve"><value>Glass and colour</value></data>
   <data name="This video cannot be played: {0}" xml:space="preserve"><value>This video cannot be played: {0}</value></data>
-  <data name="AI bar" xml:space="preserve"><value>AI bar</value></data>
-  <data name="Chat with AI" xml:space="preserve"><value>Chat with AI</value></data>
-  <data name="Open chat" xml:space="preserve"><value>Open chat</value></data>
   <data name="Clock" xml:space="preserve"><value>Clock</value></data>
   <data name="Add a time zone" xml:space="preserve"><value>Add a time zone</value></data>
   <data name="Right-click to remove" xml:space="preserve"><value>Right-click to remove</value></data>
@@ -421,18 +372,8 @@
   <data name="Change city" xml:space="preserve"><value>Change city</value></data>
   <data name="Weather data by Open-Meteo.com (CC BY 4.0)" xml:space="preserve"><value>Weather data by Open-Meteo.com (CC BY 4.0)</value></data>
   <data name="Close {0}" xml:space="preserve"><value>Close {0}</value></data>
-  <data name="The service address must start with https:// (http:// only for this PC)." xml:space="preserve"><value>The service address must start with https:// (http:// only for this PC).</value></data>
-  <data name="Could not reach the service. Check your connection and the address." xml:space="preserve"><value>Could not reach the service. Check your connection and the address.</value></data>
-  <data name="Could not reach the service in time." xml:space="preserve"><value>Could not reach the service in time.</value></data>
-  <data name="Set a model name in the AI settings." xml:space="preserve"><value>Set a model name in the AI settings.</value></data>
-  <data name="The connection to the service was lost." xml:space="preserve"><value>The connection to the service was lost.</value></data>
-  <data name="Bearer" xml:space="preserve"><value>Bearer</value></data>
-  <data name="The service refused the API key." xml:space="preserve"><value>The service refused the API key.</value></data>
   <data name="This version of Windows is too old for taskbar styles." xml:space="preserve"><value>This version of Windows is too old for taskbar styles.</value></data>
   <data name="Windows 11 22H2 and later draw the taskbar in a way Tidyshelf cannot restyle." xml:space="preserve"><value>Windows 11 22H2 and later draw the taskbar in a way Tidyshelf cannot restyle.</value></data>
-  <data name="The image service did not return a picture." xml:space="preserve"><value>The image service did not return a picture.</value></data>
-  <data name="If the user wants one of these, add the tag at the end: [[search]] opens search, [[new-note]] makes a sticky note, " xml:space="preserve"><value>If the user wants one of these, add the tag at the end: [[search]] opens search, [[new-note]] makes a sticky note, </value></data>
-  <data name="Turn this into a cute cartoon desktop pet, whole body, plain transparent background." xml:space="preserve"><value>Turn this into a cute cartoon desktop pet, whole body, plain transparent background.</value></data>
   <data name="Applications" xml:space="preserve"><value>Applications</value></data>
   <data name="Executable files" xml:space="preserve"><value>Executable files</value></data>
   <data name="Web links" xml:space="preserve"><value>Web links</value></data>

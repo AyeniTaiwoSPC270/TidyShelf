@@ -75,10 +75,8 @@ Quit Tidyshelf, then run `Tidyshelf.App.exe --desktop-test`.
 - [ ] Task 25: taskbar styles, or a clear "not supported" reason (expected on Windows 11 22H2 and later); restored on Quit and after ending the process
 - [ ] Task 26: Start launcher styles, pinning, search; power buttons ask first
 
-## Stage 4: privacy, AI, extras
+## Stage 4: privacy, extras
 - [ ] Task 28: create the private box, note the recovery key, add a test file, save a copy, move it out; wrong password refused; locks on Win+L, after 5 idle minutes and on Quit
-- [ ] Task 29: with your key: chat, translate, write, summarise; wrong key and offline give clear messages
-- [ ] Task 30: pet idles, walks, sleeps, reacts; actions ask first; "from photo" is hidden until an image service is set
 - [ ] Task 31: undo last sort; portable mode; export then import; suggest boxes
 - [ ] Task 32: screens show English text everywhere
 

@@ -31,18 +31,10 @@ public partial class LanguageTests
 
         var weather = Enumerable.Range(0, 100).Select(WeatherData.Describe);
         var taskbar = new[] { 10000, 26100 }.Select(build => { TaskbarSupport.IsSupported(build, out var reason); return reason; });
-        string[] ai =
-        [
-            "The service address must start with https:// (http:// only for this PC).",
-            "Could not reach the service. Check your connection and the address.",
-            "Could not reach the service in time.", "The service refused the API key.",
-            "Set a model name in the AI settings.", "The connection to the service was lost.",
-            "The image service did not return a picture.",
-        ];
         var errors = Directory.EnumerateFiles(Path.Combine(Root(), "src", "Tidyshelf.Core"), "*.cs", SearchOption.AllDirectories)
             .SelectMany(f => Thrown().Matches(File.ReadAllText(f)).Select(m => m.Groups[1].Value));
 
-        return literals.Concat(errors).Concat(weather).Concat(taskbar).Concat(ai).Concat(ItemTypes.BuiltIn.Select(t => t.Name)).Distinct();
+        return literals.Concat(errors).Concat(weather).Concat(taskbar).Concat(ItemTypes.BuiltIn.Select(t => t.Name)).Distinct();
     }
 
     private static HashSet<string> Keys(string file) =>
