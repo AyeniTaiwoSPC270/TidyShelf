@@ -190,10 +190,10 @@ Every task's test cycle is: write the test, run `dotnet test` and see it fail, i
 ### Task 2: Prove boxes can sit on the desktop (PC check, do before any UI)
 **Files:** Create `App/Interop/DesktopHost.cs`, `App/Interop/DesktopIcons.cs`, `App/Boxes/TestWindow.xaml`.
 **Produces:** `void DesktopHost.Attach(Window w)`, `event DesktopHost.ExplorerRestarted`, `void DesktopIcons.SetVisible(bool visible)`.
-- [ ] Attach a borderless translucent window above the wallpaper and icons but below normal windows. Try owner = `Progman`/`WorkerW` first; fall back to a bottom-most window (`HWND_BOTTOM` on `WM_WINDOWPOSCHANGING`).
-- [ ] Re-attach on the registered `TaskbarCreated` message. Toggle the `SysListView32` desktop icon view for `SetVisible`.
+- [x] Attach a borderless translucent window above the wallpaper and icons but below normal windows. Try owner = `Progman`/`WorkerW` first; fall back to a bottom-most window (`HWND_BOTTOM` on `WM_WINDOWPOSCHANGING`).
+- [x] Re-attach on the registered `TaskbarCreated` message. Toggle the `SysListView32` desktop icon view for `SetVisible`.
 - [ ] PC check: survives Win+D; other windows cover it; accepts drag and drop from the desktop; returns after restarting Explorer; icons hide and return. Stop and report if any fails.
-- [ ] Commit `feat: desktop window host`.
+- [x] Commit `feat: desktop window host`.
 
 ### Task 3: Model
 **Files:** Create `Core/Model/*.cs`; test `ModelTests.cs`.
@@ -203,8 +203,8 @@ Every task's test cycle is: write the test, run `dotnet test` and see it fail, i
 - `class Box { Guid Id; string Title; List<ItemRef> Items; bool RolledUp; bool ExcludeFromQuickHide; bool ExcludeFromQuickAccess; Guid? TabGroup; int NewCount; Dictionary<string, Rect> BoundsByResolution; }`
 - `class Page { Guid Id; string Name; List<Box> Boxes; }`
 - `class Layout { List<Page> Pages; int CurrentPage; void Place(Guid boxId, ItemRef item); void Remove(ItemRef item); Box? Find(string path); void NextPage(); }`
-- [ ] Tests: `Place_moves_item_so_it_is_in_one_box_only` asserts old box no longer holds it; `Find_ignores_case`; `NextPage_wraps_to_first`; `Fifty_boxes_allowed`.
-- [ ] Implement; commit `feat: layout model`.
+- [x] Tests: `Place_moves_item_so_it_is_in_one_box_only` asserts old box no longer holds it; `Find_ignores_case`; `NextPage_wraps_to_first`; `Fifty_boxes_allowed`.
+- [x] Implement; commit `feat: layout model`.
 
 ### Task 4: Sorting rules
 **Files:** Create `Core/Rules/RuleEngine.cs`, `ItemTypes.cs`; test `RuleEngineTests.cs`.
