@@ -33,7 +33,7 @@ internal partial class SettingsWindow
                 bitmap.EndInit();
                 picture.Source = bitmap;
             }
-            var kind = snapshot.Type == SnapshotType.Auto ? L.T("automatic") : L.T("manual");
+            var kind = snapshot.Type == SnapshotType.Auto ? L.T("automatic snapshot") : L.T("manual snapshot");
             var details = Ui.Stack(
                 Ui.Text($"{snapshot.Name}\n{snapshot.Taken.ToLocalTime():g}, {kind}"),
                 Ui.Row(

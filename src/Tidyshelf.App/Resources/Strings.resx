@@ -230,8 +230,8 @@
   <data name="A snapshot holds boxes, rules and options. It never contains your files." xml:space="preserve"><value>A snapshot holds boxes, rules and options. It never contains your files.</value></data>
   <data name="Create snapshot" xml:space="preserve"><value>Create snapshot</value></data>
   <data name="Snapshot name" xml:space="preserve"><value>Snapshot name</value></data>
-  <data name="automatic" xml:space="preserve"><value>automatic</value></data>
-  <data name="manual" xml:space="preserve"><value>manual</value></data>
+  <data name="automatic snapshot" xml:space="preserve"><value>automatic snapshot</value></data>
+  <data name="manual snapshot" xml:space="preserve"><value>manual snapshot</value></data>
   <data name="Restore" xml:space="preserve"><value>Restore</value></data>
   <data name='Restore "{0}"? The current layout is saved first.' xml:space="preserve"><value>Restore "{0}"? The current layout is saved first.</value></data>
   <data name="Delete" xml:space="preserve"><value>Delete</value></data>

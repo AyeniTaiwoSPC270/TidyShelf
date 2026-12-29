@@ -57,4 +57,9 @@ public partial class LanguageTests
         Assert.True(used.Count > 100, "the scan found too little to be trusted");
         Assert.All(files, file => Assert.Empty(used.Except(Keys(file))));
     }
+
+    [Fact]
+    public void Keys_do_not_differ_only_in_capitals() =>
+        // The resource compiler ignores case and silently drops the second one.
+        Assert.Empty(UsedKeys().GroupBy(k => k, StringComparer.OrdinalIgnoreCase).Where(g => g.Count() > 1).Select(g => string.Join(" / ", g)));
 }
