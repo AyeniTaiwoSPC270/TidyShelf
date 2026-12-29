@@ -192,7 +192,7 @@ Every task's test cycle is: write the test, run `dotnet test` and see it fail, i
 **Produces:** `void DesktopHost.Attach(Window w)`, `event DesktopHost.ExplorerRestarted`, `void DesktopIcons.SetVisible(bool visible)`.
 - [x] Attach a borderless translucent window above the wallpaper and icons but below normal windows. Try owner = `Progman`/`WorkerW` first; fall back to a bottom-most window (`HWND_BOTTOM` on `WM_WINDOWPOSCHANGING`).
 - [x] Re-attach on the registered `TaskbarCreated` message. Toggle the `SysListView32` desktop icon view for `SetVisible`.
-- [ ] PC check: survives Win+D; other windows cover it; accepts drag and drop from the desktop; returns after restarting Explorer; icons hide and return. Stop and report if any fails.
+- [ ] PC check: survives Win+D; other windows cover it; accepts drag and drop from the desktop; returns after restarting Explorer; icons hide and return. Stop and report if any fails. *(Code written; PC check not done. See PC-CHECKS.md.)*
 - [x] Commit `feat: desktop window host`.
 
 ### Task 3: Model
@@ -248,7 +248,7 @@ Every task's test cycle is: write the test, run `dotnet test` and see it fail, i
 - [x] One window per box: title, icon grid with shell icons, move, resize, roll up, drag in, "Remove from box", greyed missing items, open on single/double click or Windows setting, new-item count.
 - [x] Right-click menu: "Follow system" is the app's own Windows 11 style menu; "Classic" is the shell menu (`IContextMenu`).
 - [x] Apply Task 7 on move, resize and display change (Shift skips snap and sizing).
-- [x] PC check each bullet, including unplugging or resizing the display. Commit `feat: box windows`.
+- [ ] PC check each bullet, including unplugging or resizing the display. Commit `feat: box windows`. *(Code written; PC check not done. See PC-CHECKS.md.)*
 
 ### Task 10: Tab mode and pages (PC check)
 **Files:** Modify `BoxWindow`, `BoxManager`.
@@ -278,7 +278,7 @@ Every task's test cycle is: write the test, run `dotnet test` and see it fail, i
 ### Task 14: Settings: snapshots, and release (PC check)
 **Files:** Create `SnapshotTab.xaml`, `App/Snapshots/Thumbnail.cs`.
 - [x] Create, restore, rename, delete, preview thumbnail; auto snapshot on settings or desktop change.
-- [x] README with install and uninstall steps and the unsigned-app warning; tag `v0.1.0`; workflow attaches the zip to a GitHub release. Commit `feat: snapshot tab and release`.
+- [ ] README with install and uninstall steps and the unsigned-app warning; tag `v0.1.0`; workflow attaches the zip to a GitHub release. Commit `feat: snapshot tab and release`. *(README and tag done locally; no GitHub release: nothing pushed.)*
 
 ---
 
@@ -289,58 +289,58 @@ Same method as Stage 1. Logic goes in `Tidyshelf.Core` with tests; screens in `T
 ### Task 15: Quick search
 - **Produces:** `IReadOnlyList<SearchHit> SearchIndex.Query(string text, int max = 20)` over boxed items, desktop and Start menu shortcuts, and user-chosen folders.
 - [x] Tests: `Prefix_ranks_above_substring`, `Ignores_case`, `Empty_query_returns_nothing`, `Missing_files_excluded`.
-- [x] Search bar on Ctrl+Alt+Space: arrows, Enter opens, Esc closes. PC check.
+- [ ] Search bar on Ctrl+Alt+Space: arrows, Enter opens, Esc closes. PC check. *(Code written; PC check not done. See PC-CHECKS.md.)*
 
 ### Task 16: Folder portals
 - **Produces:** `PortalModel(string root)` with `Entries`, `Enter(path)`, `Up()`, never above `root`.
 - [x] Tests: `Cannot_go_above_root`, `Folders_sort_first`, `Removed_root_reports_unavailable`.
-- [x] A box type showing a live folder: preview, drag in and out using Windows' own copy/move behaviour, delete to Recycle Bin only, after confirmation. PC check.
+- [ ] A box type showing a live folder: preview, drag in and out using Windows' own copy/move behaviour, delete to Recycle Bin only, after confirmation. PC check. *(Code written; PC check not done. See PC-CHECKS.md.)*
 
 ### Task 17: Screenshots
 - **Produces:** `int Stitcher.FindOverlap(Frame previous, Frame next)` returning overlapping rows.
 - [x] Tests: `Finds_known_overlap`, `No_overlap_returns_zero`, `Identical_frames_mean_end_of_page`.
-- [x] Region, window, full screen, scrolling; copy to clipboard or save to Pictures; multi-monitor and display scaling. PC check.
+- [ ] Region, window, full screen, scrolling; copy to clipboard or save to Pictures; multi-monitor and display scaling. PC check. *(Code written; PC check not done. See PC-CHECKS.md.)*
 
 ### Task 18: Widget host, clock and sticky notes
 - **Produces:** `interface IWidget { string Id; UserControl View; void Start(); void Stop(); }`; position and on/off saved in `AppState`.
 - [x] Tests: widget settings survive save and load; note text survives restart.
-- [x] Widgets use the box desktop host. Clock includes extra world time zones. PC check.
+- [ ] Widgets use the box desktop host. Clock includes extra world time zones. PC check. *(Code written; PC check not done. See PC-CHECKS.md.)*
 
 ### Task 19: Schedule and Pomodoro
 - **Produces:** `DateTime? Recurrence.Next(Event e, DateTime after)`; `PomodoroTimer(TimeProvider clock)` with Focus 25, Break 5.
 - [x] Tests: daily, weekly and monthly recurrence including 31st and DST; timer phases with a fake clock; reminders missed while asleep fire once.
-- [x] Calendar view, to-dos, Windows notifications. PC check.
+- [ ] Calendar view, to-dos, Windows notifications. PC check. *(Code written; PC check not done. See PC-CHECKS.md.)*
 
 ### Task 20: Weather, quick tools bar, AI bar
 - [x] Weather from Open-Meteo (no key; check its terms), city chosen by the user, cached 30 minutes. Test parsing from a saved sample and the offline state.
 - [x] Quick tools: search, new box, private box, portal, screenshot, notes, wallpaper, widgets. Buttons for later stages stay hidden until built.
-- [x] AI bar appears with Task 29. PC check.
+- [ ] AI bar appears with Task 29. PC check. *(Code written; PC check not done. See PC-CHECKS.md.)*
 
 ---
 
 # Part 4: Stage 3 plan (look and feel)
 
 ### Task 21: Static wallpapers and library
-- [x] "My wallpapers": add files or a folder, search, categories, sort, apply per monitor (`IDesktopWallpaper`), restore previous. Include only images with a licence that allows it, listed in `CREDITS.md`. PC check.
+- [ ] "My wallpapers": add files or a folder, search, categories, sort, apply per monitor (`IDesktopWallpaper`), restore previous. Include only images with a licence that allows it, listed in `CREDITS.md`. PC check. *(Code written; PC check not done. See PC-CHECKS.md.)*
 
 ### Task 22: Live wallpapers and creator
 - **Produces:** `bool PlaybackPolicy.ShouldPlay(PowerState p, bool fullscreenApp, bool locked)`.
 - [x] Tests: pauses on fullscreen app, lock and battery saver.
-- [x] Video or GIF behind desktop icons (the `WorkerW` layout differs between Windows versions, including Windows 11 24H2; detect it). "Create wallpaper" from the user's picture or video with crop and loop. PC check including CPU use.
+- [ ] Video or GIF behind desktop icons (the `WorkerW` layout differs between Windows versions, including Windows 11 24H2; detect it). "Create wallpaper" from the user's picture or video with crop and loop. PC check including CPU use. *(Code written; PC check not done. See PC-CHECKS.md.)*
 
 ### Task 23: Themes
 - **Produces:** `record Theme(string Name, string Wallpaper, bool Dark, string Accent, BoxStyle Boxes)`; `ThemeService.Apply/Undo`.
-- [x] Tests: JSON round trip; `Undo_restores_previous`. Six original themes. PC check.
+- [ ] Tests: JSON round trip; `Undo_restores_previous`. Six original themes. PC check. *(Code written; PC check not done. See PC-CHECKS.md.)*
 
 ### Task 24: Icon styles and mouse cursors
 - [x] Original, two phone-like, circle and square backplates for icons **in boxes** (real desktop icons are not rewritten; say this in the app).
-- [x] Cursor sets (original artwork or licensed): back up `HKCU\Control Panel\Cursors`, apply, restore. Tests for backup and restore against a fake registry. PC check.
+- [ ] Cursor sets (original artwork or licensed): back up `HKCU\Control Panel\Cursors`, apply, restore. Tests for backup and restore against a fake registry. PC check. *(Code written; PC check not done. See PC-CHECKS.md.)*
 
 ### Task 25: Taskbar styles (risky, off by default)
-- [x] Transparent, blur and colour through undocumented window composition calls. Warn first, check the Windows build, restore on quit and after a crash. If unsupported, disable with a reason. PC check.
+- [ ] Transparent, blur and colour through undocumented window composition calls. Warn first, check the Windows build, restore on quit and after a crash. If unsupported, disable with a reason. PC check. *(Code written; PC check not done. See PC-CHECKS.md.)*
 
 ### Task 26: Start menu styles (risky, off by default)
-- [x] Our own launcher window in several styles (pinned, all apps, search, power), opened by hotkey or tray. It does **not** patch or replace the Windows Start menu. PC check.
+- [ ] Our own launcher window in several styles (pinned, all apps, search, power), opened by hotkey or tray. It does **not** patch or replace the Windows Start menu. PC check. *(Code written; PC check not done. See PC-CHECKS.md.)*
 
 ---
 
@@ -352,15 +352,15 @@ Same method as Stage 1. Logic goes in `Tidyshelf.Core` with tests; screens in `T
 - [x] Tests: round trip; wrong password fails; tampered file fails; recovery key works; `Original_is_deleted_only_after_verified_copy`; interrupted add loses nothing.
 
 ### Task 28: Private box screen
-- [x] Confirm before moving a file in; warn that losing both password and recovery key loses the files; deleting the original does not securely erase the disk. Lock on idle, screen lock and quit. PC check.
+- [ ] Confirm before moving a file in; warn that losing both password and recovery key loses the files; deleting the original does not securely erase the disk. Lock on idle, screen lock and quit. PC check. *(Code written; PC check not done. See PC-CHECKS.md.)*
 
 ### Task 29: AI chat and writing tools
 - **Produces:** `IAiClient.StreamAsync(IReadOnlyList<Message> m, CancellationToken ct)` for an OpenAI-compatible base URL, model and key set by the user.
 - [x] Key stored with Windows DPAPI, never in the settings JSON or logs. Tests with a fake HTTP handler: streaming, bad key, offline, key never serialized.
-- [x] Chat, translate, write, summarise. Text is sent only when the user presses send. PC check.
+- [ ] Chat, translate, write, summarise. Text is sent only when the user presses send. PC check. *(Code written; PC check not done. See PC-CHECKS.md.)*
 
 ### Task 30: Desktop pet
-- [x] Original pet art; idle, walk, sleep, react; chat through `IAiClient`; actions limited to a fixed list (open search, new note, start Pomodoro) that the user confirms. Personality setting. "From your photo" needs an image-capable service the user configures; hide it otherwise, and say the photo is uploaded to that service. PC check.
+- [ ] Original pet art; idle, walk, sleep, react; chat through `IAiClient`; actions limited to a fixed list (open search, new note, start Pomodoro) that the user confirms. Personality setting. "From your photo" needs an image-capable service the user configures; hide it otherwise, and say the photo is uploaded to that service. PC check. *(Code written; PC check not done. See PC-CHECKS.md.)*
 
 ### Task 31: Extras
 - [x] Undo last sort (test: undo restores exact previous boxes).
