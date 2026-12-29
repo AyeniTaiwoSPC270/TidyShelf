@@ -1,0 +1,32 @@
+# Tidyshelf design
+
+Status: direction **not chosen yet**. A is recommended. Nothing here is applied to the app.
+
+## Where this comes from
+The app's current dark boxes, and Windows 11 conventions. No comparison websites: they were
+blocked on the machine that wrote this, so this is judgement, not research.
+
+## Three directions
+
+| | A Quiet Glass (recommended) | B Paper Shelf | C Color Tabs |
+|---|---|---|---|
+| Mode | dark, see-through | light, solid | dark, solid |
+| Box | #12161E at 80% | #FBFAF7 | #211E2E |
+| Window / side | #1B1F27 / #15181F | #FFFFFF / #F5F3EE | #211E2E / #1A1826 |
+| Text / muted | #F2F4F8 / #AEB6C4 | #1F2421 / #545C56 | #F6F4FB / #BBB5CC |
+| Control | #262B35 | #EEEBE4 | #2E2A40 |
+| Accent / on accent | #7AB7FF / #08203A | #1F6F54 / #FFFFFF | #FFC24B / #2A1C00 |
+| Corners box / control | 12 / 8 | 8 / 6 | 18 / 10 |
+| Box labels | plain title and count | title with shelf line | colour pill per box |
+
+A is recommended because boxes sit on the user's own wallpaper: see-through dark stays readable
+on most pictures and keeps the wallpaper visible.
+
+## Shared rules
+- Type: Segoe UI. 20 semibold headings, 14 labels, 12 hints and file names.
+- Spacing: steps of 4 (4, 8, 12, 16, 20, 24). Buttons at least 44 high.
+- Text contrast at least 4.5:1. Never show state by colour alone.
+- Settings: one sidebar in three groups (Desktop, Extras, App) instead of two rows of tabs.
+- Each setting has a name and one plain line saying what it does.
+- Empty box: dashed edge, "Drag files here", "Your files stay where they are."
+- Errors appear in the page where they happen, not as pop-ups.
