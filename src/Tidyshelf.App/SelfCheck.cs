@@ -184,7 +184,11 @@ internal static class SelfCheck
             report.AppendLine("note: live wallpaper " + (host.Playing != null ? "plays" : "is not possible here"));
             await Step("REAL live wallpaper stops", host.StopLiveWallpaper);
 
-            foreach (var window in app.Windows.OfType<GlassWindow>().Where(w => w is not KeepDialog).ToList()) window.Close();
+            await Step("REAL go back", () => host.SetMakeover(false));
+            await Expect("REAL Windows taskbar is back", Bar);
+            // After the question is gone, which can lie over a box, and after the boxes were placed again.
+            await Task.Delay(2500);
+            foreach (var window in app.Windows.OfType<GlassWindow>().ToList()) window.Close();
             var box = app.Windows.OfType<Boxes.BoxWindow>().First();
             var before = box.Bounds;
             await Step("REAL drag the corner of a box", () => DesktopHost.Raise(box, true));
@@ -202,12 +206,8 @@ internal static class SelfCheck
                 var top = System.Windows.Interop.HwndSource.FromHwnd(under)?.RootVisual;
                 report.AppendLine($"note: mouse at {at.X},{at.Y} over {(top == box ? "the box" : $"{top?.GetType().Name ?? Native.ClassOf(under)} \"{(top as Window)?.Title}\"")}, part {System.Windows.Input.Mouse.DirectlyOver?.GetType().Name ?? "none"}, box {box.Bounds}");
             }
-            foreach (Window w in app.Windows) report.AppendLine($"note: window {w.GetType().Name} \"{w.Title}\" {w.Left:0},{w.Top:0} {w.ActualWidth:0}x{w.ActualHeight:0} {(w.IsVisible ? "visible" : "hidden")}{(w.Topmost ? ", on top" : "")}");
             await Expect("REAL box is larger", () => box.Bounds.W > before.W + 30 && box.Bounds.H > before.H + 30, 2);
             report.AppendLine($"note: box was {before.W:0} x {before.H:0}, now {box.Bounds.W:0} x {box.Bounds.H:0}");
-
-            await Step("REAL go back", () => host.SetMakeover(false));
-            await Expect("REAL Windows taskbar is back", Bar);
             await Step("REAL picture afterwards", () => Picture("after"));
         }
 
