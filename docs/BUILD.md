@@ -213,9 +213,9 @@ Every task's test cycle is: write the test, run `dotnet test` and see it fail, i
 - `record ItemType(string Name, IReadOnlyList<string> Extensions)`; `ItemTypes.BuiltIn`: Applications, Folders, Documents, Images, Videos, Music, Compressed files, Executable files, Web links.
 - `record Rule(Guid BoxId, IReadOnlyList<string> TypeNames, string? NameContains, bool EverythingElse)`
 - `int RuleEngine.Apply(Layout layout, IEnumerable<ItemRef> desktop, IReadOnlyList<Rule> rules, IReadOnlyList<ItemType> types, ApplyScope scope)`; `enum ApplyScope { Unassigned, All }`; returns number placed and adds to each box's `NewCount`.
-- [ ] Tests: `First_matching_rule_wins`; `EverythingElse_takes_only_unmatched` even when listed first; `Unassigned_scope_keeps_manual_placement`; `All_scope_reassigns`; `Custom_type_matches` `.f3z`; `Extension_match_ignores_case` (`.PDF`).
-- [ ] `.lnk` to an `.exe` counts as Applications, `.url` as Web links; folders only match Folders.
-- [ ] Implement; commit `feat: sorting rules`.
+- [x] Tests: `First_matching_rule_wins`; `EverythingElse_takes_only_unmatched` even when listed first; `Unassigned_scope_keeps_manual_placement`; `All_scope_reassigns`; `Custom_type_matches` `.f3z`; `Extension_match_ignores_case` (`.PDF`).
+- [x] `.lnk` to an `.exe` counts as Applications, `.url` as Web links; folders only match Folders.
+- [x] Implement; commit `feat: sorting rules`.
 
 ### Task 5: Saving and loading
 **Files:** Create `Core/Storage/Store.cs`, `Core/Model/Settings.cs`; test `StoreTests.cs`.
