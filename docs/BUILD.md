@@ -298,8 +298,8 @@ Same method as Stage 1. Logic goes in `Tidyshelf.Core` with tests; screens in `T
 
 ### Task 17: Screenshots
 - **Produces:** `int Stitcher.FindOverlap(Frame previous, Frame next)` returning overlapping rows.
-- [ ] Tests: `Finds_known_overlap`, `No_overlap_returns_zero`, `Identical_frames_mean_end_of_page`.
-- [ ] Region, window, full screen, scrolling; copy to clipboard or save to Pictures; multi-monitor and display scaling. PC check.
+- [x] Tests: `Finds_known_overlap`, `No_overlap_returns_zero`, `Identical_frames_mean_end_of_page`.
+- [x] Region, window, full screen, scrolling; copy to clipboard or save to Pictures; multi-monitor and display scaling. PC check.
 
 ### Task 18: Widget host, clock and sticky notes
 - **Produces:** `interface IWidget { string Id; UserControl View; void Start(); void Stop(); }`; position and on/off saved in `AppState`.

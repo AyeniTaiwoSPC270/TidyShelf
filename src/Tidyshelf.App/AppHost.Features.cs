@@ -1,3 +1,4 @@
+using Tidyshelf.App.Screenshots;
 using Tidyshelf.App.Tray;
 using Forms = System.Windows.Forms;
 
@@ -9,6 +10,10 @@ internal partial class AppHost
     {
         TrayIcon.Add(items, L.T("Search"), ShowSearch);
         TrayIcon.Add(items, L.T("New folder portal"), Boxes.CreatePortal);
+        var shots = new Forms.ToolStripMenuItem(L.T("Screenshot"));
+        foreach (var (name, kind) in ScreenshotKinds())
+            TrayIcon.Add(shots.DropDownItems, name, () => TakeScreenshot(kind));
+        items.Add(shots);
         TrayIcon.Add(items, L.T("Settings"), ShowSettings);
     }
 
@@ -21,6 +26,21 @@ internal partial class AppHost
         _search = new Search.SearchBar(() => desktop, Boxes.Settings.SearchFolders);
         _search.Closed += (_, _) => _search = null;
         _search.Show();
+    }
+
+    public static (string, ShotKind)[] ScreenshotKinds() =>
+    [
+        (L.T("Region"), ShotKind.Region), (L.T("Window (in 3 seconds)"), ShotKind.Window),
+        (L.T("Full screen"), ShotKind.FullScreen), (L.T("Scrolling area (Esc stops)"), ShotKind.Scrolling),
+    ];
+
+    public async void TakeScreenshot(ShotKind kind)
+    {
+        try { await Capture.Run(kind); }
+        catch (Exception e) when (e is System.ComponentModel.Win32Exception or System.Runtime.InteropServices.ExternalException or IOException or ArgumentException or UnauthorizedAccessException)
+        {
+            Ui.Error(e.Message);
+        }
     }
 
     partial void RegisterFeatureHotkeys(List<string> failed)
