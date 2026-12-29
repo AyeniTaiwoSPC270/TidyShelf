@@ -53,7 +53,7 @@ internal partial class SettingsWindow : GlassWindow
         var body = new DockPanel();
         var rail = new Border
         {
-            Width = 112, Background = new SolidColorBrush(Color.FromArgb(0x55, 5, 7, 26)),
+            Width = 112,
             BorderBrush = new SolidColorBrush(Color.FromArgb(0x2E, 255, 255, 255)), BorderThickness = new Thickness(0, 0, 1, 0),
             Child = new ScrollViewer { Content = side, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Focusable = false },
         };

@@ -11,9 +11,7 @@ internal static class Ui
 {
     private const double ControlWidth = 240;
 
-    private static readonly Brush CardFill = Frozen(0x66, 7, 9, 30);
-    private static readonly Brush CardRim = Frozen(0x2E, 255, 255, 255);
-    public static readonly Brush Accent = Frozen(0xFF, 0x8F, 0xD3, 0xFF);
+    private static readonly Brush CardRim = Frozen(0x80, 255, 255, 255);
 
     private static SolidColorBrush Frozen(byte a, byte r, byte g, byte b)
     {
@@ -62,12 +60,19 @@ internal static class Ui
 
     public static TextBlock Heading(string text) => new() { Text = text, FontSize = 15, FontWeight = FontWeights.SemiBold, Margin = new Thickness(4, 0, 0, 8) };
 
-    /// <summary>A dark pane of glass with settings on it.</summary>
-    public static Border Card(params UIElement[] children) => new()
+    /// <summary>A clear pane of glass with settings on it.</summary>
+    public static Grid Card(params UIElement[] children) => Pane(Stack(children), null);
+
+    /// <summary>A pane of coloured glass, for the one thing on a page that matters most.</summary>
+    public static Grid ColourCard(UIElement child, string brush) => Pane(child, (Brush)Application.Current.Resources[brush]);
+
+    private static Grid Pane(UIElement child, Brush? colour)
     {
-        VerticalAlignment = VerticalAlignment.Top, Child = Stack(children), Background = CardFill, BorderBrush = CardRim, BorderThickness = new Thickness(1.2),
-        CornerRadius = new CornerRadius(18), Padding = new Thickness(18, 12, 18, 12), Margin = new Thickness(0, 0, 0, 18),
-    };
+        var face = new Border { Child = child, CornerRadius = new CornerRadius(22), Padding = new Thickness(20, 14, 20, 14), BorderThickness = new Thickness(1.4), Background = colour };
+        face.SetResourceReference(Border.BorderBrushProperty, "GlassRim");
+        if (colour == null) face.SetResourceReference(Border.BackgroundProperty, "CardFill");
+        return new Grid { VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 0, 8, 30), Children = { GlassBrushes.Shadow(22, colour), GlassBrushes.Spill(), face } };
+    }
 
     public static StackPanel Section(string title, params UIElement[] children) => Stack(Heading(title), Card(children));
 
@@ -93,16 +98,16 @@ internal static class Ui
     }
 
     /// <summary>A button with an icon above or before its name.</summary>
-    public static Button Tile(string icon, string title, string? line, Action click)
+    public static Button Tile(string icon, string title, string? line, Action click, string style = "ClearButton")
     {
-        var mark = Icons.Get(icon, 22);
+        var mark = Icons.Get(icon, 22, style == "ClearButton" ? null : Brushes.White);
         mark.HorizontalAlignment = HorizontalAlignment.Left;
         mark.Margin = new Thickness(0, 0, 0, 8);
         var words = Stack(mark, new TextBlock { Text = title, FontWeight = FontWeights.SemiBold });
-        if (line != null) words.Children.Add(new TextBlock { Text = line, FontSize = 12, Opacity = 0.75, TextWrapping = TextWrapping.Wrap });
-        var tile = Styled(words, click, "GlassButton");
+        if (line != null) words.Children.Add(new TextBlock { Text = line, FontSize = 12, FontWeight = FontWeights.Normal, Opacity = style == "ClearButton" ? 0.75 : 0.95, TextWrapping = TextWrapping.Wrap });
+        var tile = Styled(words, click, style);
         (tile.Padding, tile.HorizontalContentAlignment, tile.HorizontalAlignment) = (new Thickness(16, 12, 12, 12), HorizontalAlignment.Left, HorizontalAlignment.Stretch);
-        tile.Margin = new Thickness(0, 0, 10, 10);
+        tile.Margin = new Thickness(0, 0, 18, 20);
         AutomationProperties.SetName(tile, title);
         return tile;
     }
@@ -144,7 +149,7 @@ internal static class Ui
 
     public static CheckBox Check(string text, bool value, Action<bool> changed)
     {
-        var box = new CheckBox { Content = text, IsChecked = value, Foreground = Brushes.White, Margin = new Thickness(0, 4, 0, 4) };
+        var box = new CheckBox { Content = text, IsChecked = value, Margin = new Thickness(0, 4, 0, 4) };
         box.Click += (_, _) => Safe(() => changed(box.IsChecked == true));
         return box;
     }
@@ -176,7 +181,7 @@ internal static class Ui
         foreach (var (name, option, picture) in options)
         {
             var frame = new Border { Child = picture, BorderThickness = new Thickness(2.5), CornerRadius = new CornerRadius(14), Padding = new Thickness(3) };
-            var mark = Icons.Get(Icons.Check, 13, Accent, 3);
+            var mark = Icons.Get(Icons.Check, 13, null, 3);
             mark.Margin = new Thickness(0, 0, 5, 0);
             var label = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 6, 0, 0), Children = { mark, new TextBlock { Text = name, FontSize = 13 } } };
             var button = new RadioButton { GroupName = group, IsChecked = Equals(option, value), Content = Stack(frame, label), Cursor = Cursors.Hand, Margin = new Thickness(0, 0, 14, 10), Template = Bare() };
@@ -184,7 +189,8 @@ internal static class Ui
             void Mark()
             {
                 var on = button.IsChecked == true;
-                frame.BorderBrush = on || button.IsKeyboardFocused ? Accent : CardRim;
+                if (on || button.IsKeyboardFocused) frame.SetResourceReference(Border.BorderBrushProperty, "AccentInk");
+                else frame.BorderBrush = CardRim;
                 mark.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
             }
             button.Checked += (_, _) => { Mark(); Safe(() => changed(option)); };

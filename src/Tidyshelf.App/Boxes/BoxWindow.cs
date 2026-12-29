@@ -22,12 +22,14 @@ internal partial class BoxWindow : Window
     private readonly BoxManager _manager;
     private readonly List<Box> _boxes;
     private readonly Border _chrome = new() { Padding = new Thickness(Edge) };
+    private readonly LiquidPane _glass = new() { Margin = new Thickness(LiquidPane.Shadow) };
     private readonly Grid _title = new() { Height = TitleHeight };
     private readonly List<UIElement> _tools = [];
     private readonly WrapPanel _items = new() { ItemWidth = CellWidth, ItemHeight = CellHeight };
     private readonly ScrollViewer _scroll = new() { VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
-    private readonly Thumb _grip = new() { Width = 14, Height = 14, Cursor = Cursors.SizeNWSE, Opacity = 0, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom };
+    private readonly Thumb _grip = new() { Width = 14, Height = 14, Cursor = Cursors.SizeNWSE, Opacity = 0, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(LiquidPane.Shadow) };
     private Box _active;
+    private bool _whiteText = true;
 
     public BoxWindow(BoxManager manager, List<Box> boxes)
     {
@@ -43,7 +45,7 @@ internal partial class BoxWindow : Window
         ShowInTaskbar = false;
         Title = "Tidyshelf box";
         GlassWindow.Sharpen(this);
-        MinWidth = 2 * CellWidth + 2 * Edge;
+        MinWidth = 2 * CellWidth + 2 * Edge + 2 * LiquidPane.Shadow;
 
         _scroll.Content = _items;
         DockPanel.SetDock(_title, Dock.Top);
@@ -52,7 +54,8 @@ internal partial class BoxWindow : Window
         body.Children.Add(_scroll);
         _chrome.Child = body;
         var root = new Grid();
-        root.Children.Add(_chrome);
+        _glass.Child = _chrome;
+        root.Children.Add(_glass);
         root.Children.Add(_grip);
         Content = root;
 
@@ -65,7 +68,7 @@ internal partial class BoxWindow : Window
         _grip.DragDelta += (_, e) =>
         {
             Width = Math.Max(MinWidth, Width + e.HorizontalChange);
-            if (!_active.RolledUp) Height = Math.Max(TitleHeight + CellHeight, Height + e.VerticalChange);
+            if (!_active.RolledUp) Height = Math.Max(TitleHeight + CellHeight + 2 * LiquidPane.Shadow, Height + e.VerticalChange);
         };
         _grip.DragCompleted += (_, _) => Commit(resized: true);
         MouseEnter += (_, _) => Fade(away: false);
@@ -76,12 +79,14 @@ internal partial class BoxWindow : Window
         Drop += OnDrop;
 
         DesktopHost.Attach(this);
-        SourceInitialized += (_, _) => ApplyGlass();
-        SizeChanged += (_, _) => ApplyGlass();
+        Wallpapers.DesktopBackdrop.Changed += CheckInk;
+        LiquidPane.LetShadowThrough(this);
+        Closed += (_, _) => Wallpapers.DesktopBackdrop.Changed -= CheckInk;
         Render();
     }
 
-    public Rect Bounds => new(Left, Top, Width, Height);
+    /// <summary>The glass itself, without the room for its shadow.</summary>
+    public Rect Bounds => new(Left + LiquidPane.Shadow, Top + LiquidPane.Shadow, Width - 2 * LiquidPane.Shadow, Height - 2 * LiquidPane.Shadow);
 
     public bool ExcludedFromQuickAccess => _boxes.All(b => b.ExcludeFromQuickAccess);
 
@@ -89,10 +94,10 @@ internal partial class BoxWindow : Window
 
     private void Apply(Rect r)
     {
-        Left = r.X;
-        Top = r.Y;
-        Width = r.W;
-        Height = _active.RolledUp ? TitleHeight + 2 * Edge : r.H;
+        Left = r.X - LiquidPane.Shadow;
+        Top = r.Y - LiquidPane.Shadow;
+        Width = r.W + 2 * LiquidPane.Shadow;
+        Height = (_active.RolledUp ? TitleHeight + 2 * Edge : r.H) + 2 * LiquidPane.Shadow;
     }
 
     public Rect SizeToItems(Rect r)
@@ -112,33 +117,27 @@ internal partial class BoxWindow : Window
         bounds = _manager.Arrange(this, bounds, resized);
         foreach (var box in _boxes) box.BoundsByResolution[key] = bounds;
         Apply(bounds);
+        CheckInk();
         _manager.Changed();
     }
 
     public void Render()
     {
         var style = Style_;
-        var color = (Color)ColorConverter.ConvertFromString(IsColor(style.Color) ? style.Color : "#1E2430");
-        color.A = (byte)Math.Clamp(style.Opacity * 255, 1, 255);
-        _chrome.Background = GlassBrushes.Fill(color);
-        var accent = (Color)ColorConverter.ConvertFromString(IsColor(style.Accent) ? style.Accent : "#FFFFFF");
-        _chrome.BorderBrush = GlassBrushes.Rim(accent);
-        _chrome.BorderThickness = new Thickness(style.Border ? 1.5 : 0);
-        _chrome.CornerRadius = new CornerRadius(Radius);
+        _glass.Glass = LiquidPane.Look(style);
+        _whiteText = LiquidPane.WantsWhiteText(Bounds, _glass.Glass);
+        // Nearly invisible, but enough for the mouse to notice the space between icons.
+        _chrome.Background = new SolidColorBrush(Color.FromArgb(1, 255, 255, 255));
         Fade(away: !IsMouseOver);
-        ApplyGlass();
         RenderTitle();
         RenderItems();
         _scroll.Visibility = _active.RolledUp ? System.Windows.Visibility.Collapsed : System.Windows.Visibility.Visible;
     }
 
-    private static bool IsColor(string text) =>
-        System.Text.RegularExpressions.Regex.IsMatch(text, "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$");
-
     private void Fade(bool away)
     {
         var style = Style_;
-        _chrome.Opacity = away && style.FadeWhenAway ? Math.Max(0.05, style.AwayOpacity) : 1;
+        _glass.Opacity = away && style.FadeWhenAway ? Math.Max(0.05, style.AwayOpacity) : 1;
         var mode = _boxes.Count > 1 ? style.TabTitles : style.Titles;
         var shown = mode == TitleMode.Always || (mode == TitleMode.Hover && !away);
         // A hidden title bar still takes the mouse, so the box can always be moved.
@@ -147,11 +146,15 @@ internal partial class BoxWindow : Window
         foreach (var tool in _tools) tool.Opacity = away ? 0 : 1;
     }
 
-    private double Radius => Style_.RoundedCorners ? GlassBrushes.Radius : 0;
+    /// <summary>Text turns white or dark to suit the part of the wallpaper the box is on.</summary>
+    private void CheckInk()
+    {
+        if (LiquidPane.WantsWhiteText(Bounds, _glass.Glass) != _whiteText) Render();
+    }
 
-    private void ApplyGlass() => GlassBrushes.Blur(this, Style_.Blur, Radius);
+    private static readonly Brush DarkInk = new SolidColorBrush(Color.FromRgb(16, 22, 61));
 
-    private Brush Ink => Glass.NeedsDarkText(Style_) ? new SolidColorBrush(Color.FromRgb(16, 22, 61)) : Brushes.White;
+    private Brush Ink => _whiteText ? Brushes.White : DarkInk;
 
     private TextBlock Label(string text, double size) => new()
     {
@@ -168,7 +171,7 @@ internal partial class BoxWindow : Window
     /// </summary>
     private FrameworkElement WithShadow(TextBlock text)
     {
-        if (!Style_.LabelShadows || Glass.NeedsDarkText(Style_)) return text;
+        if (!Style_.LabelShadows || !_whiteText) return text;
         var shadow = new TextBlock
         {
             Text = text.Text, FontSize = text.FontSize, FontFamily = text.FontFamily, FontWeight = text.FontWeight, Foreground = Brushes.Black,
@@ -325,7 +328,7 @@ internal partial class BoxWindow : Window
 
     private void ToggleRoll()
     {
-        var full = _manager.BoundsFor(_active) with { X = Left, Y = Top, W = Width };
+        var full = _manager.BoundsFor(_active) with { X = Bounds.X, Y = Bounds.Y, W = Bounds.W };
         _active.RolledUp ^= true;
         foreach (var box in _boxes) box.RolledUp = _active.RolledUp;
         Apply(full);

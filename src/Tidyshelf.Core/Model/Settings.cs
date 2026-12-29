@@ -10,8 +10,9 @@ public enum IconStyle { Original, Tile, Squircle, Circle, Square }
 
 public class BoxStyle
 {
-    public string Color { get; set; } = "#10143A";
-    public double Opacity { get; set; } = 0.62;
+    public string Color { get; set; } = "#FFFFFF";
+    /// <summary>How much of the colour is in the glass.</summary>
+    public double Opacity { get; set; } = 0.06;
     public bool FadeWhenAway { get; set; }
     public double AwayOpacity { get; set; } = 0.4;
     public string TitleFont { get; set; } = "Segoe UI";
@@ -20,11 +21,6 @@ public class BoxStyle
     public TitleMode TabTitles { get; set; } = TitleMode.Always;
     public bool Border { get; set; } = true;
     public bool RoundedCorners { get; set; } = true;
-    /// <summary>
-    /// Off unless asked for: on some PCs Windows paints black instead of a blur. It was called
-    /// Glass, and on by default, up to 0.3.0; the new name leaves those saved values behind.
-    /// </summary>
-    public bool Blur { get; set; }
     public bool ShortcutArrows { get; set; } = true;
     public bool LabelShadows { get; set; } = true;
     public string Accent { get; set; } = "#FFFFFF";

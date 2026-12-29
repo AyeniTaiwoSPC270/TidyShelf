@@ -3,37 +3,119 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              ShutdownMode="OnExplicitShutdown">
     <Application.Resources>
-        <!-- Dark, rounded Windows 11 controls for Settings, menus and dialogs. -->
+        <!-- The liquid glass kit: light glass, dark text, and long soft shadows with light falling through. -->
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="pack://application:,,,/PresentationFramework.Fluent;component/Themes/Fluent.Dark.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/PresentationFramework.Fluent;component/Themes/Fluent.Light.xaml" />
             </ResourceDictionary.MergedDictionaries>
+            <CornerRadius x:Key="ControlCornerRadius">16</CornerRadius>
 
-            <!-- Liquid glass buttons. Keyed, so only screens that ask for them change. -->
-            <LinearGradientBrush x:Key="GlassFill" StartPoint="0,0" EndPoint="1,1">
-                <GradientStop Color="#38FFFFFF" Offset="0" />
-                <GradientStop Color="#10FFFFFF" Offset="0.5" />
-                <GradientStop Color="#22FFFFFF" Offset="1" />
+            <SolidColorBrush x:Key="SliderTrackValueFill" Color="#6A4DE6" />
+            <SolidColorBrush x:Key="SliderTrackValueFillPointerOver" Color="#6A4DE6" />
+            <SolidColorBrush x:Key="SliderThumbBackground" Color="#6A4DE6" />
+            <SolidColorBrush x:Key="SliderThumbBackgroundPointerOver" Color="#6A4DE6" />
+            <!-- DarkGlass.xaml has other values for these, for widgets on a dark wallpaper. -->
+            <SolidColorBrush x:Key="Ink" Color="#0E1024" />
+            <SolidColorBrush x:Key="AccentInk" Color="#5B46D9" />
+            <SolidColorBrush x:Key="CardFill" Color="#1EFFFFFF" />
+            <SolidColorBrush x:Key="HoverFill" Color="#48FFFFFF" />
+            <LinearGradientBrush x:Key="GlassFill" StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#FBFAFB" Offset="0" />
+                <GradientStop Color="#F1EEF1" Offset="0.6" />
+                <GradientStop Color="#FFFFFF" Offset="1" />
             </LinearGradientBrush>
+            <LinearGradientBrush x:Key="ClearFill" StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#40FFFFFF" Offset="0" />
+                <GradientStop Color="#14FFFFFF" Offset="0.5" />
+                <GradientStop Color="#34FFFFFF" Offset="1" />
+            </LinearGradientBrush>
+            <!-- White that drifts through violet, cyan, pink and peach, like light in the edge of real glass. -->
             <LinearGradientBrush x:Key="GlassRim" StartPoint="0,0" EndPoint="1,1">
-                <GradientStop Color="#B0FFFFFF" Offset="0" />
-                <GradientStop Color="#20FFFFFF" Offset="0.5" />
-                <GradientStop Color="#60FFFFFF" Offset="1" />
+                <GradientStop Color="#FFFFFFFF" Offset="0" />
+                <GradientStop Color="#B0D9CCFF" Offset="0.3" />
+                <GradientStop Color="#90FFFFFF" Offset="0.5" />
+                <GradientStop Color="#C0BFF3F0" Offset="0.7" />
+                <GradientStop Color="#E0FFD9F3" Offset="0.87" />
+                <GradientStop Color="#FFFFF1DC" Offset="1" />
             </LinearGradientBrush>
-            <LinearGradientBrush x:Key="PrimaryFill" StartPoint="0,0" EndPoint="1,0">
-                <GradientStop Color="#3F6BF5" Offset="0" />
-                <GradientStop Color="#6D4FE0" Offset="1" />
+            <LinearGradientBrush x:Key="RainbowRim" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#8F7BFF" Offset="0" />
+                <GradientStop Color="#7FD8FF" Offset="0.35" />
+                <GradientStop Color="#7FF0E0" Offset="0.6" />
+                <GradientStop Color="#C58BFF" Offset="0.82" />
+                <GradientStop Color="#FF9BE0" Offset="1" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="PrimaryFill" StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#8A6EF7" Offset="0" />
+                <GradientStop Color="#5F43DB" Offset="0.32" />
+                <GradientStop Color="#6A4DE6" Offset="0.66" />
+                <GradientStop Color="#A88DFF" Offset="1" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="TealFill" StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#4FBDB4" Offset="0" />
+                <GradientStop Color="#1B857C" Offset="0.32" />
+                <GradientStop Color="#228F86" Offset="0.66" />
+                <GradientStop Color="#7FE3D6" Offset="1" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="AuroraFill" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#F8CBB6" Offset="0" />
+                <GradientStop Color="#DDB2E4" Offset="0.28" />
+                <GradientStop Color="#A99AF3" Offset="0.52" />
+                <GradientStop Color="#8CC8F0" Offset="0.76" />
+                <GradientStop Color="#7DEBDD" Offset="1" />
+            </LinearGradientBrush>
+            <!-- The bright line along the top of a control, and the light gathered along its bottom. -->
+            <LinearGradientBrush x:Key="Gloss" StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#58FFFFFF" Offset="0" />
+                <GradientStop Color="#00FFFFFF" Offset="0.22" />
+                <GradientStop Color="#00FFFFFF" Offset="0.74" />
+                <GradientStop Color="#50FFFFFF" Offset="1" />
+            </LinearGradientBrush>
+            <!-- Light that has passed through glass and lands in its shadow. -->
+            <LinearGradientBrush x:Key="Spill" StartPoint="0,0" EndPoint="1,0">
+                <GradientStop Color="#00FFFFFF" Offset="0" />
+                <GradientStop Color="#FFFFFFFF" Offset="0.55" />
+                <GradientStop Color="#FFFFE3C2" Offset="1" />
+            </LinearGradientBrush>
+            <SolidColorBrush x:Key="GlassShadow" Color="#2B2638" />
+
+            <LinearGradientBrush x:Key="KnobFill" StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#FFFFFF" Offset="0" />
+                <GradientStop Color="#E9E6EC" Offset="1" />
             </LinearGradientBrush>
 
+            <!-- White glass has a grey shadow. Coloured glass casts its own colour. -->
             <ControlTemplate x:Key="GlassFace" TargetType="ButtonBase">
                 <Grid x:Name="Body" RenderTransformOrigin="0.5,0.5">
+                                <Border x:Name="Under" Margin="7,9,-5,-9" CornerRadius="17" Background="{StaticResource GlassShadow}" Opacity="0.30" IsHitTestVisible="False">
+                                    <Border.Effect><BlurEffect Radius="13" /></Border.Effect>
+                                </Border>
+                                <Border x:Name="Light" Width="22" Height="8" CornerRadius="4" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,2,-9" Background="{StaticResource Spill}" Opacity="0" IsHitTestVisible="False">
+                                    <Border.Effect><BlurEffect Radius="7" /></Border.Effect>
+                                </Border>
                     <Border x:Name="Face" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1.2" CornerRadius="17" />
-                    <Border x:Name="Shine" Background="#1CFFFFFF" CornerRadius="17" Opacity="0" />
+                    <Border x:Name="Gloss" Margin="2" Background="{StaticResource Gloss}" CornerRadius="15" IsHitTestVisible="False" />
+                    <Border x:Name="Shine" Background="#30FFFFFF" CornerRadius="17" Opacity="0" IsHitTestVisible="False" />
                     <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" />
                 </Grid>
                 <ControlTemplate.Triggers>
+                    <Trigger Property="Tag" Value="Coloured">
+                        <Setter TargetName="Under" Property="Background" Value="{Binding Background, RelativeSource={RelativeSource TemplatedParent}}" />
+                        <Setter TargetName="Under" Property="Opacity" Value="0.8" />
+                        <Setter TargetName="Light" Property="Opacity" Value="0.8" />
+                    </Trigger>
+                    <Trigger Property="Tag" Value="Clear">
+                        <Setter TargetName="Under" Property="Background" Value="Transparent" />
+                        <Setter TargetName="Under" Property="BorderBrush" Value="{StaticResource GlassShadow}" />
+                        <Setter TargetName="Under" Property="BorderThickness" Value="7" />
+                        <Setter TargetName="Light" Property="Opacity" Value="0.8" />
+                    </Trigger>
+                    <Trigger Property="Tag" Value="Bare">
+                        <Setter TargetName="Under" Property="Visibility" Value="Collapsed" />
+                        <Setter TargetName="Gloss" Property="Visibility" Value="Collapsed" />
+                    </Trigger>
                     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Shine" Property="Opacity" Value="1" /></Trigger>
-                    <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Face" Property="BorderBrush" Value="#8FD3FF" /></Trigger>
+                    <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Face" Property="BorderBrush" Value="{DynamicResource AccentInk}" /></Trigger>
                     <Trigger Property="IsPressed" Value="True">
                         <Setter TargetName="Body" Property="RenderTransform">
                             <Setter.Value><ScaleTransform ScaleX="0.97" ScaleY="0.97" /></Setter.Value>
@@ -42,11 +124,13 @@
                     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Body" Property="Opacity" Value="0.45" /></Trigger>
                 </ControlTemplate.Triggers>
             </ControlTemplate>
+            <!-- Solid white, for everyday buttons. -->
             <Style x:Key="GlassButton" TargetType="Button">
-                <Setter Property="Foreground" Value="White" />
-                <Setter Property="Background" Value="{StaticResource GlassFill}" />
+                <Setter Property="Foreground" Value="{DynamicResource Ink}" />
+                <Setter Property="Background" Value="{DynamicResource GlassFill}" />
                 <Setter Property="BorderBrush" Value="{StaticResource GlassRim}" />
                 <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
                 <Setter Property="Padding" Value="16,7" />
                 <Setter Property="MinHeight" Value="34" />
                 <Setter Property="HorizontalContentAlignment" Value="Center" />
@@ -55,101 +139,200 @@
             </Style>
             <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource GlassButton}">
                 <Setter Property="Background" Value="{StaticResource PrimaryFill}" />
+                <Setter Property="Foreground" Value="White" />
+                <Setter Property="Tag" Value="Coloured" />
                 <Setter Property="FontWeight" Value="SemiBold" />
+            </Style>
+            <Style x:Key="TealButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+                <Setter Property="Background" Value="{StaticResource TealFill}" />
+            </Style>
+            <!-- See-through glass, for larger areas that can be clicked. -->
+            <Style x:Key="ClearButton" TargetType="Button" BasedOn="{StaticResource GlassButton}">
+                <Setter Property="Background" Value="{StaticResource ClearFill}" />
+                <Setter Property="Tag" Value="Clear" />
             </Style>
             <!-- No surface until pointed at: for tools that sit on glass already. -->
             <Style x:Key="BareButton" TargetType="Button" BasedOn="{StaticResource GlassButton}">
                 <Setter Property="Background" Value="#01FFFFFF" />
                 <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="Tag" Value="Bare" />
                 <Setter Property="MinHeight" Value="0" />
                 <Setter Property="Padding" Value="6" />
             </Style>
 
             <Style x:Key="NavItem" TargetType="RadioButton">
-                <Setter Property="Foreground" Value="White" />
+                <Setter Property="Foreground" Value="{DynamicResource Ink}" />
                 <Setter Property="Cursor" Value="Hand" />
-                <Setter Property="Margin" Value="0,2" />
+                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                <Setter Property="Margin" Value="0,3" />
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="RadioButton">
                             <Grid>
+                                <Border x:Name="Under" Margin="7,9,-5,-9" CornerRadius="18" Background="{StaticResource GlassShadow}" Opacity="0" IsHitTestVisible="False">
+                                    <Border.Effect><BlurEffect Radius="13" /></Border.Effect>
+                                </Border>
                                 <Border x:Name="Face" Background="#01FFFFFF" BorderBrush="Transparent" BorderThickness="1.2" CornerRadius="18" />
-                                <Border x:Name="Mark" Width="4" Height="26" CornerRadius="2" Background="#8FD3FF" HorizontalAlignment="Left" Margin="-6,0,0,0" Opacity="0" />
-                                <ContentPresenter x:Name="Inside" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="4,9" Opacity="0.78" />
+                                <Border x:Name="Mark" Height="4" CornerRadius="2" Background="{StaticResource PrimaryFill}" VerticalAlignment="Bottom" Margin="26,0,26,3" Opacity="0" />
+                                <ContentPresenter x:Name="Inside" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="4,9" Opacity="0.8" />
                             </Grid>
                             <ControlTemplate.Triggers>
-                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Face" Property="Background" Value="#18FFFFFF" /></Trigger>
+                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Face" Property="Background" Value="{DynamicResource HoverFill}" /></Trigger>
                                 <Trigger Property="IsChecked" Value="True">
-                                    <Setter TargetName="Face" Property="Background" Value="{StaticResource GlassFill}" />
+                                    <Setter TargetName="Face" Property="Background" Value="{DynamicResource GlassFill}" />
                                     <Setter TargetName="Face" Property="BorderBrush" Value="{StaticResource GlassRim}" />
+                                    <Setter TargetName="Under" Property="Opacity" Value="0.3" />
                                     <Setter TargetName="Mark" Property="Opacity" Value="1" />
                                     <Setter TargetName="Inside" Property="Opacity" Value="1" />
                                 </Trigger>
-                                <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Face" Property="BorderBrush" Value="#8FD3FF" /></Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Face" Property="BorderBrush" Value="{DynamicResource AccentInk}" /></Trigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>
                     </Setter.Value>
                 </Setter>
             </Style>
+
             <Style x:Key="TabItemPill" TargetType="RadioButton">
-                <Setter Property="Foreground" Value="White" />
+                <Setter Property="Foreground" Value="{DynamicResource Ink}" />
                 <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
                 <Setter Property="Margin" Value="0,0,4,0" />
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="RadioButton">
                             <Grid>
+                                <Border x:Name="Under" Margin="7,9,-5,-9" CornerRadius="17" Background="{StaticResource GlassShadow}" Opacity="0" IsHitTestVisible="False">
+                                    <Border.Effect><BlurEffect Radius="13" /></Border.Effect>
+                                </Border>
                                 <Border x:Name="Face" Background="#01FFFFFF" BorderBrush="Transparent" BorderThickness="1.2" CornerRadius="17" />
-                                <ContentPresenter x:Name="Inside" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="15,7" Opacity="0.8" />
+                                <Border x:Name="Mark" Height="4" CornerRadius="2" Background="{StaticResource PrimaryFill}" VerticalAlignment="Bottom" Margin="18,0,18,2" Opacity="0" />
+                                <ContentPresenter x:Name="Inside" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="16,7" Opacity="0.85" />
                             </Grid>
                             <ControlTemplate.Triggers>
-                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Face" Property="Background" Value="#18FFFFFF" /></Trigger>
+                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Face" Property="Background" Value="{DynamicResource HoverFill}" /></Trigger>
                                 <Trigger Property="IsChecked" Value="True">
-                                    <Setter TargetName="Face" Property="Background" Value="{StaticResource GlassFill}" />
+                                    <Setter TargetName="Face" Property="Background" Value="{DynamicResource GlassFill}" />
                                     <Setter TargetName="Face" Property="BorderBrush" Value="{StaticResource GlassRim}" />
+                                    <Setter TargetName="Under" Property="Opacity" Value="0.3" />
+                                    <Setter TargetName="Mark" Property="Opacity" Value="1" />
                                     <Setter TargetName="Inside" Property="Opacity" Value="1" />
                                 </Trigger>
-                                <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Face" Property="BorderBrush" Value="#8FD3FF" /></Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Face" Property="BorderBrush" Value="{DynamicResource AccentInk}" /></Trigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>
                     </Setter.Value>
                 </Setter>
             </Style>
 
-            <Style x:Key="Switch" TargetType="CheckBox">
+            <!-- A small violet square, so it is not mistaken for a radio button. -->
+            <Style TargetType="CheckBox">
+                <Setter Property="Foreground" Value="{DynamicResource Ink}" />
                 <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="CheckBox">
-                            <Grid Width="46" Height="26" Background="#01FFFFFF">
-                                <Border x:Name="Track" CornerRadius="13" Background="#2AFFFFFF" BorderBrush="#80FFFFFF" BorderThickness="1.2" />
-                                <Ellipse x:Name="Knob" Width="16" Height="16" Fill="White" HorizontalAlignment="Left" Margin="5,0" />
-                            </Grid>
+                            <StackPanel Orientation="Horizontal" Background="#01FFFFFF">
+                                <Border x:Name="Square" Width="18" Height="18" CornerRadius="5" Background="#70FFFFFF" BorderBrush="#6A4DE6" BorderThickness="1.6" VerticalAlignment="Center">
+                                    <Path x:Name="Tick" Data="M3,7.5 L6.2,10.8 L12,4" Stroke="White" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Visibility="Collapsed" />
+                                </Border>
+                                <ContentPresenter Margin="8,3,0,3" VerticalAlignment="Center" />
+                            </StackPanel>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsChecked" Value="True">
-                                    <Setter TargetName="Track" Property="Background" Value="#22A873" />
-                                    <Setter TargetName="Track" Property="BorderBrush" Value="#9CF0CE" />
-                                    <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right" />
-                                    <Setter TargetName="Knob" Property="Width" Value="18" />
-                                    <Setter TargetName="Knob" Property="Height" Value="18" />
+                                    <Setter TargetName="Square" Property="Background" Value="{StaticResource PrimaryFill}" />
+                                    <Setter TargetName="Tick" Property="Visibility" Value="Visible" />
                                 </Trigger>
-                                <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Track" Property="BorderBrush" Value="#8FD3FF" /></Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Square" Property="BorderBrush" Value="{DynamicResource Ink}" /></Trigger>
+                                <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45" /></Trigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>
                     </Setter.Value>
                 </Setter>
             </Style>
 
-            <!-- Text typed straight onto a coloured surface: sticky notes and the AI bar. -->
-            <Style x:Key="PlainText" TargetType="TextBox">
-                <Setter Property="Background" Value="Transparent" />
-                <Setter Property="Foreground" Value="White" />
-                <Setter Property="CaretBrush" Value="White" />
+            <!-- Clear glass with a rainbow edge and a white knob. -->
+            <Style x:Key="Switch" TargetType="CheckBox">
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="CheckBox">
+                            <Grid Width="54" Height="28" Background="#01FFFFFF">
+                                <Border x:Name="Glow" Margin="6,8,-4,-8" CornerRadius="14" BorderBrush="{StaticResource GlassShadow}" BorderThickness="6" Opacity="0.22">
+                                    <Border.Effect><BlurEffect Radius="11" /></Border.Effect>
+                                </Border>
+                                <Border x:Name="Track" CornerRadius="14" Background="{StaticResource ClearFill}" BorderBrush="{StaticResource RainbowRim}" BorderThickness="1.8" />
+                                <Grid x:Name="Knob" Width="26" Height="26" HorizontalAlignment="Left" Margin="1,0">
+                                    <Ellipse Fill="#80201C30" Margin="4,6,-4,-6"><Ellipse.Effect><BlurEffect Radius="9" /></Ellipse.Effect></Ellipse>
+                                    <Ellipse Fill="{StaticResource KnobFill}" Stroke="White" StrokeThickness="0.8" />
+                                </Grid>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter TargetName="Track" Property="Background" Value="{StaticResource PrimaryFill}" />
+                                    <Setter TargetName="Glow" Property="Background" Value="{StaticResource PrimaryFill}" />
+                                    <Setter TargetName="Glow" Property="BorderThickness" Value="0" />
+                                    <Setter TargetName="Glow" Property="Opacity" Value="0.75" />
+                                    <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right" />
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Track" Property="BorderBrush" Value="{DynamicResource AccentInk}" /></Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Where text is typed, without the scroll bars of the system's scroll area. The text box hands it its own padding. -->
+            <ControlTemplate x:Key="TextArea" TargetType="ScrollViewer">
+                <ScrollContentPresenter CanContentScroll="{TemplateBinding CanContentScroll}" Margin="{TemplateBinding Padding}" />
+            </ControlTemplate>
+            <!-- Every text box is a solid white pill. -->
+            <Style TargetType="TextBox">
+                <Setter Property="Foreground" Value="#0E1024" />
+                <Setter Property="CaretBrush" Value="#5B46D9" />
+                <Setter Property="SelectionBrush" Value="#8F7BFF" />
+                <Setter Property="Background" Value="#F7F5F7" />
+                <Setter Property="BorderBrush" Value="{StaticResource GlassRim}" />
+                <Setter Property="Padding" Value="11,2" />
+                <Setter Property="MinHeight" Value="34" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="TextBox">
-                            <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
-                                <ScrollViewer x:Name="PART_ContentHost" />
+                            <Grid>
+                                <Border x:Name="Under" Margin="7,9,-5,-9" CornerRadius="17" Background="{StaticResource GlassShadow}" Opacity="0.30" IsHitTestVisible="False">
+                                    <Border.Effect><BlurEffect Radius="13" /></Border.Effect>
+                                </Border>
+                                <Border x:Name="Face" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1.4" CornerRadius="17">
+                                    <Grid>
+                                        <!-- An empty box says what it is for, in the words of its tooltip. -->
+                                        <TextBlock x:Name="Hint" Text="{TemplateBinding ToolTip}" Foreground="#6A6675" Margin="14,0" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" IsHitTestVisible="False" Visibility="Collapsed" />
+                                        <ScrollViewer x:Name="PART_ContentHost" Template="{StaticResource TextArea}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="False" />
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="Text" Value=""><Setter TargetName="Hint" Property="Visibility" Value="Visible" /></Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Face" Property="BorderBrush" Value="{StaticResource RainbowRim}" /></Trigger>
+                                <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Face" Property="Opacity" Value="0.5" /></Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Text typed straight onto a coloured surface: sticky notes and the search bar. -->
+            <Style x:Key="PlainText" TargetType="TextBox">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="Foreground" Value="{DynamicResource Ink}" />
+                <Setter Property="CaretBrush" Value="{DynamicResource Ink}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="TextBox">
+                            <Border Background="{TemplateBinding Background}">
+                                <ScrollViewer x:Name="PART_ContentHost" Template="{StaticResource TextArea}" />
                             </Border>
                         </ControlTemplate>
                     </Setter.Value>

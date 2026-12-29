@@ -1,57 +1,57 @@
 using Tidyshelf.Core.Looks;
 using Tidyshelf.Core.Model;
+using Tidyshelf.Core.Storage;
 
 namespace Tidyshelf.Core.Tests;
 
 public class GlassTests
 {
     [Fact]
-    public void New_boxes_are_night_glass()
-    {
-        var style = new BoxStyle();
-
-        Assert.False(style.Blur);
-        Assert.Equal(GlassFinish.Night, Glass.FinishOf(style));
-    }
+    public void New_boxes_are_clear_glass() => Assert.Equal(GlassFinish.Clear, Glass.FinishOf(new BoxStyle()));
 
     [Theory]
-    [InlineData(GlassFinish.Clear, false)]
-    [InlineData(GlassFinish.Frost, true)]
-    [InlineData(GlassFinish.Night, false)]
-    public void Each_finish_is_recognised_and_only_frost_needs_dark_text(GlassFinish finish, bool darkText)
+    [InlineData(GlassFinish.Clear)]
+    [InlineData(GlassFinish.Frost)]
+    [InlineData(GlassFinish.Night)]
+    public void Each_finish_is_recognised(GlassFinish finish)
     {
         var style = new BoxStyle();
 
         Glass.Apply(style, finish);
 
-        Assert.False(style.Blur);
         Assert.Equal(finish, Glass.FinishOf(style));
-        Assert.Equal(darkText, Glass.NeedsDarkText(style));
     }
 
     [Fact]
-    public void Blur_that_earlier_versions_turned_on_by_themselves_is_off_after_an_update()
-    {
-        var style = System.Text.Json.JsonSerializer.Deserialize<BoxStyle>("""{ "Glass": true, "Color": "#2A1512" }""", Tidyshelf.Core.Storage.Json.Options)!;
+    public void A_colour_of_your_own_is_no_finish() => Assert.Null(Glass.FinishOf(new BoxStyle { Color = "#336699" }));
 
-        Assert.False(style.Blur);
-        Assert.Equal("#2A1512", style.Color);
+    [Fact]
+    public void The_dark_glass_of_earlier_versions_becomes_clear_when_a_state_is_read()
+    {
+        var state = AppState.CreateDefault();
+        (state.Settings.Style.Color, state.Settings.Style.Opacity) = ("#10143A", 0.62);
+
+        Assert.Equal(GlassFinish.Clear, Glass.FinishOf(Json.ReadState(Json.Write(state))!.Settings.Style));
     }
 
     [Fact]
-    public void A_colour_of_your_own_is_no_finish()
+    public void An_earlier_theme_keeps_its_colour_but_lets_the_wallpaper_through()
     {
-        Assert.Null(Glass.FinishOf(new BoxStyle { Color = "#336699" }));
+        var ember = Theme.BuiltIn.Single(t => t.Name == "Ember").Boxes;
+        var state = AppState.CreateDefault();
+        (state.Settings.Style.Color, state.Settings.Style.Opacity) = ("#2A1512", 0.66);
+
+        var style = Json.ReadState(Json.Write(state))!.Settings.Style;
+
+        Assert.Equal((ember.Color, ember.Opacity), (style.Color, style.Opacity));
     }
 
-    [Theory]
-    [InlineData("#FFFFFF", 0.9, true)]
-    [InlineData("#FFFFFF", 0.1, false)]
-    [InlineData("#80FFFFFF", 0.9, true)]
-    [InlineData("#000000", 0.9, false)]
-    [InlineData("not a colour", 0.9, false)]
-    public void Dark_text_only_on_a_light_and_mostly_solid_box(string colour, double opacity, bool dark)
+    [Fact]
+    public void A_look_you_chose_yourself_is_left_alone()
     {
-        Assert.Equal(dark, Glass.NeedsDarkText(new BoxStyle { Color = colour, Opacity = opacity }));
+        var state = AppState.CreateDefault();
+        (state.Settings.Style.Color, state.Settings.Style.Opacity) = ("#10143A", 0.9);
+
+        Assert.Equal(0.9, Json.ReadState(Json.Write(state))!.Settings.Style.Opacity);
     }
 }

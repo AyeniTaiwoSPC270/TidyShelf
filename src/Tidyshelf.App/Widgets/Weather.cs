@@ -22,7 +22,7 @@ internal sealed class WeatherWidget(AppState state, Action changed) : Widget("we
         var now = new TextBlock { FontSize = 46, FontWeight = FontWeights.Light, VerticalAlignment = VerticalAlignment.Center };
         var detail = new TextBlock { TextWrapping = TextWrapping.Wrap, FontSize = 13 };
         var sky = new ContentControl { Focusable = false, Margin = new Thickness(0, 0, 14, 0), Content = Sky(2) };
-        var search = new TextBox { Width = 160 };
+        var search = new TextBox { Width = 160, ToolTip = L.T("Find city") };
         System.Windows.Automation.AutomationProperties.SetName(search, L.T("City"));
         var found = new ListBox { MaxHeight = 90, DisplayMemberPath = nameof(City.Name), Visibility = Visibility.Collapsed };
         var finder = new StackPanel { Visibility = Visibility.Collapsed };

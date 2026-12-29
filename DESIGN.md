@@ -1,6 +1,6 @@
 # Tidyshelf design
 
-Status: **D Liquid Glass is chosen and applied** (A to C were turned down). Version 0.3.0 not yet seen on Windows.
+Status: **D Liquid Glass is chosen and applied** (A to C were turned down). Version 0.4.0 not yet seen on Windows.
 
 ## Where this comes from
 The app's current dark boxes, and Windows 11 conventions. No comparison websites: they were
@@ -37,15 +37,19 @@ A see-through glass style in the Apple manner: blurred, colour-boosted panels wi
 top-left edge and a soft moving highlight. Radius 28 (boxes), pill buttons, three finishes:
 Clear, Frost (light, dark text) and Night. The preview is a scroll-driven web page.
 
-The app cannot copy it exactly: Windows gives a window background blur, not light bending,
-and per-window blur behaves differently between Windows versions. To be tried on a PC.
-
-### What the app does
-- **Surface**: a tint with a brighter top-left, a lit rim, corners of 22, Windows blur behind boxes and
-  widgets. Windows paint a deep blue backdrop with pools of colour. Widgets are always Night.
-- **Main window**: an icon rail for sections, pills for the pages in a section, dark glass cards.
-  A name and one plain line on the left, its control on the right. On or off is always a switch.
+### What the app does (0.4.0, after pictures the owner sent)
+- **Windows**: one light look. A warm beige wall with a soft slate shadow, a clear pane with a bright rim
+  in front of it, near-black text (`#0E1024`).
+- **Shadows** are long, soft and to the lower right. Clear glass casts only an outline, with a warm spot of
+  light in it. Coloured glass casts its own colour.
+- **Buttons**: violet for the main action, teal for the second, white for everyday ones. Text boxes are
+  white pills. A switch is clear glass with a rainbow edge and a white knob, violet when on.
+- **The one important card on a page** may be peach to violet to aqua (Home).
+- **Boxes and widgets** are drawn by the app (`LiquidGlass`): the wallpaper blurred in the middle, bent at
+  a curved edge with a slight colour fringe, a rainbow rim, light falling through the lower right corner.
+  Text turns white or near-black to suit the wallpaper behind it.
+- **Without a known wallpaper** (live wallpaper, or another program painting the desktop) boxes are tinted
+  see-through glass. A wrong picture is never shown.
 - **Choices you can see**: styles, titles, themes and widgets are picked from small live pictures.
 - **Boxes**: 48 px icons in 84 by 98 cells, centred title, tools shown only while pointed at.
 - **Icons**: our own line set, 24 px grid, 1.8 px round strokes (`Icons.cs`).
-- The moving highlight and light bending from the web preview are not in the app.

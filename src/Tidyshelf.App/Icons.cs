@@ -46,12 +46,13 @@ internal static class Icons
 
     public static FrameworkElement Get(string data, double size, Brush? stroke = null, double thickness = 1.8)
     {
-        var canvas = new Canvas { Width = 24, Height = 24 };
-        canvas.Children.Add(new System.Windows.Shapes.Path
+        var line = new System.Windows.Shapes.Path
         {
-            Data = Geometry.Parse(data), Stroke = stroke ?? Brushes.White, StrokeThickness = thickness,
+            Data = Geometry.Parse(data), Stroke = stroke, StrokeThickness = thickness,
             StrokeLineJoin = PenLineJoin.Round, StrokeStartLineCap = PenLineCap.Round, StrokeEndLineCap = PenLineCap.Round,
-        });
+        };
+        if (stroke == null) line.SetResourceReference(System.Windows.Shapes.Shape.StrokeProperty, "Ink");
+        var canvas = new Canvas { Width = 24, Height = 24, Children = { line } };
         return new Viewbox { Width = size, Height = size, Child = canvas, IsHitTestVisible = false };
     }
 }

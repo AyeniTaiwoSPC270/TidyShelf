@@ -60,3 +60,17 @@ Choices made where `BUILD.md` was silent or could not be followed as written.
 - The owner does not want AI in Tidyshelf. The AI page, bar and tools, pet chat and pet-from-photo are gone.
 - The owner then asked for the desktop pet to go as well.
 - **Saved AI keys are deleted** the next time the app starts, because nothing can use them.
+
+## Glass drawn by the app (0.4.0)
+
+- Windows cannot bend light behind a window, but only the wallpaper is behind a box. So the app **draws the
+  glass itself** from the wallpaper file, and no longer uses the undocumented blur for boxes and widgets.
+- The picture is **compared with the visible desktop**. If another program paints a different one, the
+  desktop is asked to draw itself; if that does not match either, plain see-through glass is used.
+- **Old built-in looks are replaced once** when the settings are read (the dark default, Clear, Frost and the
+  themes). A colour or opacity you chose yourself stays.
+- **Windows of the app are always light**, as in the owner's picture. Widgets use dark or light text to suit
+  the wallpaper.
+- A box window is 26 px larger on each side for its shadow. Clicks there go to the box next to it, but not
+  to the desktop below.
+- **Crashes while starting are written to `error.log`** too. Before, only later ones were.

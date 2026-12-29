@@ -14,7 +14,7 @@ internal sealed class StartLauncher : Window
 {
     private readonly Core.Model.Settings _settings;
     private readonly Action _changed;
-    private readonly TextBox _search = new() { FontSize = 16, Margin = new Thickness(0, 0, 0, 8) };
+    private readonly TextBox _search = new() { FontSize = 16, Margin = new Thickness(0, 0, 0, 14), ToolTip = L.T("Search apps") };
     private readonly Panel _apps;
     private readonly WrapPanel _pinned = new();
     private readonly List<ItemRef> _all;

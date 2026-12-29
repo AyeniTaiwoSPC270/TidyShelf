@@ -18,7 +18,8 @@ internal sealed class PomodoroWidget(PomodoroTimer timer) : Widget("pomodoro", L
         var phase = new TextBlock { HorizontalAlignment = HorizontalAlignment.Center, Opacity = 0.85, FontSize = 13 };
         var left = new TextBlock { FontSize = 30, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center };
         var words = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children = { left, phase } };
-        var track = new System.Windows.Shapes.Ellipse { Stroke = new SolidColorBrush(Color.FromArgb(0x33, 255, 255, 255)), StrokeThickness = Line };
+        var track = new System.Windows.Shapes.Ellipse { Opacity = 0.2, StrokeThickness = Line };
+        track.SetResourceReference(System.Windows.Shapes.Shape.StrokeProperty, "Ink");
         var arc = new System.Windows.Shapes.Path { StrokeThickness = Line, StrokeStartLineCap = PenLineCap.Round, StrokeEndLineCap = PenLineCap.Round };
         var ring = new Grid { Width = Side, Height = Side, Children = { track, arc, words } };
 

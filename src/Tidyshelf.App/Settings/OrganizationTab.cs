@@ -21,7 +21,7 @@ internal partial class SettingsWindow
         return new Border
         {
             Child = inside, Padding = new Thickness(12, 4, 12, 5), Margin = new Thickness(0, 3, 6, 3), CornerRadius = new CornerRadius(14),
-            Background = new SolidColorBrush(Color.FromArgb(0x26, 255, 255, 255)), VerticalAlignment = VerticalAlignment.Center,
+            Background = new SolidColorBrush(Color.FromArgb(0x80, 255, 255, 255)), VerticalAlignment = VerticalAlignment.Center,
         };
     }
 
@@ -73,10 +73,10 @@ internal partial class SettingsWindow
         else
         {
             var target = new ComboBox { Width = 240, ItemsSource = boxes.Select(b => b.Title).ToList(), SelectedIndex = 0 };
-            var checks = types.Select(t => new CheckBox { Content = L.T(t.Name), Foreground = Brushes.White, Margin = new Thickness(0, 0, 14, 4) }).ToList();
+            var checks = types.Select(t => new CheckBox { Content = L.T(t.Name), Margin = new Thickness(0, 0, 14, 4) }).ToList();
             var wrap = new WrapPanel();
             foreach (var check in checks) wrap.Children.Add(check);
-            var rest = new CheckBox { Content = L.T("Everything else"), Foreground = Brushes.White };
+            var rest = new CheckBox { Content = L.T("Everything else") };
             wrap.Children.Add(rest);
             var contains = new TextBox { Width = 240 };
             add.AddRange(
@@ -94,7 +94,7 @@ internal partial class SettingsWindow
             ]);
         }
 
-        var typeName = new TextBox { Width = 140 };
+        var typeName = new TextBox { Width = 140, ToolTip = L.T("Name") };
         var extensions = new TextBox { Width = 200 };
         System.Windows.Automation.AutomationProperties.SetName(typeName, L.T("Name of the type"));
         System.Windows.Automation.AutomationProperties.SetName(extensions, L.T("File extensions"));

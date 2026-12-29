@@ -65,16 +65,18 @@ public partial class App : Application
             return;
         }
 
+        // Whatever goes wrong, also while starting, it is written down and the desktop icons come back.
+        AppDomain.CurrentDomain.UnhandledException += (_, args) =>
+        {
+            if (args.ExceptionObject is Exception error) Log(error);
+            if (_host != null) _host.Shutdown();
+            else DesktopIcons.SetVisible(true);
+        };
+
         DesktopHost.Start();
         _host = new AppHost(new Store(DataFolder));
         _instance.Listen(received => Dispatcher.BeginInvoke(() => _host.Run(received)));
 
-        // Whatever goes wrong, the desktop icons come back.
-        DispatcherUnhandledException += (_, args) =>
-        {
-            _host.Shutdown();
-            Log(args.Exception);
-        };
         SessionEnding += (_, _) => _host.Shutdown();
         if (command == "new-box") _host.Run(command);
         else if (!e.Args.Contains("--startup")) _host.ShowHome();

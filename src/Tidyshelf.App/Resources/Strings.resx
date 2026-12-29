@@ -89,6 +89,7 @@
   <data name="Close" xml:space="preserve"><value>Close</value></data>
   <data name="New Tidyshelf box" xml:space="preserve"><value>New Tidyshelf box</value></data>
   <data name="Recycle Bin" xml:space="preserve"><value>Recycle Bin</value></data>
+  <data name="Search apps" xml:space="preserve"><value>Search apps</value></data>
   <data name="Sleep" xml:space="preserve"><value>Sleep</value></data>
   <data name="Restart" xml:space="preserve"><value>Restart</value></data>
   <data name="Restart this PC now?" xml:space="preserve"><value>Restart this PC now?</value></data>
@@ -98,7 +99,6 @@
   <data name="Sign out now?" xml:space="preserve"><value>Sign out now?</value></data>
   <data name="Pinned (right-click an app to pin it)" xml:space="preserve"><value>Pinned (right-click an app to pin it)</value></data>
   <data name="All apps" xml:space="preserve"><value>All apps</value></data>
-  <data name="Search apps" xml:space="preserve"><value>Search apps</value></data>
   <data name="Copied to the clipboard and saved to {0}" xml:space="preserve"><value>Copied to the clipboard and saved to {0}</value></data>
   <data name="School" xml:space="preserve"><value>School</value></data>
   <data name="Glass finish" xml:space="preserve"><value>Glass finish</value></data>
@@ -106,7 +106,7 @@
   <data name="Frost" xml:space="preserve"><value>Frost</value></data>
   <data name="Night" xml:space="preserve"><value>Night</value></data>
   <data name="Box colour" xml:space="preserve"><value>Box colour</value></data>
-  <data name="Opacity" xml:space="preserve"><value>Opacity</value></data>
+  <data name="Amount of colour" xml:space="preserve"><value>Amount of colour</value></data>
   <data name="Fade when the pointer is away" xml:space="preserve"><value>Fade when the pointer is away</value></data>
   <data name="Opacity when away" xml:space="preserve"><value>Opacity when away</value></data>
   <data name="Title font" xml:space="preserve"><value>Title font</value></data>
@@ -118,8 +118,6 @@
   <data name="Never" xml:space="preserve"><value>Never</value></data>
   <data name="Show titles in tab mode" xml:space="preserve"><value>Show titles in tab mode</value></data>
   <data name="Details" xml:space="preserve"><value>Details</value></data>
-  <data name="Blur behind boxes" xml:space="preserve"><value>Blur behind boxes</value></data>
-  <data name="Does not work on every PC. Turn it off if you see black corners." xml:space="preserve"><value>Does not work on every PC. Turn it off if you see black corners.</value></data>
   <data name="Rounded corners" xml:space="preserve"><value>Rounded corners</value></data>
   <data name="Bright edge" xml:space="preserve"><value>Bright edge</value></data>
   <data name="Arrows on shortcuts" xml:space="preserve"><value>Arrows on shortcuts</value></data>
@@ -211,6 +209,7 @@
   <data name="Name contains (optional)" xml:space="preserve"><value>Name contains (optional)</value></data>
   <data name="Add rule" xml:space="preserve"><value>Add rule</value></data>
   <data name="Choose a type or enter part of a name." xml:space="preserve"><value>Choose a type or enter part of a name.</value></data>
+  <data name="Name" xml:space="preserve"><value>Name</value></data>
   <data name="Name of the type" xml:space="preserve"><value>Name of the type</value></data>
   <data name="File extensions" xml:space="preserve"><value>File extensions</value></data>
   <data name="Rules" xml:space="preserve"><value>Rules</value></data>
@@ -287,7 +286,6 @@
   <data name="Pictures and videos" xml:space="preserve"><value>Pictures and videos</value></data>
   <data name="Restore previous wallpaper" xml:space="preserve"><value>Restore previous wallpaper</value></data>
   <data name="Sort by" xml:space="preserve"><value>Sort by</value></data>
-  <data name="Name" xml:space="preserve"><value>Name</value></data>
   <data name="Newest" xml:space="preserve"><value>Newest</value></data>
   <data name="Apply pictures to" xml:space="preserve"><value>Apply pictures to</value></data>
   <data name="Live wallpapers play on the main monitor and pause for full-screen apps, the lock screen and battery saver." xml:space="preserve"><value>Live wallpapers play on the main monitor and pause for full-screen apps, the lock screen and battery saver.</value></data>
@@ -362,13 +360,13 @@
   <data name="Something to do" xml:space="preserve"><value>Something to do</value></data>
   <data name="Add" xml:space="preserve"><value>Add</value></data>
   <data name="Weather" xml:space="preserve"><value>Weather</value></data>
+  <data name="Find city" xml:space="preserve"><value>Find city</value></data>
   <data name="City" xml:space="preserve"><value>City</value></data>
   <data name="Choose your city." xml:space="preserve"><value>Choose your city.</value></data>
   <data name="wind {0:0} km/h" xml:space="preserve"><value>wind {0:0} km/h</value></data>
   <data name="Offline: not up to date." xml:space="preserve"><value>Offline: not up to date.</value></data>
   <data name="No city found." xml:space="preserve"><value>No city found.</value></data>
   <data name="Offline: the search needs the internet." xml:space="preserve"><value>Offline: the search needs the internet.</value></data>
-  <data name="Find city" xml:space="preserve"><value>Find city</value></data>
   <data name="Change city" xml:space="preserve"><value>Change city</value></data>
   <data name="Weather data by Open-Meteo.com (CC BY 4.0)" xml:space="preserve"><value>Weather data by Open-Meteo.com (CC BY 4.0)</value></data>
   <data name="Close {0}" xml:space="preserve"><value>Close {0}</value></data>

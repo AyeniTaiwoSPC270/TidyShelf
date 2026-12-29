@@ -7,12 +7,12 @@ public record Theme(string Name, string Wallpaper, bool Dark, string Accent, Box
 {
     public static IReadOnlyList<Theme> BuiltIn { get; } =
     [
-        With("Harbour", "Deep Lagoon", true, "#89C2D9", "#0E2233", 0.66),
-        With("Fern", "Fern Valley", true, "#B7E4A8", "#14281C", 0.66),
-        With("Ember", "Ember Dusk", true, "#FFB38A", "#2A1512", 0.66),
-        With("Lilac", "Night Peaks", true, "#D9CCFF", "#241B3D", 0.64),
-        Make("Graphite", "#101214", "#3A4048", true, "#C9D1D9", "#16181B", 0.78),
-        With("Dawn", "Rose Dunes", false, "#FFF1D6", "#5B3A4A", 0.62),
+        With("Harbour", "Deep Lagoon", true, "#89C2D9", "#0E2233", 0.22),
+        With("Fern", "Fern Valley", true, "#B7E4A8", "#14281C", 0.22),
+        With("Ember", "Ember Dusk", true, "#FFB38A", "#2A1512", 0.22),
+        With("Lilac", "Night Peaks", true, "#D9CCFF", "#241B3D", 0.22),
+        Make("Graphite", "#101214", "#3A4048", true, "#C9D1D9", "#16181B", 0.40),
+        With("Dawn", "Rose Dunes", false, "#FFF1D6", "#5B3A4A", 0.22),
     ];
 
     public string? Picture => Wallpaper.StartsWith("picture:", StringComparison.Ordinal) ? Wallpaper["picture:".Length..] : null;

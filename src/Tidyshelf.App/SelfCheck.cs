@@ -78,7 +78,7 @@ internal static class SelfCheck
             await Step("appearance options", () =>
             {
                 var style = boxes.Settings.Style;
-                (style.Blur, style.FadeWhenAway, style.Titles, style.Icons) = (true, true, TitleMode.Hover, IconStyle.Circle);
+                (style.FadeWhenAway, style.Titles, style.Icons) = (true, TitleMode.Hover, IconStyle.Circle);
                 boxes.Refresh();
             });
             await Step("pages", () => { boxes.AddPage(); boxes.NextPage(); });

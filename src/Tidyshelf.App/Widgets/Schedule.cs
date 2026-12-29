@@ -38,10 +38,12 @@ internal sealed class ScheduleWidget(AppState state, Action changed) : Widget("s
             var busy = state.Events.Any(e => Happens(e, date));
             var cell = Ui.Button("", () => Render(date));
             cell.SetResourceReference(FrameworkElement.StyleProperty, date == day ? "PrimaryButton" : "BareButton");
+            var dot = new System.Windows.Shapes.Ellipse { Width = 5, Height = 5, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 2, 0, 0) };
+            if (busy) dot.SetBinding(System.Windows.Shapes.Shape.FillProperty, new System.Windows.Data.Binding("Foreground") { Source = cell });
             cell.Content = Ui.Stack(
                 new TextBlock { Text = format.GetShortestDayName(date.DayOfWeek), FontSize = 11, Opacity = 0.8, HorizontalAlignment = HorizontalAlignment.Center },
                 new TextBlock { Text = date.Day.ToString(), FontWeight = date == DateTime.Today ? FontWeights.Bold : FontWeights.Normal, HorizontalAlignment = HorizontalAlignment.Center },
-                new System.Windows.Shapes.Ellipse { Width = 5, Height = 5, Fill = busy ? Brushes.White : Brushes.Transparent, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 2, 0, 0) });
+                dot);
             (cell.Padding, cell.Margin, cell.HorizontalAlignment) = (new Thickness(0, 5, 0, 5), new Thickness(1), HorizontalAlignment.Stretch);
             System.Windows.Automation.AutomationProperties.SetName(cell, date.ToString("D"));
             week.Children.Add(cell);
@@ -54,8 +56,8 @@ internal sealed class ScheduleWidget(AppState state, Action changed) : Widget("s
                 L.F("Remove {0}", e.Title), () => { state.Events.Remove(e); changed(); Render(day); }));
         if (today.Count == 0) panel.Children.Add(Ui.Hint(L.T("No reminders on this day.")));
 
-        var title = new TextBox { Width = 130, ToolTip = L.T("What to remind you of") };
-        var time = new TextBox { Width = 58, Text = "09:00", ToolTip = L.T("Time") };
+        var title = new TextBox { Width = 176, ToolTip = L.T("What to remind you of") };
+        var time = new TextBox { Width = 72, Text = "09:00", ToolTip = L.T("Time") };
         var repeat = new ComboBox { Width = 92, ItemsSource = new[] { L.T("Once"), L.T("Daily"), L.T("Weekly"), L.T("Monthly") }, SelectedIndex = 0, ToolTip = L.T("Repeat") };
         foreach (var box in new Control[] { title, time, repeat }) System.Windows.Automation.AutomationProperties.SetName(box, (string)box.ToolTip);
         panel.Children.Add(Ui.Wrap(title, time, repeat, Ui.Button(L.T("Add reminder"), () =>
@@ -87,7 +89,7 @@ internal sealed class ScheduleWidget(AppState state, Action changed) : Widget("s
         }
         text.KeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Enter) AddTodo(); };
         panel.Children.Add(Ui.Row(text, Ui.IconButton(Icons.Plus, L.T("Add"), AddTodo, 32, 14)));
-        View.Content = new ScrollViewer { Content = panel, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Foreground = Brushes.White };
+        View.Content = new ScrollViewer { Content = panel, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
     }
 
     private static DockPanel Line(UIElement content, string removeName, Action remove)

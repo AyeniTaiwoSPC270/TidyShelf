@@ -16,6 +16,7 @@ internal partial class AppHost
     partial void StartFeatures()
     {
         Widgets = CreateWidgets().ToList();
+        Wallpapers.DesktopBackdrop.Start();
         ShowWidgets();
         StartLiveWallpaper();
         // Keys saved for the AI tools of 0.3.1 and earlier. Nothing can use them any more.
@@ -115,6 +116,7 @@ internal partial class AppHost
     partial void StopFeatures()
     {
         _minute.Stop();
+        Wallpapers.DesktopBackdrop.Stop();
         _live?.Dispose();
         _private?.Close();
         Taskbar.Restore();

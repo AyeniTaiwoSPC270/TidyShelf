@@ -18,19 +18,19 @@ internal class GlassWindow : Window
     {
         Title = title;
         Sharpen(this);
-        Foreground = Brushes.White;
-        Background = new SolidColorBrush(Color.FromRgb(13, 17, 48));
+        Foreground = new SolidColorBrush(Color.FromRgb(0x0E, 0x10, 0x24));
+        Background = new SolidColorBrush(Color.FromRgb(222, 211, 202));
         FontFamily = new FontFamily("Segoe UI Variable Text, Segoe UI");
         FontSize = 14;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
         ResizeMode = resizable ? ResizeMode.CanResize : ResizeMode.CanMinimize;
         WindowChrome.SetWindowChrome(this, new WindowChrome
         {
-            CaptionHeight = 44, CornerRadius = new CornerRadius(0), GlassFrameThickness = new Thickness(0, 0, 0, 1),
+            CaptionHeight = 52, CornerRadius = new CornerRadius(0), GlassFrameThickness = new Thickness(0, 0, 0, 1),
             ResizeBorderThickness = new Thickness(resizable ? 6 : 0), UseAeroCaptionButtons = false,
         });
 
-        var root = new Grid { Background = GlassBrushes.Backdrop() };
+        var root = new Grid();
         if (titleBar)
         {
             root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(48) });
@@ -40,7 +40,7 @@ internal class GlassWindow : Window
         }
         root.Children.Add(_body);
         root.Children.Add(CaptionButtons(resizable));
-        Content = root;
+        Content = GlassBrushes.Ground(root);
 
         SourceInitialized += (_, _) =>
         {
@@ -74,12 +74,13 @@ internal class GlassWindow : Window
         var row = new StackPanel
         {
             Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top,
-            Margin = new Thickness(0, 8, 10, 0),
+            Margin = new Thickness(0, 12, 14, 0),
         };
         void Add(string icon, string name, Action click)
         {
             var button = Ui.IconButton(icon, name, click, 30, 11);
-            button.Margin = new Thickness(6, 0, 0, 0);
+            button.Margin = new Thickness(8, 0, 0, 0);
+            button.SetResourceReference(StyleProperty, "ClearButton");
             WindowChrome.SetIsHitTestVisibleInChrome(button, true);
             row.Children.Add(button);
         }

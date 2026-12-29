@@ -23,7 +23,9 @@ public static class Json
             var complete = state is { Settings.Style: not null, Rules: not null, CustomTypes: not null, KnownDesktopItems: not null, Widgets: not null, Notes: not null, ClockZones: not null, Events: not null, Todos: not null, Wallpapers: not null, PreviousWallpapers: not null, CursorBackup.Values: not null }
                            && state.Layout?.Pages is { Count: > 0 } pages
                            && pages.All(p => p?.Boxes != null && p.Boxes.All(b => b is { Items: not null, BoundsByResolution: not null }));
-            return complete ? state : null;
+            if (!complete) return null;
+            Looks.Glass.Upgrade(state!.Settings.Style!);
+            return state;
         }
         catch (JsonException)
         {

@@ -132,5 +132,5 @@ internal partial class BoxWindow
     }
 
     public bool TitleContains(Point point) =>
-        new System.Windows.Rect(Left, Top, Width, TitleHeight + 2 * Edge).Contains(point);
+        new System.Windows.Rect(Bounds.X, Bounds.Y, Bounds.W, TitleHeight + 2 * Edge).Contains(point);
 }

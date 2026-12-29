@@ -36,10 +36,12 @@ internal partial class AppHost
     {
         _live?.Dispose();
         _live = null;
+        DesktopBackdrop.Moving = false;
         if (Boxes.State.LiveWallpaper is not { } entry || !File.Exists(entry.Path)) return;
         Ui.Safe(() =>
         {
             _live = LiveWallpaper.Start(entry);
+            DesktopBackdrop.Moving = _live != null;
             if (_live == null) Ui.Error(L.T("Live wallpapers are not supported on this version of Windows."));
         });
     }
@@ -48,6 +50,7 @@ internal partial class AppHost
     {
         _live?.Dispose();
         _live = null;
+        DesktopBackdrop.Moving = false;
         if (Boxes.State.LiveWallpaper == null) return;
         Boxes.State.LiveWallpaper = null;
         Boxes.Changed();

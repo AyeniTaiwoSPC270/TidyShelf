@@ -39,14 +39,12 @@ internal partial class SettingsWindow
         var logo = new Image { Source = Logo, Width = 96, Height = 96, VerticalAlignment = VerticalAlignment.Center };
         hero.Children.Add(logo);
         hero.Children.Add(words);
-        var card = Ui.Card(hero);
-        card.Padding = new Thickness(24, 22, 24, 22);
-        card.SetResourceReference(Border.BackgroundProperty, "GlassFill");
-        card.SetResourceReference(Border.BorderBrushProperty, "GlassRim");
+        var card = Ui.ColourCard(hero, "AuroraFill");
+        hero.Margin = new Thickness(6, 8, 6, 8);
 
-        var tiles = new UniformGrid { Columns = 3, Margin = new Thickness(0, 0, -10, 8) };
-        tiles.Children.Add(Ui.Tile(Icons.NewBox, L.T("New box"), L.T("Drag files into it"), () => { _host.Run("new-box"); Reload(); }));
-        tiles.Children.Add(Ui.Tile(Icons.NewFolder, L.T("Folder portal"), L.T("Show a folder on the desktop"), () => { boxes.CreatePortal(); Reload(); }));
+        var tiles = new UniformGrid { Columns = 3, Margin = new Thickness(0, 0, -10, 10) };
+        tiles.Children.Add(Ui.Tile(Icons.NewBox, L.T("New box"), L.T("Drag files into it"), () => { _host.Run("new-box"); Reload(); }, "PrimaryButton"));
+        tiles.Children.Add(Ui.Tile(Icons.NewFolder, L.T("Folder portal"), L.T("Show a folder on the desktop"), () => { boxes.CreatePortal(); Reload(); }, "TealButton"));
         tiles.Children.Add(Ui.Tile(Icons.Search, L.T("Search"), Options.SearchKey.Length > 0 ? Options.SearchKey : L.T("Find apps and files"), _host.ShowSearch));
         tiles.Children.Add(Ui.Tile(Icons.Eye, boxes.QuickHidden ? L.T("Show everything") : L.T("Hide everything"), L.T("Or double-click the desktop"), () => { boxes.SetQuickHidden(!boxes.QuickHidden); Reload(); }));
         tiles.Children.Add(Ui.Tile(Icons.Lock, L.T("Private box"), L.T("Files behind a password"), _host.ShowPrivateBox));

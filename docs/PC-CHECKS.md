@@ -98,15 +98,18 @@ On your PC, you can first run `Tidyshelf.App.exe --self-check` and send back `se
 
 ## Liquid glass (not seen on Windows)
 
-- [ ] 0.3.1: boxes and widgets are see-through with smooth corners and no black behind them. (0.3.0 failed this on a real Windows 11 PC: the corners were black with the Ember theme.)
+- [ ] 0.4.0: boxes and widgets show the wallpaper blurred inside and bent at the edge, with smooth corners and no black. (0.3.0 had black corners on a real Windows 11 PC.)
+- [ ] 0.4.0: the picture in the glass lines up with the wallpaper around it, also after changing the wallpaper and at 125% or 150% display scale.
+- [ ] 0.4.0: with two monitors, glass on both shows the right part of the wallpaper.
+- [ ] 0.4.0: with a live wallpaper, or a desktop program such as iTop running, the glass is plain and never shows a wrong picture.
+- [ ] 0.4.0: dragging and resizing a box stays smooth, and scrolling in the main window too.
+- [ ] 0.4.0: names in boxes and text in widgets are readable on a light and on a dark wallpaper.
+- [ ] 0.4.0: clicking right next to a box, on its shadow, does nothing strange.
 - [ ] 0.3.1: icons and labels in boxes look sharp, and Adobe Express, Dropbox and WhatsApp show their own icons.
-- [ ] With "Blur behind boxes" turned on, the wallpaper is blurred through them. (0.3.0 did not blur on a real Windows 11 PC.)
-- [ ] No square blurred corners around the rounded boxes, also at 125% or 150% display scale.
-- [ ] Dragging and resizing a box stays smooth. If it lags, turn off "Blur behind boxes" in Boxes > Appearance.
 - [ ] Clear, Frost and Night are each readable on your wallpaper.
-- [ ] Menus, Settings and dialogs are dark and readable; arrows in drop-down lists show properly.
+- [ ] Menus, Settings and dialogs are light and readable; arrows in drop-down lists show properly.
 
-A layout saved by an earlier build keeps its old colours: press a finish button to get the glass look.
+A colour you mixed yourself in an earlier build is kept: press a finish button to get the clear glass.
 
 ## Installer and main window (tried only under Wine)
 
