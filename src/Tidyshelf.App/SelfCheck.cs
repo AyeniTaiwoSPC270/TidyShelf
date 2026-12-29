@@ -21,6 +21,7 @@ internal static class SelfCheck
 {
     [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern void keybd_event(byte key, byte scan, uint flags, IntPtr extra);
     [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern void mouse_event(uint flags, int x, int y, uint data, IntPtr extra);
+    [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern IntPtr WindowFromPoint(System.Drawing.Point at);
 
     public static async Task Run(Application app, string reportPath, bool real)
     {
@@ -196,6 +197,11 @@ internal static class SelfCheck
             {
                 Mouse(before.X + before.W - 11 + by, before.Y + before.H - 11 + by, flags);
                 await Task.Delay(200);
+                var at = System.Windows.Forms.Cursor.Position;
+                var under = WindowFromPoint(at);
+                Native.GetWindowThreadProcessId(under, out var owner);
+                report.AppendLine($"note: mouse at {at.X},{at.Y} over {Native.ClassOf(under)} of {System.Diagnostics.Process.GetProcessById(owner).ProcessName}"
+                    + $", the box itself: {under == new System.Windows.Interop.WindowInteropHelper(box).Handle}, part {System.Windows.Input.Mouse.DirectlyOver?.GetType().Name}, held by {System.Windows.Input.Mouse.Captured?.GetType().Name}, box {box.Bounds}");
             }
             await Expect("REAL box is larger", () => box.Bounds.W > before.W + 30 && box.Bounds.H > before.H + 30, 2);
             report.AppendLine($"note: box was {before.W:0} x {before.H:0}, now {box.Bounds.W:0} x {box.Bounds.H:0}");
