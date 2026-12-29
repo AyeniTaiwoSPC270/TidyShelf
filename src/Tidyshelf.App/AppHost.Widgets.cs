@@ -42,12 +42,28 @@ internal partial class AppHost
         }
     }
 
+    /// <summary>Buttons for the quick tools bar. Later features add their own here.</summary>
+    private IEnumerable<(string, Action)> QuickTools()
+    {
+        yield return (L.T("Search"), ShowSearch);
+        yield return (L.T("New box"), () => Run("new-box"));
+        yield return (L.T("Folder portal"), Boxes.CreatePortal);
+        yield return (L.T("Screenshot"), () => TakeScreenshot(Screenshots.ShotKind.Region));
+        yield return (L.T("Notes"), () => SetWidget("notes", true));
+        yield return (L.T("Widgets"), ShowSettings);
+        foreach (var tool in MoreTools) yield return tool;
+    }
+
+    public List<(string, Action)> MoreTools { get; } = [];
+
     private IEnumerable<Widget> CreateWidgets()
     {
         yield return new ClockWidget(Boxes.State, Boxes.Changed);
         yield return new NotesWidget(Boxes.State, Boxes.Changed);
         yield return new ScheduleWidget(Boxes.State, Boxes.Changed);
         yield return new PomodoroWidget(Pomodoro);
+        yield return new WeatherWidget(Boxes.State, Boxes.Changed);
+        yield return new QuickToolsWidget(QuickTools);
     }
 
     public bool IsEnabled(string id) => Boxes.State.Widgets.TryGetValue(id, out var s) && s.Enabled;

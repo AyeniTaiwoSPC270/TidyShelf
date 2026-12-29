@@ -19,6 +19,7 @@ public class AppState
 
     /// <summary>Extra time zones shown by the clock, as system time zone ids.</summary>
     public List<string> ClockZones { get; set; } = [];
+    public City? WeatherCity { get; set; }
 
     public List<Event> Events { get; set; } = [];
     public List<Todo> Todos { get; set; } = [];

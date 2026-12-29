@@ -312,9 +312,9 @@ Same method as Stage 1. Logic goes in `Tidyshelf.Core` with tests; screens in `T
 - [x] Calendar view, to-dos, Windows notifications. PC check.
 
 ### Task 20: Weather, quick tools bar, AI bar
-- [ ] Weather from Open-Meteo (no key; check its terms), city chosen by the user, cached 30 minutes. Test parsing from a saved sample and the offline state.
-- [ ] Quick tools: search, new box, private box, portal, screenshot, notes, wallpaper, widgets. Buttons for later stages stay hidden until built.
-- [ ] AI bar appears with Task 29. PC check.
+- [x] Weather from Open-Meteo (no key; check its terms), city chosen by the user, cached 30 minutes. Test parsing from a saved sample and the offline state.
+- [x] Quick tools: search, new box, private box, portal, screenshot, notes, wallpaper, widgets. Buttons for later stages stay hidden until built.
+- [x] AI bar appears with Task 29. PC check.
 
 ---
 

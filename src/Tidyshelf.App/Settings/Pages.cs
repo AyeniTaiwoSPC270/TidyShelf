@@ -9,6 +9,7 @@ internal partial class SettingsWindow
         AddPage(L.T("Organization"), OrganizationTab);
         AddPage(L.T("Quick actions"), QuickActionsTab);
         AddPage(L.T("Layout"), LayoutTab);
+        AddPage(L.T("Widgets"), WidgetsTab);
         AddPage(L.T("Snapshots"), SnapshotTab);
     }
 }
