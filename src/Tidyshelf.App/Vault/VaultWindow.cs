@@ -19,6 +19,7 @@ internal sealed class VaultWindow : Window
 
     public VaultWindow()
     {
+        Ui.Themed(this);
         Title = L.T("Private box");
         Width = 560;
         Height = 480;

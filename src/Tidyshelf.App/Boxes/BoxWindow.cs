@@ -7,6 +7,7 @@ using System.Windows.Media;
 using System.Windows.Media.Effects;
 using Tidyshelf.App.Interop;
 using Tidyshelf.Core.Geometry;
+using Tidyshelf.Core.Looks;
 using Tidyshelf.Core.Model;
 using Rect = Tidyshelf.Core.Model.Rect;
 
@@ -16,7 +17,7 @@ namespace Tidyshelf.App.Boxes;
 internal partial class BoxWindow : Window
 {
     private const string ItemFormat = "TidyshelfItem";
-    private const double CellWidth = 80, CellHeight = 86, TitleHeight = 28, Edge = 6;
+    private const double CellWidth = 80, CellHeight = 86, TitleHeight = 30, Edge = 10;
 
     private readonly BoxManager _manager;
     private readonly List<Box> _boxes;
@@ -74,6 +75,7 @@ internal partial class BoxWindow : Window
 
         DesktopHost.Attach(this);
         SourceInitialized += (_, _) => ApplyGlass();
+        SizeChanged += (_, _) => ApplyGlass();
         Render();
     }
 
@@ -116,11 +118,11 @@ internal partial class BoxWindow : Window
         var style = Style_;
         var color = (Color)ColorConverter.ConvertFromString(IsColor(style.Color) ? style.Color : "#1E2430");
         color.A = (byte)Math.Clamp(style.Opacity * 255, 1, 255);
-        _chrome.Background = new SolidColorBrush(color);
+        _chrome.Background = GlassBrushes.Fill(color);
         var accent = (Color)ColorConverter.ConvertFromString(IsColor(style.Accent) ? style.Accent : "#FFFFFF");
-        _chrome.BorderBrush = new SolidColorBrush(Color.FromArgb(120, accent.R, accent.G, accent.B));
-        _chrome.BorderThickness = new Thickness(style.Border ? 1 : 0);
-        _chrome.CornerRadius = new CornerRadius(style.RoundedCorners ? 8 : 0);
+        _chrome.BorderBrush = GlassBrushes.Rim(accent);
+        _chrome.BorderThickness = new Thickness(style.Border ? 1.5 : 0);
+        _chrome.CornerRadius = new CornerRadius(Radius);
         Fade(away: !IsMouseOver);
         ApplyGlass();
         RenderTitle();
@@ -141,21 +143,20 @@ internal partial class BoxWindow : Window
         _title.Opacity = shown || _active.RolledUp ? 1 : 0.01;
     }
 
-    private void ApplyGlass()
-    {
-        var handle = new WindowInteropHelper(this).Handle;
-        if (handle == IntPtr.Zero) return;
-        Composition.Set(handle, Style_.Glass ? Composition.Accent.Blur : Composition.Accent.Disabled);
-    }
+    private double Radius => Style_.RoundedCorners ? GlassBrushes.Radius : 0;
+
+    private void ApplyGlass() => GlassBrushes.Blur(this, Style_.Glass, Radius);
+
+    private Brush Ink => Glass.NeedsDarkText(Style_) ? new SolidColorBrush(Color.FromRgb(16, 22, 61)) : Brushes.White;
 
     private TextBlock Label(string text, double size) => new()
     {
         Text = text,
-        Foreground = Brushes.White,
+        Foreground = Ink,
         FontSize = size,
         FontFamily = new FontFamily(Style_.TitleFont),
         TextTrimming = TextTrimming.CharacterEllipsis,
-        Effect = Style_.LabelShadows ? new DropShadowEffect { BlurRadius = 3, ShadowDepth = 1, Opacity = 0.9 } : null,
+        Effect = Style_.LabelShadows && !Glass.NeedsDarkText(Style_) ? new DropShadowEffect { BlurRadius = 3, ShadowDepth = 1, Opacity = 0.9 } : null,
     };
 
     private void RenderItems()

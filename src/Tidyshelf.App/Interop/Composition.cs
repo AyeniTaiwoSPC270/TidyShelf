@@ -30,4 +30,19 @@ internal static class Composition
         catch (EntryPointNotFoundException) { return false; }
         finally { Marshal.FreeHGlobal(memory); }
     }
+
+    [DllImport("gdi32.dll")]
+    private static extern IntPtr CreateRoundRectRgn(int left, int top, int right, int bottom, int width, int height);
+
+    [DllImport("user32.dll")]
+    private static extern int SetWindowRgn(IntPtr hwnd, IntPtr region, bool redraw);
+
+    /// <summary>Cuts a window to a rounded rectangle, in device pixels. A radius of 0 removes the cut.</summary>
+    public static void Round(IntPtr window, double radius, double width, double height)
+    {
+        var region = radius <= 0 || double.IsNaN(width + height) ? IntPtr.Zero
+            : CreateRoundRectRgn(0, 0, (int)Math.Ceiling(width) + 1, (int)Math.Ceiling(height) + 1, (int)(radius * 2), (int)(radius * 2));
+        // Windows owns the region from here on.
+        SetWindowRgn(window, region, true);
+    }
 }

@@ -1,0 +1,49 @@
+using System.Windows;
+using System.Windows.Media;
+using System.Windows.Interop;
+using Tidyshelf.App.Interop;
+
+namespace Tidyshelf.App;
+
+/// <summary>
+/// The liquid glass surface: a tint that is brighter towards the top left, a lit rim, and
+/// Windows' own blur behind it. Windows cannot bend light through a window, so there is no refraction.
+/// </summary>
+internal static class GlassBrushes
+{
+    public const double Radius = 22;
+
+    public static Brush Fill(Color tint)
+    {
+        static Color Lighter(Color c, double by) => Color.FromArgb(
+            (byte)Math.Min(255, c.A + 60 * by),
+            (byte)(c.R + (255 - c.R) * by), (byte)(c.G + (255 - c.G) * by), (byte)(c.B + (255 - c.B) * by));
+
+        return new LinearGradientBrush(
+        [
+            new GradientStop(Lighter(tint, 0.28), 0),
+            new GradientStop(tint, 0.45),
+            new GradientStop(Lighter(tint, 0.10), 1),
+        ], new Point(0, 0), new Point(1, 1));
+    }
+
+    public static Brush Rim(Color accent) => new LinearGradientBrush(
+    [
+        new GradientStop(Color.FromArgb(200, accent.R, accent.G, accent.B), 0),
+        new GradientStop(Color.FromArgb(50, accent.R, accent.G, accent.B), 0.5),
+        new GradientStop(Color.FromArgb(120, accent.R, accent.G, accent.B), 1),
+    ], new Point(0, 0), new Point(1, 1));
+
+    /// <summary>
+    /// Turns the blur on or off. The blur fills the whole window rectangle, so the window itself
+    /// has to be cut to the rounded shape, or square blurred corners would show.
+    /// </summary>
+    public static void Blur(Window window, bool on, double radius)
+    {
+        var handle = new WindowInteropHelper(window).Handle;
+        if (handle == IntPtr.Zero) return;
+        Composition.Set(handle, on ? Composition.Accent.Blur : Composition.Accent.Disabled);
+        var scale = PresentationSource.FromVisual(window)?.CompositionTarget?.TransformToDevice.M11 ?? 1;
+        Composition.Round(handle, on ? radius * scale : 0, window.Width * scale, window.Height * scale);
+    }
+}

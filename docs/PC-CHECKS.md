@@ -95,3 +95,13 @@ service does not exist there, so nothing about wallpapers was tried.
 
 On your PC, you can first run `Tidyshelf.App.exe --self-check` and send back `self-check.txt`
 (written next to the program). It uses temporary data.
+
+## Liquid glass (not seen on Windows)
+
+- [ ] Boxes and widgets show the wallpaper blurred through them.
+- [ ] No square blurred corners around the rounded boxes, also at 125% or 150% display scale.
+- [ ] Dragging and resizing a box stays smooth. If it lags, turn off "Glass effect" in Settings > Appearance.
+- [ ] Clear, Frost and Night are each readable on your wallpaper.
+- [ ] Menus, Settings and dialogs are dark and readable; arrows in drop-down lists show properly.
+
+A layout saved by an earlier build keeps its old colours: press a finish button to get the glass look.

@@ -23,6 +23,7 @@ internal sealed class AiWindow : Window
 
     public AiWindow(Settings settings, Action changed)
     {
+        Ui.Themed(this);
         _settings = settings;
         Title = L.T("AI tools");
         Width = 560;

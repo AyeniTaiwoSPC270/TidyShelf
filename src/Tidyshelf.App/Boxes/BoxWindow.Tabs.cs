@@ -17,7 +17,7 @@ internal partial class BoxWindow
 
         var roll = new TextBlock
         {
-            Text = _active.RolledUp ? "▼" : "▲", Foreground = Brushes.White, Cursor = Cursors.Hand,
+            Text = _active.RolledUp ? "▼" : "▲", Foreground = Ink, Cursor = Cursors.Hand,
             VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0, 0, 0), Background = Brushes.Transparent,
         };
         roll.MouseLeftButtonDown += (_, e) => { e.Handled = true; ToggleRoll(); };
@@ -35,7 +35,7 @@ internal partial class BoxWindow
         if (_manager.Settings.ShowNewCount && box.NewCount > 0) text.Text = L.F("{0}  (+{1})", box.Title, box.NewCount);
         var header = new Border
         {
-            Child = text, Padding = new Thickness(4, 2, 4, 2),
+            Child = text, Padding = new Thickness(8, 2, 8, 2), CornerRadius = new CornerRadius(12),
             Background = _boxes.Count > 1 && box == _active ? new SolidColorBrush(Color.FromArgb(60, 255, 255, 255)) : Brushes.Transparent,
         };
         text.VerticalAlignment = VerticalAlignment.Center;

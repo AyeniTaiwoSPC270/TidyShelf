@@ -1,6 +1,6 @@
 # Tidyshelf design
 
-Status: direction **not chosen yet**. A is recommended. Nothing here is applied to the app.
+Status: **D Liquid Glass is chosen and applied** (A to C were turned down). Not yet seen on Windows.
 
 ## Where this comes from
 The app's current dark boxes, and Windows 11 conventions. No comparison websites: they were
@@ -39,3 +39,8 @@ Clear, Frost (light, dark text) and Night. The preview is a scroll-driven web pa
 
 The app cannot copy it exactly: Windows gives a window background blur, not light bending,
 and per-window blur behaves differently between Windows versions. To be tried on a PC.
+
+### What the app does
+Tint with a brighter top-left, a lit 1.5 px rim, corners of 22, Windows blur behind (window cut to
+the rounded shape), Fluent dark controls, Settings as one side list. Widgets are always Night.
+The moving highlight and light bending from the web preview are not in the app.

@@ -6,6 +6,9 @@ namespace Tidyshelf.App;
 /// <summary>Small builders so that screens can be written compactly in code.</summary>
 internal static class Ui
 {
+    /// <summary>A theme's window style does not reach classes derived from Window on its own.</summary>
+    public static void Themed(Window window) => window.SetResourceReference(FrameworkElement.StyleProperty, typeof(Window));
+
     public static StackPanel Stack(params UIElement[] children)
     {
         var panel = new StackPanel { Margin = new Thickness(10) };
@@ -102,6 +105,7 @@ internal static class Ui
         var ok = new Button { Content = L.T("OK"), IsDefault = true, Width = 80 };
         var cancel = new Button { Content = L.T("Cancel"), IsCancel = true, Width = 80 };
         ok.Click += (_, _) => window.DialogResult = true;
+        Themed(window);
         window.Content = Stack(Text(title), input, Row(ok, cancel));
         window.Loaded += (_, _) => { input.Focus(); text.SelectAll(); };
         return window.ShowDialog() == true ? (password ? secret.Password : text.Text) : null;

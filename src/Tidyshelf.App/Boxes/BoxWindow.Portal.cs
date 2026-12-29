@@ -47,7 +47,7 @@ internal partial class BoxWindow
         }
         if (!ItemRef.PathComparer.Equals(portal.Current, portal.Root))
         {
-            var up = new TextBlock { Text = "⬆ " + L.T("Back"), Foreground = System.Windows.Media.Brushes.White, Cursor = Cursors.Hand, Margin = new Thickness(6) };
+            var up = new TextBlock { Text = "⬆ " + L.T("Back"), Foreground = Ink, Cursor = Cursors.Hand, Margin = new Thickness(6) };
             up.MouseLeftButtonUp += (_, _) => { portal.Up(); Watch(); RenderItems(); };
             _items.Children.Add(up);
         }

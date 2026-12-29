@@ -7,17 +7,18 @@ namespace Tidyshelf.App.SettingsUi;
 internal partial class SettingsWindow : Window
 {
     private readonly AppHost _host;
-    private readonly TabControl _tabs = new();
+    private readonly TabControl _tabs = new() { TabStripPlacement = Dock.Left };
     private readonly List<(string Title, Func<UIElement> Build)> _pages = [];
 
     public SettingsWindow(AppHost host)
     {
         _host = host;
         Title = L.T("Tidyshelf settings");
-        Width = 640;
-        Height = 620;
+        Width = 820;
+        Height = 640;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
         Content = _tabs;
+        Ui.Themed(this);
 
         AddPages();
         foreach (var page in _pages)

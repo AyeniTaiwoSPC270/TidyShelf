@@ -117,6 +117,9 @@
   <data name="Always" xml:space="preserve"><value>Always</value></data>
   <data name="When pointing at the box" xml:space="preserve"><value>When pointing at the box</value></data>
   <data name="Never" xml:space="preserve"><value>Never</value></data>
+  <data name="Glass finish" xml:space="preserve"><value>Glass finish</value></data>
+  <data name="Frost" xml:space="preserve"><value>Frost</value></data>
+  <data name="Night" xml:space="preserve"><value>Night</value></data>
   <data name="Box colour (#RRGGBB)" xml:space="preserve"><value>Box colour (#RRGGBB)</value></data>
   <data name="Opacity" xml:space="preserve"><value>Opacity</value></data>
   <data name="Fade when the pointer is away" xml:space="preserve"><value>Fade when the pointer is away</value></data>

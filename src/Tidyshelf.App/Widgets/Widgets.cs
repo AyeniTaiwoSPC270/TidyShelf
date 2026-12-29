@@ -87,11 +87,18 @@ internal sealed class WidgetWindow : Window
         grip.DragCompleted += (_, _) => Remember();
 
         var root = new Grid();
-        root.Children.Add(new Border { Child = body, Padding = new Thickness(10), CornerRadius = new CornerRadius(8), Background = new SolidColorBrush(Color.FromArgb(210, 30, 36, 48)) });
+        // Widgets stay night glass whatever the boxes use: their text and controls are drawn for it.
+        root.Children.Add(new Border
+        {
+            Child = body, Padding = new Thickness(14), CornerRadius = new CornerRadius(GlassBrushes.Radius),
+            Background = GlassBrushes.Fill(Color.FromArgb(175, 16, 20, 58)), BorderBrush = GlassBrushes.Rim(Colors.White), BorderThickness = new Thickness(1.5),
+        });
         root.Children.Add(grip);
         Content = root;
 
         DesktopHost.Attach(this);
+        SourceInitialized += (_, _) => GlassBrushes.Blur(this, manager.Settings.Style.Glass, GlassBrushes.Radius);
+        SizeChanged += (_, _) => GlassBrushes.Blur(this, manager.Settings.Style.Glass, GlassBrushes.Radius);
         Closed += (_, _) => widget.Stop();
     }
 
