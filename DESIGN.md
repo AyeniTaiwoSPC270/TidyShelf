@@ -50,6 +50,6 @@ Clear, Frost (light, dark text) and Night. The preview is a scroll-driven web pa
   Text turns white or near-black to suit the wallpaper behind it.
 - **Without a known wallpaper** (live wallpaper, or another program painting the desktop) boxes are tinted
   see-through glass. A wrong picture is never shown.
-- **Choices you can see**: styles, titles, themes and widgets are picked from small live pictures.
+- **Choices you can see**: styles, titles, scenes and widgets are picked from small live pictures.
 - **Boxes**: 48 px icons in 84 by 98 cells, centred title, tools shown only while pointed at.
 - **Icons**: our own line set, 24 px grid, 1.8 px round strokes (`Icons.cs`).

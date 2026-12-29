@@ -40,8 +40,29 @@ jobs:
           Get-Content "$env:RUNNER_TEMP\check\self-check.txt"
           if (-not $ended) { $run.Kill(); throw "The app did not finish." }
           if ($run.ExitCode -ne 0) {
-            Get-WinEvent -LogName Application -MaxEvents 20 | Where-Object ProviderName -eq ".NET Runtime" | Select-Object -First 2 -ExpandProperty Message
+            Get-WinEvent -LogName Application -MaxEvents 20 | Where-Object ProviderName -in ".NET Runtime", "Application Error" | Select-Object -First 4 -ExpandProperty Message
             throw "Exit code $($run.ExitCode)"
+          }
+      - name: Quit cleanly after using each part of Windows
+        if: always()
+        shell: pwsh
+        run: |
+          $runs = "none", "pdf", "tone", "playing", "both" | ForEach-Object {
+            $run = Start-Process "$env:RUNNER_TEMP\check\Tidyshelf.App.exe" "--exit-check $_" -PassThru
+            $null = $run.Handle
+            [pscustomobject]@{ Part = $_; Run = $run }
+          }
+          $bad = 0
+          foreach ($r in $runs) {
+            $ended = $r.Run.WaitForExit(40000)
+            if (-not $ended) { $r.Run.Kill() }
+            $code = if ($ended) { $r.Run.ExitCode } else { "did not finish" }
+            "exit check $($r.Part): $code"
+            if ($code -ne 0) { $bad++ }
+          }
+          if ($bad) {
+            Get-WinEvent -LogName Application -MaxEvents 30 | Where-Object ProviderName -eq "Application Error" | Select-Object -First 5 -ExpandProperty Message
+            throw "$bad part(s) crashed on quitting."
           }
       - uses: actions/upload-artifact@v4
         if: always()
@@ -55,4 +76,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           Compress-Archive -Path publish/* -DestinationPath Tidyshelf-win-x64.zip
-          gh release create $env:GITHUB_REF_NAME Tidyshelf-Setup.exe Tidyshelf-win-x64.zip --title $env:GITHUB_REF_NAME --generate-notes
+          gh release create $env:GITHUB_REF_NAME Tidyshelf-Setup.exe Tidyshelf-win-x64.zip --title "Tidyshelf $($env:GITHUB_REF_NAME.TrimStart('v'))" --notes-file docs/RELEASE.md

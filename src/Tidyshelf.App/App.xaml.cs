@@ -59,6 +59,13 @@ public partial class App : Application
             return;
         }
 
+        if (e.Args is ["--exit-check", var part])
+        {
+            DesktopHost.Start();
+            _ = ExitCheck.Run(this, part);
+            return;
+        }
+
         // "--startup" is how Windows starts it at sign-in: quietly. "--quit" is used by the uninstaller.
         var command = e.Args.Contains("--new-box") ? "new-box" : e.Args.Contains("--quit") ? "quit" : "show";
         _instance = new SingleInstance();

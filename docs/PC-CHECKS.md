@@ -70,7 +70,7 @@ Quit Tidyshelf, then run `Tidyshelf.App.exe --desktop-test`.
 - [ ] Task 22: video and GIF play behind the icons; pause for full screen, lock, battery saver
 - [ ] Task 22: note your Windows version and whether the live layer works; check CPU use
 - [ ] Task 22: "Create your own" keeps the chosen part and loops
-- [ ] Task 23: each theme applies; Undo theme brings back colours and wallpaper
+- [ ] Task 23: each scene applies; Undo scene brings back colours and wallpaper
 - [ ] Task 24: icon styles in boxes; both cursor sets apply and restore
 - Tasks 25 and 26 (taskbar colours and launcher) were replaced by the dock and Start menu, see below.
 

@@ -46,9 +46,7 @@ No ads. No account. No telemetry.
 - **Private box** that encrypts files with a password
 
 ## Install
-1. Get `Tidyshelf-Setup.exe` from [Releases](https://github.com/AyeniTaiwoSPC270/TidyShelf/releases).
-   If there is no release yet, download it from the latest run under
-   [Actions](https://github.com/AyeniTaiwoSPC270/TidyShelf/actions) (you need to be signed in to GitHub),
+1. Get `Tidyshelf-Setup.exe` from the [latest release](https://github.com/AyeniTaiwoSPC270/TidyShelf/releases/latest),
    or [build it yourself](#build-it-yourself).
 2. Run it. It installs for you only, with no administrator password, and adds Start menu and desktop shortcuts.
 
@@ -129,7 +127,7 @@ makensis installer/tidyshelf.nsi
 ```
 
 ## More
-[Contributing](CONTRIBUTING.md) · [Privacy](docs/PRIVACY.md) · [Checks still to do](docs/PC-CHECKS.md) ·
+[Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Privacy](docs/PRIVACY.md) · [Checks still to do](docs/PC-CHECKS.md) ·
 [Design](DESIGN.md) · [Translating](docs/TRANSLATING.md) · [Credits](CREDITS.md)
 
 ## Credits
