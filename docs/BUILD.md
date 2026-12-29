@@ -321,12 +321,12 @@ Same method as Stage 1. Logic goes in `Tidyshelf.Core` with tests; screens in `T
 # Part 4: Stage 3 plan (look and feel)
 
 ### Task 21: Static wallpapers and library
-- [ ] "My wallpapers": add files or a folder, search, categories, sort, apply per monitor (`IDesktopWallpaper`), restore previous. Include only images with a licence that allows it, listed in `CREDITS.md`. PC check.
+- [x] "My wallpapers": add files or a folder, search, categories, sort, apply per monitor (`IDesktopWallpaper`), restore previous. Include only images with a licence that allows it, listed in `CREDITS.md`. PC check.
 
 ### Task 22: Live wallpapers and creator
 - **Produces:** `bool PlaybackPolicy.ShouldPlay(PowerState p, bool fullscreenApp, bool locked)`.
-- [ ] Tests: pauses on fullscreen app, lock and battery saver.
-- [ ] Video or GIF behind desktop icons (the `WorkerW` layout differs between Windows versions, including Windows 11 24H2; detect it). "Create wallpaper" from the user's picture or video with crop and loop. PC check including CPU use.
+- [x] Tests: pauses on fullscreen app, lock and battery saver.
+- [x] Video or GIF behind desktop icons (the `WorkerW` layout differs between Windows versions, including Windows 11 24H2; detect it). "Create wallpaper" from the user's picture or video with crop and loop. PC check including CPU use.
 
 ### Task 23: Themes
 - **Produces:** `record Theme(string Name, string Wallpaper, bool Dark, string Accent, BoxStyle Boxes)`; `ThemeService.Apply/Undo`.

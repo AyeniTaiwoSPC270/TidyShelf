@@ -16,6 +16,7 @@ public partial class BoxManager
         State.Notes = saved.Notes;
         State.ClockZones = saved.ClockZones;
         State.WeatherCity = saved.WeatherCity;
+        State.Wallpapers = saved.Wallpapers;
         State.Events = saved.Events;
         State.Todos = saved.Todos;
         OnReplaced(saved);

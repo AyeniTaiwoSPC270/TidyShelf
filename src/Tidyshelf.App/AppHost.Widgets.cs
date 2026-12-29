@@ -16,6 +16,7 @@ internal partial class AppHost
     {
         Widgets = CreateWidgets().ToList();
         ShowWidgets();
+        StartLiveWallpaper();
         // The timer and reminders run whether or not their widgets are showing.
         _minute.Tick += (_, _) => CheckTimers();
         _minute.Start();
@@ -102,6 +103,7 @@ internal partial class AppHost
     partial void StopFeatures()
     {
         _minute.Stop();
+        _live?.Dispose();
         foreach (var window in _widgetWindows.Values) window.Close();
         _widgetWindows.Clear();
     }
