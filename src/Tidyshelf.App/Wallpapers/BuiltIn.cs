@@ -11,7 +11,8 @@ internal static class BuiltIn
 
     private static string Folder => Path.Combine(AppContext.BaseDirectory, "Wallpapers");
 
-    public static string PathOf(string name) => Path.Combine(Folder, name + ".jpg");
+    /// <param name="name">The name of a wallpaper that comes with the app, or the full path of any other picture.</param>
+    public static string PathOf(string name) => Path.IsPathRooted(name) ? name : Path.Combine(Folder, name + ".jpg");
 
     public static IReadOnlyList<WallpaperEntry> Entries() => !Directory.Exists(Folder) ? [] :
         [.. Directory.EnumerateFiles(Folder, "*.jpg").Select(f => new WallpaperEntry
@@ -40,12 +41,18 @@ internal static class BuiltIn
     public static Task<BitmapSource?> Preview(WallpaperEntry entry)
     {
         if (!entry.IsLive || entry.Path.EndsWith(".gif", StringComparison.OrdinalIgnoreCase)) return Task.Run(() => Small(entry.Path));
+        return FromExplorer(entry.Path);
+    }
+
+    /// <summary>The large picture File Explorer has for a file or folder.</summary>
+    public static Task<BitmapSource?> FromExplorer(string path)
+    {
         var done = new TaskCompletionSource<BitmapSource?>();
         var thread = new Thread(() =>
         {
-            try { done.SetResult(Interop.ShellImages.Get(entry.Path, 262)); }
+            try { done.SetResult(Interop.ShellImages.Get(path, 256)); }
             catch (Exception e) when (e is System.Runtime.InteropServices.COMException or InvalidCastException or IOException or UnauthorizedAccessException or NotSupportedException or ArgumentException) { done.SetResult(null); }
-        }) { IsBackground = true, Name = "Video preview" };
+        }) { IsBackground = true, Name = "Preview" };
         thread.SetApartmentState(ApartmentState.STA);
         thread.Start();
         return done.Task;

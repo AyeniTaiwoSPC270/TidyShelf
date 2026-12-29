@@ -34,6 +34,7 @@ internal partial class AppHost
             Ui.Error(L.F("The settings and their backup could not be read, so Tidyshelf started empty. The damaged files are kept in {0}.", store.Folder));
 
         var settings = loaded.State.Settings;
+        LiquidPane.Use(settings);
         Boxes.StartWatching();
         if (!settings.ShowIconsAtStartup) Boxes.SetQuickHidden(true);
         else Boxes.ShowPage();

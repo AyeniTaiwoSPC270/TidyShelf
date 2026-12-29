@@ -34,7 +34,7 @@ public static class Glass
     {
         if (Is(style, ("#10143A", 0.62)) || Is(style, ("#FFFFFF", 0.10))) Apply(style, GlassFinish.Clear);
         else if (Is(style, ("#F4F6FF", 0.70))) Apply(style, GlassFinish.Frost);
-        else if (Theme.BuiltIn.FirstOrDefault(t => new[] { 0.62, 0.64, 0.66, 0.78 }.Any(old => Is(style, (t.Boxes.Color, old)))) is { } theme)
-            style.Opacity = theme.Boxes.Opacity;
+        else if (Scene.BuiltIn.FirstOrDefault(t => new[] { 0.62, 0.64, 0.66, 0.78 }.Any(old => Is(style, (t.Boxes.Color, old)))) is { } scene)
+            style.Opacity = scene.Boxes.Opacity;
     }
 }

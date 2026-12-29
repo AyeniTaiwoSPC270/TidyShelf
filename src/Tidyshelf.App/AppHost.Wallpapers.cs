@@ -23,6 +23,8 @@ internal partial class AppHost
     public void ApplyWallpaper(WallpaperEntry entry, string? monitor)
     {
         if (!File.Exists(entry.Path)) { Ui.Error(L.F("Missing: {0}", entry.Path)); return; }
+        // No longer the look of a scene.
+        Boxes.State.SceneName = "";
         if (entry.IsLive)
         {
             Boxes.State.LiveWallpaper = entry;

@@ -68,6 +68,10 @@ internal partial class BoxWindow : Window
         MouseEnter += (_, _) => Fade(away: false);
         MouseLeave += (_, _) => Fade(away: true);
 
+        (Focusable, FocusVisualStyle) = (true, null);
+        KeyDown += OnKey;
+        Deactivated += (_, _) => Select(null);
+
         AllowDrop = true;
         DragOver += OnDragOver;
         Drop += OnDrop;
@@ -179,6 +183,7 @@ internal partial class BoxWindow : Window
     private void RenderItems()
     {
         _items.Children.Clear();
+        _cells.Clear();
         _scroll.Content = _items;
         if (_active.PortalPath != null) { RenderPortal(); return; }
         if (_active.Items.Count == 0) { _scroll.Content = EmptyHint(); return; }
@@ -218,11 +223,64 @@ internal partial class BoxWindow : Window
             CornerRadius = new CornerRadius(12), Background = Brushes.Transparent, BorderThickness = new Thickness(1), BorderBrush = Brushes.Transparent,
             Opacity = missing ? 0.45 : 1, ToolTip = tip,
         };
-        cell.MouseEnter += (_, _) => { cell.Background = Lit; cell.BorderBrush = LitRim; };
-        cell.MouseLeave += (_, _) => { cell.Background = Brushes.Transparent; cell.BorderBrush = Brushes.Transparent; };
+        _cells.Add((item, cell));
+        cell.MouseEnter += (_, _) =>
+        {
+            // Where one click opens, there is no click left for choosing. Pointing does it, as in File Explorer.
+            if (SingleClick && IsActive) Select(item);
+            (cell.Background, cell.BorderBrush) = (Lit, LitRim);
+        };
+        cell.MouseLeave += (_, _) => Mark(item, cell);
+        cell.PreviewMouseDown += (_, _) => { Select(item); Focus(); };
+        Mark(item, cell);
         return cell;
     }
 
+    private readonly List<(ItemRef Item, Border Cell)> _cells = [];
+    private string? _selected;
+
+    private void Mark(ItemRef item, Border cell) =>
+        (cell.Background, cell.BorderBrush) = _selected != null && item.Matches(_selected) ? (Chosen, LitRim) : (Brushes.Transparent, Brushes.Transparent);
+
+    /// <summary>Marks the item that the keyboard works on: Space previews it, Enter opens it, arrows go to the next.</summary>
+    private void Select(ItemRef? item)
+    {
+        _selected = item?.Path;
+        foreach (var (each, cell) in _cells) Mark(each, cell);
+    }
+
+    private void OnKey(object sender, KeyEventArgs e)
+    {
+        // Buttons and boxes to type in have their own use for these keys.
+        if (e.OriginalSource != this || _cells.Count == 0) return;
+        var at = _cells.FindIndex(c => _selected != null && c.Item.Matches(_selected));
+        var across = Math.Max(1, (int)(_items.ActualWidth / CellWidth));
+        var by = e.Key switch { Key.Left => -1, Key.Right => 1, Key.Up => -across, Key.Down => across, _ => 0 };
+        if (by != 0)
+        {
+            var to = at < 0 ? 0 : at + by;
+            if (to >= 0 && to < _cells.Count) { Select(_cells[to].Item); _cells[to].Cell.BringIntoView(); }
+        }
+        else if (e.Key == Key.Escape) Select(null);
+        else if (at >= 0 && e.Key == Key.Space) PreviewItem(_cells[at].Item);
+        else if (at >= 0 && e.Key == Key.Enter) (_active.PortalPath != null ? () => OpenInPortal(_cells[at].Item) : (Action)(() => Open(_cells[at].Item)))();
+        else return;
+        e.Handled = true;
+    }
+
+    private void PreviewItem(ItemRef item)
+    {
+        var items = _cells.Select(c => c.Item).ToList();
+        Previews.PreviewWindow.Open(items, Math.Max(0, items.IndexOf(item)), last =>
+        {
+            if (!IsLoaded) return;
+            Select(last);
+            Activate();
+            Focus();
+        });
+    }
+
+    private static readonly Brush Chosen = new SolidColorBrush(Color.FromArgb(0x5A, 120, 165, 255));
     private static readonly Brush Lit = new SolidColorBrush(Color.FromArgb(0x38, 160, 190, 255));
     private static readonly Brush LitRim = new SolidColorBrush(Color.FromArgb(0x70, 255, 255, 255));
 
@@ -280,6 +338,7 @@ internal partial class BoxWindow : Window
         }
         var menu = new ContextMenu { PlacementTarget = tile };
         AddEntry(menu.Items, L.T("Open"), () => Open(item));
+        AddEntry(menu.Items, L.T("Quick preview"), () => PreviewItem(item));
         if (item.Path != ItemRef.RecycleBin) AddEntry(menu.Items, L.T("Open file location"), () => System.Diagnostics.Process.Start("explorer.exe", $"/select,\"{item.Path}\""));
         AddEntry(menu.Items, L.T("Remove from box"), Remove);
         menu.IsOpen = true;

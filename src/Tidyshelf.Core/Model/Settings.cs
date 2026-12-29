@@ -31,6 +31,13 @@ public class Settings
 {
     public bool BoxesEnabled { get; set; } = true;
     public BoxStyle Style { get; set; } = new();
+
+    public const string UsualGlass = "#10143A";
+    public const double UsualGlassAmount = 0.08;
+    /// <summary>The colour in the glass of the dock, Start and widgets, and how much of it.</summary>
+    public string Glass { get; set; } = UsualGlass;
+    public double GlassAmount { get; set; } = UsualGlassAmount;
+
     public MenuStyle MenuStyle { get; set; }
     public ClickMode ClickMode { get; set; }
     public TabSwitch TabSwitch { get; set; }
@@ -49,6 +56,7 @@ public class Settings
     public string ToggleQuickAccessKey { get; set; } = "Alt+T";
     public string NextPageKey { get; set; } = "Ctrl+Alt+Right";
     public string SearchKey { get; set; } = "Ctrl+Alt+Space";
+    public string NextModeKey { get; set; } = "Ctrl+Alt+M";
 
     /// <summary>Tidyshelf's dock and Start menu in place of the Windows taskbar and Start menu.</summary>
     public bool Makeover { get; set; }

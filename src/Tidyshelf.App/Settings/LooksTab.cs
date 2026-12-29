@@ -8,29 +8,6 @@ namespace Tidyshelf.App.SettingsUi;
 
 internal partial class SettingsWindow
 {
-    private UIElement ThemesTab()
-    {
-        var current = Theme.BuiltIn.FirstOrDefault(t => t.Boxes.Color == Options.Style.Color && Math.Abs(t.Boxes.Opacity - Options.Style.Opacity) < 0.001);
-        var themes = Theme.BuiltIn.Select(t =>
-        {
-            var box = BoxPreview.Box(t.Boxes, null, 86, 70, 4, 22);
-            (box.HorizontalAlignment, box.VerticalAlignment, box.Margin) = (HorizontalAlignment.Right, VerticalAlignment.Bottom, new Thickness(0, 0, 10, 10));
-            var scene = BoxPreview.Scene(box, 240, 140, t.Picture);
-            if (t.Picture == null) scene.Background = Gradient(t);
-            return (t.Name, (Theme?)t, (UIElement)scene);
-        });
-        return Ui.Stack(
-            Ui.Section(L.T("Box colours with a wallpaper to match"),
-                Ui.Pictures(themes, current, t => { if (t != null) _host.ApplyTheme(t); }),
-                Ui.Button(L.T("Undo theme"), () => { _host.UndoTheme(); Reload(); })));
-    }
-
-    private static LinearGradientBrush Gradient(Theme theme)
-    {
-        var colours = theme.Wallpaper.Split(':');
-        return new LinearGradientBrush(BoxPreview.Parse(colours[1], "#101214"), BoxPreview.Parse(colours[2], "#3A4048"), 45);
-    }
-
     private UIElement IconsTab()
     {
         (string, IconStyle, UIElement) Option(string name, IconStyle style, string wallpaper)

@@ -37,7 +37,7 @@ public class GlassTests
     [Fact]
     public void An_earlier_theme_keeps_its_colour_but_lets_the_wallpaper_through()
     {
-        var ember = Theme.BuiltIn.Single(t => t.Name == "Ember").Boxes;
+        var ember = Scene.BuiltIn.Single(t => t.Name == "Ember").Boxes;
         var state = AppState.CreateDefault();
         (state.Settings.Style.Color, state.Settings.Style.Opacity) = ("#2A1512", 0.66);
 

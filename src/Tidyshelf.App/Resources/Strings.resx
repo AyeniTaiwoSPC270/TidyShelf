@@ -7,6 +7,7 @@
   <data name="Tidyshelf had a problem and must close. Details are in {0}" xml:space="preserve"><value>Tidyshelf had a problem and must close. Details are in {0}</value></data>
   <data name="Search" xml:space="preserve"><value>Search</value></data>
   <data name="Tidyshelf dock and Start" xml:space="preserve"><value>Tidyshelf dock and Start</value></data>
+  <data name="Modes" xml:space="preserve"><value>Modes</value></data>
   <data name="Private box" xml:space="preserve"><value>Private box</value></data>
   <data name="New folder portal" xml:space="preserve"><value>New folder portal</value></data>
   <data name="Screenshot" xml:space="preserve"><value>Screenshot</value></data>
@@ -15,9 +16,11 @@
   <data name="Window (in 3 seconds)" xml:space="preserve"><value>Window (in 3 seconds)</value></data>
   <data name="Full screen" xml:space="preserve"><value>Full screen</value></data>
   <data name="Scrolling area (Esc stops)" xml:space="preserve"><value>Scrolling area (Esc stops)</value></data>
-  <data name="There is no theme to undo." xml:space="preserve"><value>There is no theme to undo.</value></data>
   <data name="The cursor files are missing from the program folder." xml:space="preserve"><value>The cursor files are missing from the program folder.</value></data>
   <data name="Windows did not let Tidyshelf use the Windows key. Click Start on the dock instead." xml:space="preserve"><value>Windows did not let Tidyshelf use the Windows key. Click Start on the dock instead.</value></data>
+  <data name="There is no scene to undo." xml:space="preserve"><value>There is no scene to undo.</value></data>
+  <data name="Everyday" xml:space="preserve"><value>Everyday</value></data>
+  <data name="Mode: {0}" xml:space="preserve"><value>Mode: {0}</value></data>
   <data name="Automatic" xml:space="preserve"><value>Automatic</value></data>
   <data name="Before restore" xml:space="preserve"><value>Before restore</value></data>
   <data name="Before import" xml:space="preserve"><value>Before import</value></data>
@@ -67,6 +70,7 @@
   <data name="This folder is not available." xml:space="preserve"><value>This folder is not available.</value></data>
   <data name="Back" xml:space="preserve"><value>Back</value></data>
   <data name="Open" xml:space="preserve"><value>Open</value></data>
+  <data name="Quick preview" xml:space="preserve"><value>Quick preview</value></data>
   <data name="Move to Recycle Bin" xml:space="preserve"><value>Move to Recycle Bin</value></data>
   <data name="This drive has no Recycle Bin, so Tidyshelf will not delete from it." xml:space="preserve"><value>This drive has no Recycle Bin, so Tidyshelf will not delete from it.</value></data>
   <data name='Move "{0}" to the Recycle Bin?' xml:space="preserve"><value>Move "{0}" to the Recycle Bin?</value></data>
@@ -95,6 +99,7 @@
   <data name="Show the Windows taskbar and its hidden icons" xml:space="preserve"><value>Show the Windows taskbar and its hidden icons</value></data>
   <data name="Wi-Fi, sound and battery" xml:space="preserve"><value>Wi-Fi, sound and battery</value></data>
   <data name="Calendar and notifications" xml:space="preserve"><value>Calendar and notifications</value></data>
+  <data name="Change modes" xml:space="preserve"><value>Change modes</value></data>
   <data name="Tidyshelf settings" xml:space="preserve"><value>Tidyshelf settings</value></data>
   <data name="Windows settings" xml:space="preserve"><value>Windows settings</value></data>
   <data name="Task Manager" xml:space="preserve"><value>Task Manager</value></data>
@@ -128,6 +133,16 @@
   <data name="Pinned" xml:space="preserve"><value>Pinned</value></data>
   <data name="Unpin from Start" xml:space="preserve"><value>Unpin from Start</value></data>
   <data name="Pin to Start" xml:space="preserve"><value>Pin to Start</value></data>
+  <data name="Previous" xml:space="preserve"><value>Previous</value></data>
+  <data name="Next" xml:space="preserve"><value>Next</value></data>
+  <data name="Changed {0}" xml:space="preserve"><value>Changed {0}</value></data>
+  <data name="(This is only the start. Open the file to see the rest.)" xml:space="preserve"><value>(This is only the start. Open the file to see the rest.)</value></data>
+  <data name="Position" xml:space="preserve"><value>Position</value></data>
+  <data name="Play or pause" xml:space="preserve"><value>Play or pause</value></data>
+  <data name="These are the first {0} of {1} pages." xml:space="preserve"><value>These are the first {0} of {1} pages.</value></data>
+  <data name="This folder is empty." xml:space="preserve"><value>This folder is empty.</value></data>
+  <data name="1 thing in here" xml:space="preserve"><value>1 thing in here</value></data>
+  <data name="{0} things in here" xml:space="preserve"><value>{0} things in here</value></data>
   <data name="Copied to the clipboard and saved to {0}" xml:space="preserve"><value>Copied to the clipboard and saved to {0}</value></data>
   <data name="School" xml:space="preserve"><value>School</value></data>
   <data name="Glass finish" xml:space="preserve"><value>Glass finish</value></data>
@@ -216,8 +231,6 @@
   <data name="Screens" xml:space="preserve"><value>Screens</value></data>
   <data name="Positions are remembered separately for each screen arrangement." xml:space="preserve"><value>Positions are remembered separately for each screen arrangement.</value></data>
   <data name="Reset box positions for this screen" xml:space="preserve"><value>Reset box positions for this screen</value></data>
-  <data name="Box colours with a wallpaper to match" xml:space="preserve"><value>Box colours with a wallpaper to match</value></data>
-  <data name="Undo theme" xml:space="preserve"><value>Undo theme</value></data>
   <data name="Icons in boxes" xml:space="preserve"><value>Icons in boxes</value></data>
   <data name="Original" xml:space="preserve"><value>Original</value></data>
   <data name="Phone tile" xml:space="preserve"><value>Phone tile</value></data>
@@ -270,6 +283,8 @@
   <data name="Bring boxes to the front while held" xml:space="preserve"><value>Bring boxes to the front while held</value></data>
   <data name="Bring boxes to the front, or send them back" xml:space="preserve"><value>Bring boxes to the front, or send them back</value></data>
   <data name="Next page" xml:space="preserve"><value>Next page</value></data>
+  <data name="Next mode" xml:space="preserve"><value>Next mode</value></data>
+  <data name="In a box: click an item, then press Space for a quick preview, Enter to open it, or an arrow key for the next." xml:space="preserve"><value>In a box: click an item, then press Space for a quick preview, Enter to open it, or an arrow key for the next.</value></data>
   <data name="Type a shortcut such as Ctrl+Alt+B. Leave it empty to turn it off." xml:space="preserve"><value>Type a shortcut such as Ctrl+Alt+B. Leave it empty to turn it off.</value></data>
   <data name="Mouse" xml:space="preserve"><value>Mouse</value></data>
   <data name="Draw on empty desktop to create a box" xml:space="preserve"><value>Draw on empty desktop to create a box</value></data>
@@ -279,6 +294,31 @@
   <data name="Two clicks" xml:space="preserve"><value>Two clicks</value></data>
   <data name='Add "New Tidyshelf box" to the desktop right-click menu' xml:space="preserve"><value>Add "New Tidyshelf box" to the desktop right-click menu</value></data>
   <data name='On Windows 11 that entry is under "Show more options".' xml:space="preserve"><value>On Windows 11 that entry is under "Show more options".</value></data>
+  <data name="Change the whole look in one click" xml:space="preserve"><value>Change the whole look in one click</value></data>
+  <data name="A scene sets the wallpaper, the boxes, the glass of the dock, Start and widgets, and the mouse pointer." xml:space="preserve"><value>A scene sets the wallpaper, the boxes, the glass of the dock, Start and widgets, and the mouse pointer.</value></data>
+  <data name="Save my look as a scene" xml:space="preserve"><value>Save my look as a scene</value></data>
+  <data name="Scene name" xml:space="preserve"><value>Scene name</value></data>
+  <data name="Undo scene" xml:space="preserve"><value>Undo scene</value></data>
+  <data name="My scenes" xml:space="preserve"><value>My scenes</value></data>
+  <data name="Delete the scene {0}" xml:space="preserve"><value>Delete the scene {0}</value></data>
+  <data name="A desktop for everything you do" xml:space="preserve"><value>A desktop for everything you do</value></data>
+  <data name="Each mode has its own boxes, widgets and look. A new one starts as a copy of this desktop, and you change it from there. Your files stay where they are." xml:space="preserve"><value>Each mode has its own boxes, widgets and look. A new one starts as a copy of this desktop, and you change it from there. Your files stay where they are.</value></data>
+  <data name="My modes" xml:space="preserve"><value>My modes</value></data>
+  <data name="Switch here, from the dock, or with {0}." xml:space="preserve"><value>Switch here, from the dock, or with {0}.</value></data>
+  <data name="Switch here or from the dock." xml:space="preserve"><value>Switch here or from the dock.</value></data>
+  <data name="Timetable, notes and a focus timer" xml:space="preserve"><value>Timetable, notes and a focus timer</value></data>
+  <data name="Work" xml:space="preserve"><value>Work</value></data>
+  <data name="Clock, reminders and quick tools, in calm grey" xml:space="preserve"><value>Clock, reminders and quick tools, in calm grey</value></data>
+  <data name="Gaming" xml:space="preserve"><value>Gaming</value></data>
+  <data name="Only the clock and your music" xml:space="preserve"><value>Only the clock and your music</value></data>
+  <data name="Your own" xml:space="preserve"><value>Your own</value></data>
+  <data name="A copy of this desktop with your name for it" xml:space="preserve"><value>A copy of this desktop with your name for it</value></data>
+  <data name="Mode name" xml:space="preserve"><value>Mode name</value></data>
+  <data name="Add a mode" xml:space="preserve"><value>Add a mode</value></data>
+  <data name="In use" xml:space="preserve"><value>In use</value></data>
+  <data name='Delete the mode "{0}" and its boxes? Your files are not touched.' xml:space="preserve"><value>Delete the mode "{0}" and its boxes? Your files are not touched.</value></data>
+  <data name="Switch" xml:space="preserve"><value>Switch</value></data>
+  <data name="Switch to {0}" xml:space="preserve"><value>Switch to {0}</value></data>
   <data name="Home" xml:space="preserve"><value>Home</value></data>
   <data name="Boxes" xml:space="preserve"><value>Boxes</value></data>
   <data name="Appearance" xml:space="preserve"><value>Appearance</value></data>
@@ -286,10 +326,10 @@
   <data name="Shortcuts" xml:space="preserve"><value>Shortcuts</value></data>
   <data name="Layout" xml:space="preserve"><value>Layout</value></data>
   <data name="Snapshots" xml:space="preserve"><value>Snapshots</value></data>
+  <data name="Scenes" xml:space="preserve"><value>Scenes</value></data>
   <data name="Gallery" xml:space="preserve"><value>Gallery</value></data>
   <data name="Make your own" xml:space="preserve"><value>Make your own</value></data>
   <data name="Style" xml:space="preserve"><value>Style</value></data>
-  <data name="Themes" xml:space="preserve"><value>Themes</value></data>
   <data name="Icons" xml:space="preserve"><value>Icons</value></data>
   <data name="General" xml:space="preserve"><value>General</value></data>
   <data name="A snapshot holds boxes, rules and options. It never contains your files." xml:space="preserve"><value>A snapshot holds boxes, rules and options. It never contains your files.</value></data>
@@ -316,7 +356,6 @@
   <data name="Choose a video or GIF and it plays behind your icons, without sound." xml:space="preserve"><value>Choose a video or GIF and it plays behind your icons, without sound.</value></data>
   <data name="Pause while Windows saves battery" xml:space="preserve"><value>Pause while Windows saves battery</value></data>
   <data name="A moving wallpaper uses some battery." xml:space="preserve"><value>A moving wallpaper uses some battery.</value></data>
-  <data name="Your own" xml:space="preserve"><value>Your own</value></data>
   <data name="Add files" xml:space="preserve"><value>Add files</value></data>
   <data name="Pictures and videos" xml:space="preserve"><value>Pictures and videos</value></data>
   <data name="Restore previous wallpaper" xml:space="preserve"><value>Restore previous wallpaper</value></data>
@@ -362,6 +401,10 @@
   <data name="Clock" xml:space="preserve"><value>Clock</value></data>
   <data name="Add a time zone" xml:space="preserve"><value>Add a time zone</value></data>
   <data name="Right-click to remove" xml:space="preserve"><value>Right-click to remove</value></data>
+  <data name="Now playing" xml:space="preserve"><value>Now playing</value></data>
+  <data name="Nothing is playing" xml:space="preserve"><value>Nothing is playing</value></data>
+  <data name="Play something in any app or browser." xml:space="preserve"><value>Play something in any app or browser.</value></data>
+  <data name="This version of Windows does not say what is playing." xml:space="preserve"><value>This version of Windows does not say what is playing.</value></data>
   <data name="Sticky notes" xml:space="preserve"><value>Sticky notes</value></data>
   <data name="Note" xml:space="preserve"><value>Note</value></data>
   <data name="Delete note" xml:space="preserve"><value>Delete note</value></data>

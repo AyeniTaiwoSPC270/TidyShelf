@@ -76,6 +76,7 @@ internal partial class AppHost
         yield return new NotesWidget(Boxes.State, Boxes.Changed);
         yield return new ScheduleWidget(Boxes.State, Boxes.Changed);
         yield return new PomodoroWidget(Pomodoro);
+        yield return new MusicWidget();
         yield return new WeatherWidget(Boxes.State, Boxes.Changed);
         yield return new QuickToolsWidget(QuickTools);
     }

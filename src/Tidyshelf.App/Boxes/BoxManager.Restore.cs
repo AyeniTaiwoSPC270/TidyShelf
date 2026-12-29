@@ -7,6 +7,7 @@ public partial class BoxManager
     /// <summary>Takes over a restored layout, rules and options.</summary>
     public void Replace(AppState saved)
     {
+        Modes.TakeFrom(State, saved);
         State.Layout = saved.Layout;
         State.Rules = saved.Rules;
         State.CustomTypes = saved.CustomTypes;

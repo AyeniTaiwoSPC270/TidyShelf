@@ -10,6 +10,12 @@ internal partial class AppHost
     {
         TrayIcon.Add(items, L.T("Search"), ShowSearch);
         TrayIcon.Add(items, L.T("Tidyshelf dock and Start"), () => SetMakeover(_dock == null), _dock != null);
+        if (Boxes.State.Modes.Count > 0)
+        {
+            var modes = new Forms.ToolStripMenuItem(L.T("Modes"));
+            foreach (var mode in Boxes.State.Modes) TrayIcon.Add(modes.DropDownItems, mode.Name, () => SwitchMode(mode.Id), mode.Id == Boxes.State.CurrentMode);
+            items.Add(modes);
+        }
         TrayIcon.Add(items, L.T("Private box"), ShowPrivateBox);
         TrayIcon.Add(items, L.T("New folder portal"), Boxes.CreatePortal);
         var shots = new Forms.ToolStripMenuItem(L.T("Screenshot"));
@@ -48,8 +54,10 @@ internal partial class AppHost
 
     partial void RegisterFeatureHotkeys(List<string> failed)
     {
-        var key = Boxes.Settings.SearchKey;
+        var (key, next) = (Boxes.Settings.SearchKey, Boxes.Settings.NextModeKey);
         if (key.Length > 0 && !_hotkeys.Register(key, ShowSearch, null)) failed.Add(key);
+        // Not taken from other programs until there is something to switch.
+        if (next.Length > 0 && Boxes.State.Modes.Count > 0 && !_hotkeys.Register(next, NextMode, null)) failed.Add(next);
     }
 
     partial void RunFeature(string command)

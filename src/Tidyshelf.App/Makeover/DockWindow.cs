@@ -28,6 +28,8 @@ internal sealed class DockWindow : Window
     private readonly TextBlock _time = new() { FontSize = 14, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Right };
     private readonly TextBlock _date = new() { FontSize = 11.5, Opacity = 0.85, HorizontalAlignment = HorizontalAlignment.Right };
     private readonly TextBlock _battery = new() { FontSize = 12, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 0, 0) };
+    private readonly TextBlock _mode = new() { FontSize = 12, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(7, 0, 0, 0), MaxWidth = 90, TextTrimming = TextTrimming.CharacterEllipsis };
+    private readonly Button _modes;
     private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromMilliseconds(500) };
     private IntPtr _handle;
     private DateTime _barUntil;
@@ -50,7 +52,9 @@ internal sealed class DockWindow : Window
         // Windows 10 keeps notifications in the same panel as the quick settings.
         var clock = Slot(Ui.Stack(_time, _date), L.T("Calendar and notifications"), () => KeyWatch.Send(Environment.OSVersion.Version.Build >= 22000 ? 'N' : 'A'), double.NaN);
 
-        var row = new StackPanel { Orientation = Orientation.Horizontal, Children = { start, _divider, _apps, Divider(), hidden, status, clock } };
+        _modes = Slot(new StackPanel { Orientation = Orientation.Horizontal, Children = { Icons.Get(Icons.Layers, 18), _mode } }, L.T("Modes"), ChooseMode, double.NaN);
+
+        var row = new StackPanel { Orientation = Orientation.Horizontal, Children = { start, _divider, _apps, Divider(), _modes, hidden, status, clock } };
         Content = new LiquidPane(ownInk: true)
         {
             Child = new Border { Child = row, Padding = new Thickness(8, 6, 8, 6), Background = new SolidColorBrush(Color.FromArgb(1, 255, 255, 255)) },
@@ -160,8 +164,11 @@ internal sealed class DockWindow : Window
             _apps.Children.Remove(_icons[gone]);
             _icons.Remove(gone);
         }
+        var state = _host.Boxes.State;
+        _mode.Text = state.Modes.Find(m => m.Id == state.CurrentMode)?.Name ?? "";
+        _modes.Visibility = _mode.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
         // With many apps open the places get narrower, so that the dock still fits the screen.
-        var width = Math.Clamp((SystemParameters.PrimaryScreenWidth - 420) / Math.Max(1, items.Count), 30, Tile);
+        var width = Math.Clamp((SystemParameters.PrimaryScreenWidth - (_mode.Text.Length > 0 ? 560 : 420)) / Math.Max(1, items.Count), 30, Tile);
         for (var i = 0; i < items.Count; i++)
         {
             if (!_icons.TryGetValue(items[i].App.Id, out var icon)) _icons[items[i].App.Id] = icon = new DockIcon(this, items[i].App);
@@ -194,6 +201,20 @@ internal sealed class DockWindow : Window
         WindowsBar.Show();
         // Win+B puts the keyboard on the hidden icons, which slides the bar in and keeps it there.
         KeyWatch.Send('B');
+    }
+
+    private void ChooseMode()
+    {
+        var menu = Menu(_modes);
+        foreach (var mode in _host.Boxes.State.Modes)
+        {
+            var entry = Entry(mode.Name, () => _host.SwitchMode(mode.Id));
+            entry.IsChecked = mode.Id == _host.Boxes.State.CurrentMode;
+            menu.Items.Add(entry);
+        }
+        menu.Items.Add(new Separator());
+        menu.Items.Add(Entry(L.T("Change modes"), () => _host.ShowSettings(Icons.Spark, 1)));
+        menu.IsOpen = true;
     }
 
     private void StartMenuOptions(FrameworkElement at)

@@ -37,6 +37,8 @@ internal partial class AppHost
         then.Makeover = now.Makeover;
         if (!then.PinsFilled) (then.DockPins, then.Pinned, then.PinsFilled) = (now.DockPins, now.Pinned, now.PinsFilled);
         Boxes.Replace(saved);
+        LiquidPane.Use(Boxes.Settings);
+        ModeChanged?.Invoke();
         RegisterHotkeys();
         ShowWidgets();
         _dock?.Refresh();

@@ -54,15 +54,17 @@ internal partial class BoxWindow
         foreach (var entry in portal.Entries.Take(500)) _items.Children.Add(PortalTile(entry));
     }
 
+    private void OpenInPortal(ItemRef entry)
+    {
+        if (entry.Kind == ItemKind.Folder) { if (Portal().Enter(entry.Path)) { Watch(); RenderItems(); } }
+        else Ui.Safe(() => Interop.Shell.Open(entry.Path));
+    }
+
     private FrameworkElement PortalTile(ItemRef entry)
     {
         var tile = Cell(entry, false, Preview(entry));
 
-        void Activate()
-        {
-            if (entry.Kind == ItemKind.Folder) { if (Portal().Enter(entry.Path)) { Watch(); RenderItems(); } }
-            else Ui.Safe(() => Interop.Shell.Open(entry.Path));
-        }
+        void Activate() => OpenInPortal(entry);
 
         Point? down = null;
         tile.MouseLeftButtonDown += (_, e) =>
@@ -84,6 +86,7 @@ internal partial class BoxWindow
             e.Handled = true;
             var menu = new ContextMenu { PlacementTarget = tile };
             AddEntry(menu.Items, L.T("Open"), Activate);
+            AddEntry(menu.Items, L.T("Quick preview"), () => PreviewItem(entry));
             AddEntry(menu.Items, L.T("Move to Recycle Bin"), () => Recycle(entry));
             menu.IsOpen = true;
         };

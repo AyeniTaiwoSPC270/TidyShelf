@@ -33,9 +33,10 @@ internal partial class SettingsWindow : GlassWindow
                 new(L.T("Boxes"), BoxTab), new(L.T("Appearance"), AppearanceTab), new(L.T("Sorting"), OrganizationTab),
                 new(L.T("Shortcuts"), QuickActionsTab), new(L.T("Layout"), LayoutTab), new(L.T("Snapshots"), SnapshotTab),
             ]),
+            new(Icons.Spark, L.T("Scenes"), [new(L.T("Scenes"), ScenesTab), new(L.T("Modes"), ModesTab)]),
             new(Icons.Picture, L.T("Wallpapers"), [new(L.T("Gallery"), WallpaperTab), new(L.T("Make your own"), WallpaperMaker)]),
             new(Icons.Brush, L.T("Style"),
-                [new(L.T("Themes"), ThemesTab), new(L.T("Icons"), IconsTab), new(L.T("Mouse"), CursorsTab)]),
+                [new(L.T("Icons"), IconsTab), new(L.T("Mouse"), CursorsTab)]),
             new(Icons.Widgets, L.T("Widgets"), [new(L.T("Widgets"), WidgetsTab)]),
             new(Icons.Sliders, L.T("General"), [new(L.T("General"), GeneralTab)]),
         ];
@@ -80,7 +81,7 @@ internal partial class SettingsWindow : GlassWindow
         }
     }
 
-    public void Show(string icon) => Open(_sections.First(s => s.Icon == icon), 0);
+    public void Show(string icon, int part = 0) => Open(_sections.First(s => s.Icon == icon), part);
 
     private Core.Model.Settings Options => _host.Boxes.Settings;
 

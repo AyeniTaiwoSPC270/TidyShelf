@@ -47,6 +47,10 @@ internal static class Icons
         Moon = "M19,14.5 A7.6,7.6 0 1 1 9.5,5 A6.4,6.4 0 0 0 19,14.5 Z",
         Leave = "M10,4 H5 V20 H10 M9,12 H20 M16,8 L20,12 L16,16",
         Dock = "M4,5 H20 V19 H4 Z M7.5,15.5 H16.5",
+        Layers = "M12,3 L21,8 L12,13 L3,8 Z M3,12 L12,17 L21,12 M3,16 L12,21 L21,16",
+        Music = "M9,17 A2.6,2.6 0 1 1 8.99,14.6 V5 L19,3 V14 M19,15 A2.6,2.6 0 1 1 18.99,12.6",
+        Next = "M6,5 L15,12 L6,19 Z M18.5,5 V19",
+        Previous = "M18,5 L9,12 L18,19 Z M5.5,5 V19",
         Power = "M12,3 V12 M7,6.5 A7.5,7.5 0 1 0 17,6.5";
 
     public static FrameworkElement Get(string data, double size, Brush? stroke = null, double thickness = 1.8)

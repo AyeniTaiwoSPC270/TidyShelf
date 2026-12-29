@@ -12,15 +12,15 @@ internal sealed class WallpaperSetter : IWallpaperSetter
     public Dictionary<string, string> Current() => DesktopWallpaper.Current();
     public void Set(string monitor, string path) => DesktopWallpaper.Set(monitor, path);
 
-    /// <summary>Draws a theme's own gradient wallpaper to a file.</summary>
-    public static string Render(Theme theme)
+    /// <summary>Draws a scene's own gradient wallpaper to a file.</summary>
+    public static string Render(Scene scene)
     {
-        if (theme.Picture is { } picture) return BuiltIn.PathOf(picture);
-        var colours = theme.Wallpaper.Split(':');
+        if (scene.Picture is { } picture) return BuiltIn.PathOf(picture);
+        var colours = scene.Wallpaper!.Split(':');
         var screen = System.Windows.Forms.Screen.PrimaryScreen!.Bounds;
         var folder = Path.Combine(App.DataFolder, "wallpapers");
         Directory.CreateDirectory(folder);
-        var path = Path.Combine(folder, $"theme-{theme.Name}.png");
+        var path = Path.Combine(folder, $"scene-{scene.Name}.png");
 
         var visual = new DrawingVisual();
         using (var draw = visual.RenderOpen())

@@ -28,6 +28,17 @@ public partial class BoxManager
         ShowPage();
     }
 
+    /// <summary>Shows the boxes of the mode that was just switched to, and sorts what arrived since it was last used.</summary>
+    public void AfterSwitch()
+    {
+        _undo = null;
+        // Saved before icons are hidden or shown, so a crash cannot lose the way back.
+        SaveNow();
+        ApplyIconVisibility();
+        Rescan();
+        ShowPage();
+    }
+
     public void GoToPage(int index)
     {
         State.Layout.CurrentPage = index;

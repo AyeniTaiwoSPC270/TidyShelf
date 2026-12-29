@@ -23,6 +23,19 @@ internal sealed class LiquidPane : Decorator
     public static readonly DependencyProperty Stage = DependencyProperty.RegisterAttached("Stage", typeof(StagePicture), typeof(LiquidPane),
         new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.Inherits | FrameworkPropertyMetadataOptions.AffectsRender));
 
+    private static int? _colour;
+    private static double _amount;
+    private static event Action? Recoloured;
+
+    /// <summary>The glass colour of the dock, Start and widgets. The usual one takes its colour from the wallpaper instead.</summary>
+    public static void Use(Settings settings)
+    {
+        var colour = SettingsUi.BoxPreview.Parse(settings.Glass, Settings.UsualGlass);
+        _colour = settings.Glass == Settings.UsualGlass ? null : colour.R << 16 | colour.G << 8 | colour.B;
+        _amount = Math.Clamp(settings.GlassAmount, 0, 1);
+        Recoloured?.Invoke();
+    }
+
     private GlassLook _look = Look(new BoxStyle());
     private readonly bool _ownInk;
     private bool _dark;
@@ -35,12 +48,14 @@ internal sealed class LiquidPane : Decorator
         Loaded += (_, _) =>
         {
             DesktopBackdrop.Changed += InvalidateVisual;
+            Recoloured += InvalidateVisual;
             _window = Window.GetWindow(this);
             if (_window != null && GetValue(Stage) == null) _window.LocationChanged += OnMoved;
         };
         Unloaded += (_, _) =>
         {
             DesktopBackdrop.Changed -= InvalidateVisual;
+            Recoloured -= InvalidateVisual;
             if (_window != null) _window.LocationChanged -= OnMoved;
         };
     }
@@ -113,10 +128,15 @@ internal sealed class LiquidPane : Decorator
         else if (_ownInk)
         {
             var light = LiquidGlass.Brightness(behind, x, y, w, h);
+            if (_colour is { } own)
+            {
+                look = LiquidGlass.ForWhiteText(look with { Tint = own, TintAmount = Math.Max(look.TintAmount, _amount) }, light);
+                UseInk(dark: true);
+            }
             // Light glass from the middle up: darkening a pale wallpaper only makes it muddy.
-            if (light > 130) look = look with { Tint = 0xFFFFFF, TintAmount = Math.Max(look.TintAmount, Math.Clamp((190 - light) / (255 - light), 0.12, 0.6)) };
+            else if (light > 130) look = look with { Tint = 0xFFFFFF, TintAmount = Math.Max(look.TintAmount, Math.Clamp((190 - light) / (255 - light), 0.12, 0.6)) };
             else look = LiquidGlass.ForWhiteText(look with { Tint = LiquidGlass.DeepColour(behind, x, y, w, h) }, light);
-            UseInk(dark: light <= 130);
+            if (_colour == null) UseInk(dark: light <= 130);
         }
         if (_ownInk && behind == null) UseInk(dark: true);
 

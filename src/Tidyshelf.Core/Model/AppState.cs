@@ -33,7 +33,18 @@ public class AppState
 
     public WallpaperEntry? LiveWallpaper { get; set; }
 
-    public ThemeUndo? ThemeUndo { get; set; }
+    /// <summary>The scene last chosen, and the look from before it.</summary>
+    public string SceneName { get; set; } = "";
+    public Scene? SceneUndo { get; set; }
+    /// <summary>Your own scenes.</summary>
+    public List<Scene> Scenes { get; set; } = [];
+
+    /// <summary>Empty until a second mode is made.</summary>
+    public List<Mode> Modes { get; set; } = [];
+    public Guid? CurrentMode { get; set; }
+
+    /// <summary>The pointer set in use, or empty for your own pointers.</summary>
+    public string CursorSet { get; set; } = "";
     public CursorBackup CursorBackup { get; set; } = new();
 
     public List<Event> Events { get; set; } = [];

@@ -111,6 +111,31 @@ internal static class SelfCheck
                 host.TakeSnapshot("check", SnapshotType.Manual);
                 host.RestoreSnapshot(host.Snapshots.List().First(s => s.Name == "check").Id);
             });
+            await Step("modes", () =>
+            {
+                var there = boxes.State.Layout.Boxes.Count();
+                host.AddMode("School", ["notes"], null);
+                var (state, school) = (boxes.State, boxes.State.CurrentMode!.Value);
+                if (state.Modes.Count != 2 || state.Layout.Boxes.Count() != there || !host.IsEnabled("notes")) throw new InvalidDataException("The new mode is not a copy with its own widgets.");
+                foreach (var page in state.Layout.Pages) page.Boxes.Clear();
+                host.SwitchMode(state.Modes[0].Id);
+                if (state.Layout.Boxes.Count() != there || host.IsEnabled("notes")) throw new InvalidDataException("The first mode did not come back.");
+                host.DeleteMode(school);
+            });
+
+            File.WriteAllText(Path.Combine(sample, "script.py"), "print('hello')\n");
+            File.WriteAllText(Path.Combine(sample, "broken.png"), "this is not a picture");
+            File.WriteAllBytes(Path.Combine(sample, "plan.pdf"), SamplePdf());
+            var picture = Path.Combine(sample, "picture.png");
+            Save(picture, new PngBitmapEncoder(), Colors.SeaGreen);
+            ItemRef[] shown = [.. new[] { "notes.txt", "script.py", "picture.png", "broken.png", "plan.pdf" }.Select(n => new ItemRef(Path.Combine(sample, n), ItemKind.File)), new(sample, ItemKind.Folder), new(ItemRef.RecycleBin, ItemKind.File)];
+            foreach (var (item, kind) in shown.Zip(new[] { "text", "text", "picture", "icon", real ? "pdf" : "", "icon", "icon" }))
+            {
+                Previews.PreviewWindow? preview = null;
+                await Step("preview " + Path.GetFileName(item.Path), () => preview = Previews.PreviewWindow.Open(shown, Array.IndexOf(shown, item)));
+                await Expect("preview shows " + (kind.Length > 0 ? kind : "something"), () => preview!.Showing.Length > 0 && (kind.Length == 0 || preview.Showing == kind));
+                await Step("preview closes", () => preview!.Close());
+            }
             foreach (var widget in host.Widgets.Select(w => w.Id).ToList())
                 await Step("widget " + widget, () => host.SetWidget(widget, true));
 
@@ -135,6 +160,74 @@ internal static class SelfCheck
             if (real) await Real(host);
             await Step("private box", host.ShowPrivateBox);
             await Step("quit", host.Shutdown);
+        }
+
+        // Plays a quiet tone with a title, as a music app would, and looks whether the widget would see it.
+        async Task Music()
+        {
+            var seen = new NowPlaying();
+            NowPlaying.Song? song = null;
+            try
+            {
+                var file = Path.Combine(sample, "tone.wav");
+                using (var wav = new BinaryWriter(File.Create(file)))
+                {
+                    const int samples = 8000 * 20;
+                    wav.Write("RIFF"u8); wav.Write(36 + samples); wav.Write("WAVEfmt "u8); wav.Write(16); wav.Write((short)1); wav.Write((short)1);
+                    wav.Write(8000); wav.Write(8000); wav.Write((short)1); wav.Write((short)8); wav.Write("data"u8); wav.Write(samples);
+                    for (var i = 0; i < samples; i++) wav.Write((byte)(128 + 2 * Math.Sin(i * 0.3)));
+                }
+                using var player = new Windows.Media.Playback.MediaPlayer();
+                var tone = new Windows.Media.Playback.MediaPlaybackItem(Windows.Media.Core.MediaSource.CreateFromUri(new Uri(file)));
+                var about = tone.GetDisplayProperties();
+                about.Type = Windows.Media.MediaPlaybackType.Music;
+                (about.MusicProperties.Title, about.MusicProperties.Artist) = ("Self-check tone", "Tidyshelf");
+                tone.ApplyDisplayProperties(about);
+                player.Source = tone;
+                player.Play();
+                for (var i = 0; i < 20 && song?.Title != "Self-check tone"; i++) { await Task.Delay(300); song = await seen.Read(); }
+                report.AppendLine($"note: now playing is {(seen.Available ? "available" : "not available")}, player {player.PlaybackSession.PlaybackState}, song {song}");
+                if (song?.Title != "Self-check tone") return;
+                await seen.Toggle();
+                for (var i = 0; i < 10 && song is not { Runs: false }; i++) { await Task.Delay(300); song = await seen.Read(); }
+                await Step("REAL now playing can pause", () => { if (song is not { Runs: false }) throw new InvalidDataException("It still plays."); });
+            }
+            // The build server has no sound card, and its Windows may lack the media parts.
+            catch (Exception e) { report.AppendLine($"note: now playing could not be tried: {e.GetType().Name} {e.Message}"); }
+        }
+
+        static void Save(string file, BitmapEncoder encoder, params Color[] colours)
+        {
+            foreach (var colour in colours)
+            {
+                var pixels = Enumerable.Repeat(new[] { colour.B, colour.G, colour.R, (byte)255 }, 64 * 64).SelectMany(p => p).ToArray();
+                encoder.Frames.Add(BitmapFrame.Create(BitmapSource.Create(64, 64, 96, 96, PixelFormats.Bgra32, null, pixels, 256)));
+            }
+            using var stream = File.Create(file);
+            encoder.Save(stream);
+        }
+
+        static byte[] SamplePdf()
+        {
+            var text = "BT /F1 40 Tf 60 700 Td (Quick preview) Tj ET";
+            string[] parts =
+            [
+                "<</Type/Catalog/Pages 2 0 R>>", "<</Type/Pages/Kids[3 0 R]/Count 1>>",
+                "<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>",
+                $"<</Length {text.Length}>>stream\n{text}\nendstream", "<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>",
+            ];
+            var file = new StringBuilder("%PDF-1.4\n");
+            var places = new List<int>();
+            for (var i = 0; i < parts.Length; i++)
+            {
+                places.Add(file.Length);
+                file.Append($"{i + 1} 0 obj{parts[i]}endobj\n");
+            }
+            var table = file.Length;
+            file.Append($"xref\n0 {parts.Length + 1}\n0000000000 65535 f \n");
+            foreach (var place in places) file.Append($"{place:D10} 00000 n \n");
+            file.Append($"trailer<</Size {parts.Length + 1}/Root 1 0 R>>\nstartxref\n{table}\n%%EOF");
+            return Encoding.ASCII.GetBytes(file.ToString());
         }
 
         static IEnumerable<T> Inside<T>(DependencyObject parent) where T : DependencyObject =>
@@ -168,14 +261,8 @@ internal static class SelfCheck
 
             await Step("REAL live wallpaper", () =>
             {
-                var gif = new GifBitmapEncoder();
-                foreach (var colour in new[] { Colors.OrangeRed, Colors.Gold })
-                {
-                    var pixels = Enumerable.Repeat(new[] { colour.B, colour.G, colour.R, (byte)255 }, 64 * 64).SelectMany(p => p).ToArray();
-                    gif.Frames.Add(BitmapFrame.Create(BitmapSource.Create(64, 64, 96, 96, PixelFormats.Bgra32, null, pixels, 256)));
-                }
                 var file = Path.Combine(sample, "live.gif");
-                using (var stream = File.Create(file)) gif.Save(stream);
+                Save(file, new GifBitmapEncoder(), Colors.OrangeRed, Colors.Gold);
                 host.ApplyWallpaper(new WallpaperEntry { Path = file }, null);
             });
             await Task.Delay(1500);
@@ -184,6 +271,25 @@ internal static class SelfCheck
             report.AppendLine("note: live wallpaper " + (host.Playing != null ? "plays" : "is not possible here"));
             await Step("REAL live wallpaper stops", host.StopLiveWallpaper);
 
+            static string Pointer() => Microsoft.Win32.Registry.GetValue(@"HKEY_CURRENT_USER\Control Panel\Cursors", "Arrow", "")?.ToString() ?? "";
+            static string Behind() => string.Join("|", Wallpapers.DesktopWallpaper.Current().Values);
+            var (wallpaper, pointer) = (Behind(), Pointer());
+            var lilac = Core.Looks.Scene.BuiltIn.First(s => s.Name == "Lilac");
+            await Step("REAL scene", () => host.ApplyScene(lilac));
+            await Expect("REAL scene changed the wallpaper and pointer", () => Behind().Contains("Night Peaks") && Pointer().Contains("Midnight") && lilac.IsOn(host.Boxes.State), 3);
+            await Task.Delay(1500);
+            await Step("REAL picture of the scene", () => Picture("scene"));
+            await Step("REAL undo scene", host.UndoScene);
+            await Expect("REAL wallpaper and pointer are back", () => Behind() == wallpaper && Pointer() == pointer, 3);
+            report.AppendLine($"note: wallpaper before \"{wallpaper}\", now \"{Behind()}\"; pointer before \"{pointer}\", now \"{Pointer()}\"");
+            await Step("REAL gaming mode", () => host.AddMode("Gaming", ["clock", "music"], lilac));
+            await Expect("REAL mode changed the look", () => Behind().Contains("Night Peaks") && host.IsEnabled("music"), 3);
+            await Task.Delay(1500);
+            await Step("REAL picture of the mode", () => Picture("mode"));
+            await Step("REAL first mode again", () => host.SwitchMode(host.Boxes.State.Modes[0].Id));
+            await Expect("REAL look is back", () => Behind() == wallpaper && Pointer() == pointer && !host.IsEnabled("music"), 3);
+
+            await Music();
             await Step("REAL go back", () => host.SetMakeover(false));
             await Expect("REAL Windows taskbar is back", Bar);
             // After the question is gone, which can lie over a box, and after the boxes were placed again.
@@ -214,6 +320,18 @@ internal static class SelfCheck
             }
             await Expect("REAL box is larger", () => box.Bounds.W > before.W + 30 && box.Bounds.H > before.H + 30, 2);
             report.AppendLine($"note: box was {before.W:0} x {before.H:0}, now {box.Bounds.W:0} x {box.Bounds.H:0}");
+            Mouse(before.X + 50, before.Y + 70, 0);
+            await Task.Delay(300);
+            Mouse(before.X + 50, before.Y + 70, 2);
+            Mouse(before.X + 50, before.Y + 70, 4);
+            await Task.Delay(700);
+            keybd_event(0x20, 0, 0, 0);
+            keybd_event(0x20, 0, 2, 0);
+            await Expect("REAL click and Space preview the file", () => app.Windows.OfType<Previews.PreviewWindow>().Any(w => w.Showing == "text"), 5);
+            await Step("REAL picture of the preview", () => Picture("preview"));
+            keybd_event(0x20, 0, 0, 0);
+            keybd_event(0x20, 0, 2, 0);
+            await Expect("REAL Space closes the preview", () => !app.Windows.OfType<Previews.PreviewWindow>().Any(), 3);
             await Step("REAL lower the box", () => DesktopHost.Raise(box, false));
             report.AppendLine("note: lowered box is " + Order());
             await Step("REAL lowered box is back on the desktop", () => { if (Native.GetWindowLongPtr(handle, Native.GwlpHwndParent) == IntPtr.Zero || (Native.GetWindowLongPtr(handle, Native.GwlExStyle).ToInt64() & 8) != 0) throw new InvalidDataException(Order()); });
