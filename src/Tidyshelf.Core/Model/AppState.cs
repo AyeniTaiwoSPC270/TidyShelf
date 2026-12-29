@@ -1,3 +1,4 @@
+using Tidyshelf.Core.Looks;
 using Tidyshelf.Core.Rules;
 using Tidyshelf.Core.Wallpapers;
 using Tidyshelf.Core.Widgets;
@@ -28,6 +29,9 @@ public class AppState
     public Dictionary<string, string> PreviousWallpapers { get; set; } = [];
 
     public WallpaperEntry? LiveWallpaper { get; set; }
+
+    public ThemeUndo? ThemeUndo { get; set; }
+    public CursorBackup CursorBackup { get; set; } = new();
 
     public List<Event> Events { get; set; } = [];
     public List<Todo> Todos { get; set; } = [];

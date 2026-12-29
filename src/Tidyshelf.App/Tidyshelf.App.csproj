@@ -20,4 +20,8 @@
     <Using Include="System.IO" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Include="Cursors\**\*.cur" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

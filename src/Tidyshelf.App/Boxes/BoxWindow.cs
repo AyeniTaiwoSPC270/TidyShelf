@@ -115,7 +115,8 @@ internal partial class BoxWindow : Window
         var color = (Color)ColorConverter.ConvertFromString(IsColor(style.Color) ? style.Color : "#1E2430");
         color.A = (byte)Math.Clamp(style.Opacity * 255, 1, 255);
         _chrome.Background = new SolidColorBrush(color);
-        _chrome.BorderBrush = new SolidColorBrush(Color.FromArgb(120, 255, 255, 255));
+        var accent = (Color)ColorConverter.ConvertFromString(IsColor(style.Accent) ? style.Accent : "#FFFFFF");
+        _chrome.BorderBrush = new SolidColorBrush(Color.FromArgb(120, accent.R, accent.G, accent.B));
         _chrome.BorderThickness = new Thickness(style.Border ? 1 : 0);
         _chrome.CornerRadius = new CornerRadius(style.RoundedCorners ? 8 : 0);
         Fade(away: !IsMouseOver);

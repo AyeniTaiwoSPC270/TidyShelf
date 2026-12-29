@@ -11,6 +11,7 @@ internal partial class SettingsWindow
         AddPage(L.T("Layout"), LayoutTab);
         AddPage(L.T("Widgets"), WidgetsTab);
         AddPage(L.T("Wallpapers"), WallpaperTab);
+        AddPage(L.T("Themes and icons"), LooksTab);
         AddPage(L.T("Snapshots"), SnapshotTab);
     }
 }

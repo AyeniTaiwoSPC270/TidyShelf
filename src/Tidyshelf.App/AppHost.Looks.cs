@@ -1,0 +1,40 @@
+using Tidyshelf.App.Looks;
+using Tidyshelf.Core.Looks;
+
+namespace Tidyshelf.App;
+
+internal partial class AppHost
+{
+    public void ApplyTheme(Theme theme) => Ui.Safe(() =>
+    {
+        StopLiveWallpaper();
+        BackUpWallpaper();
+        ThemeService.Apply(Boxes.State, theme, WallpaperSetter.Render(theme), new WallpaperSetter());
+        Boxes.SaveNow();
+        Boxes.ShowPage();
+    });
+
+    public void UndoTheme() => Ui.Safe(() =>
+    {
+        if (!ThemeService.Undo(Boxes.State, new WallpaperSetter())) { Ui.Error(L.T("There is no theme to undo.")); return; }
+        Boxes.SaveNow();
+        Boxes.ShowPage();
+    });
+
+    public void ApplyCursors(string set) => Ui.Safe(() =>
+    {
+        var files = CursorRegistry.Files(set);
+        if (!files.Values.All(File.Exists)) { Ui.Error(L.T("The cursor files are missing from the program folder.")); return; }
+        CursorService.Apply(new CursorRegistry(), Boxes.State.CursorBackup, "Tidyshelf " + set, files);
+        // Saved at once, so the way back survives a crash.
+        Boxes.SaveNow();
+        CursorRegistry.Reload();
+    });
+
+    public void RestoreCursors() => Ui.Safe(() =>
+    {
+        CursorService.Restore(new CursorRegistry(), Boxes.State.CursorBackup);
+        CursorRegistry.Reload();
+        Boxes.SaveNow();
+    });
+}

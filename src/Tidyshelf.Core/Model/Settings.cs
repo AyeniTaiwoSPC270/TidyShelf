@@ -4,6 +4,7 @@ public enum ClickMode { FollowSystem, Single, Double }
 public enum MenuStyle { FollowSystem, Classic }
 public enum TitleMode { Always, Hover, Never }
 public enum TabSwitch { Click, Hover }
+public enum IconStyle { Original, Tile, Squircle, Circle, Square }
 
 public class BoxStyle
 {
@@ -20,6 +21,8 @@ public class BoxStyle
     public bool Glass { get; set; }
     public bool ShortcutArrows { get; set; } = true;
     public bool LabelShadows { get; set; } = true;
+    public string Accent { get; set; } = "#FFFFFF";
+    public IconStyle Icons { get; set; }
 
     public BoxStyle Clone() => (BoxStyle)MemberwiseClone();
 }

@@ -330,7 +330,7 @@ Same method as Stage 1. Logic goes in `Tidyshelf.Core` with tests; screens in `T
 
 ### Task 23: Themes
 - **Produces:** `record Theme(string Name, string Wallpaper, bool Dark, string Accent, BoxStyle Boxes)`; `ThemeService.Apply/Undo`.
-- [ ] Tests: JSON round trip; `Undo_restores_previous`. Six original themes. PC check.
+- [x] Tests: JSON round trip; `Undo_restores_previous`. Six original themes. PC check.
 
 ### Task 24: Icon styles and mouse cursors
 - [ ] Original, two phone-like, circle and square backplates for icons **in boxes** (real desktop icons are not rewritten; say this in the app).
