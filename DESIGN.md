@@ -30,3 +30,12 @@ on most pictures and keeps the wallpaper visible.
 - Each setting has a name and one plain line saying what it does.
 - Empty box: dashed edge, "Drag files here", "Your files stay where they are."
 - Errors appear in the page where they happen, not as pop-ups.
+
+## D Liquid Glass (asked for after A to C were turned down)
+
+A see-through glass style in the Apple manner: blurred, colour-boosted panels with a bright
+top-left edge and a soft moving highlight. Radius 28 (boxes), pill buttons, three finishes:
+Clear, Frost (light, dark text) and Night. The preview is a scroll-driven web page.
+
+The app cannot copy it exactly: Windows gives a window background blur, not light bending,
+and per-window blur behaves differently between Windows versions. To be tried on a PC.
