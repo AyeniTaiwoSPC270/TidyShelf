@@ -191,7 +191,21 @@ internal static class SelfCheck
             foreach (var window in app.Windows.OfType<GlassWindow>().ToList()) window.Close();
             var box = app.Windows.OfType<Boxes.BoxWindow>().First();
             var before = box.Bounds;
-            await Step("REAL drag the corner of a box", () => DesktopHost.Raise(box, true));
+            var handle = new System.Windows.Interop.WindowInteropHelper(box).Handle;
+            IntPtr Over() => WindowFromPoint(new((int)((before.X + 150) * Shell.Scale), (int)((before.Y + 100) * Shell.Scale)));
+            string Order() => $"{(Over() == handle ? "in front" : "behind " + Native.ClassOf(Over()))}, always on top: {(Native.GetWindowLongPtr(handle, Native.GwlExStyle).ToInt64() & 8) != 0}, owner: {Native.ClassOf(Native.GetWindowLongPtr(handle, Native.GwlpHwndParent))}";
+            report.AppendLine("note: box on the desktop is " + Order());
+            await Step("REAL raise a box", () => DesktopHost.Raise(box, true));
+            report.AppendLine("note: raised box is " + Order());
+            if (Over() != handle)
+            {
+                Native.SetWindowLongPtr(handle, Native.GwlpHwndParent, IntPtr.Zero);
+                Native.SetWindowPos(handle, Native.HwndTopmost, 0, 0, 0, 0, Native.SwpNoMove | Native.SwpNoSize | Native.SwpNoActivate);
+                await Task.Delay(300);
+                report.AppendLine("note: without its owner it is " + Order());
+            }
+            for (var i = 0; i < 5 && Over() != handle; i++) { Native.ShowWindow(Native.GetAncestor(Over(), 2), 6 /* minimise */); await Task.Delay(500); }
+            report.AppendLine("note: with the others minimised it is " + Order());
             void Mouse(double x, double y, uint flags)
             {
                 System.Windows.Forms.Cursor.Position = new((int)(x * Shell.Scale), (int)(y * Shell.Scale));
