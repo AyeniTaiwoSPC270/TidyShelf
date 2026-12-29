@@ -26,6 +26,14 @@ internal partial class SettingsWindow : Window
         _tabs.SelectedIndex = 0;
     }
 
+    public IEnumerable<string> Tabs => _pages.Select(p => p.Title);
+
+    public void Show(int tab)
+    {
+        _tabs.SelectedIndex = tab;
+        Reload();
+    }
+
     private Core.Model.Settings Options => _host.Boxes.Settings;
 
     private void AddPage(string title, Func<UIElement> build) => _pages.Add((title, build));

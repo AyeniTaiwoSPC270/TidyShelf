@@ -77,7 +77,14 @@ internal static class Ui
         }
     }
 
-    public static void Error(string message) => MessageBox.Show(message, "Tidyshelf", MessageBoxButton.OK, MessageBoxImage.Warning);
+    /// <summary>The self-check sets this, so an error is reported instead of waiting for a click.</summary>
+    public static Action<string>? ErrorSink;
+
+    public static void Error(string message)
+    {
+        if (ErrorSink != null) ErrorSink(message);
+        else MessageBox.Show(message, "Tidyshelf", MessageBoxButton.OK, MessageBoxImage.Warning);
+    }
 
     public static bool Confirm(string message) =>
         MessageBox.Show(message, "Tidyshelf", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) == MessageBoxResult.Yes;

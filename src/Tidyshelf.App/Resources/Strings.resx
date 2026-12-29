@@ -17,6 +17,7 @@
   <data name="Pressing Send sends your text to {0}." xml:space="preserve"><value>Pressing Send sends your text to {0}.</value></data>
   <data name="You" xml:space="preserve"><value>You</value></data>
   <data name="Stopped." xml:space="preserve"><value>Stopped.</value></data>
+  <data name="Tidyshelf had a problem and must close. Details are in {0}" xml:space="preserve"><value>Tidyshelf had a problem and must close. Details are in {0}</value></data>
   <data name="Search" xml:space="preserve"><value>Search</value></data>
   <data name="Start launcher" xml:space="preserve"><value>Start launcher</value></data>
   <data name="Private box" xml:space="preserve"><value>Private box</value></data>
@@ -45,6 +46,8 @@
   <data name="Widgets" xml:space="preserve"><value>Widgets</value></data>
   <data name="The settings file was damaged. The backup was loaded and the damaged file kept." xml:space="preserve"><value>The settings file was damaged. The backup was loaded and the damaged file kept.</value></data>
   <data name="The settings and their backup could not be read, so Tidyshelf started empty. The damaged files are kept in {0}." xml:space="preserve"><value>The settings and their backup could not be read, so Tidyshelf started empty. The damaged files are kept in {0}.</value></data>
+  <data name="Drag files here" xml:space="preserve"><value>Drag files here</value></data>
+  <data name="Tidyshelf is running. Right-click its tray icon for settings and more." xml:space="preserve"><value>Tidyshelf is running. Right-click its tray icon for settings and more.</value></data>
   <data name="These shortcuts are invalid or used by another program: {0}" xml:space="preserve"><value>These shortcuts are invalid or used by another program: {0}</value></data>
   <data name="Create box here" xml:space="preserve"><value>Create box here</value></data>
   <data name="Show boxes and icons" xml:space="preserve"><value>Show boxes and icons</value></data>
@@ -253,6 +256,7 @@
   <data name="Grid" xml:space="preserve"><value>Grid</value></data>
   <data name="Compact" xml:space="preserve"><value>Compact</value></data>
   <data name="Shortcut (such as Ctrl+Alt+S)" xml:space="preserve"><value>Shortcut (such as Ctrl+Alt+S)</value></data>
+  <data name="Windows did not let Tidyshelf read the wallpaper, so per-monitor wallpapers are not available." xml:space="preserve"><value>Windows did not let Tidyshelf read the wallpaper, so per-monitor wallpapers are not available.</value></data>
   <data name="live" xml:space="preserve"><value>live</value></data>
   <data name="Apply" xml:space="preserve"><value>Apply</value></data>
   <data name="All categories" xml:space="preserve"><value>All categories</value></data>

@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media.Imaging;
@@ -20,7 +21,9 @@ internal partial class SettingsWindow
         var category = new TextBox { Width = 140, Text = L.T("Mine") };
         var list = new StackPanel();
         IReadOnlyList<string> monitors = [];
-        Ui.Safe(() => monitors = DesktopWallpaper.Monitors());
+        string? unavailable = null;
+        try { monitors = DesktopWallpaper.Monitors(); }
+        catch (COMException) { unavailable = L.T("Windows did not let Tidyshelf read the wallpaper, so per-monitor wallpapers are not available."); }
 
         void Fill()
         {
@@ -56,6 +59,7 @@ internal partial class SettingsWindow
         var loop = true;
 
         var panel = Ui.Stack(
+            Ui.Text(unavailable ?? ""),
             Ui.Heading(L.T("My wallpapers")),
             Ui.Row(Ui.Text(L.T("Category for new ones")), category),
             Ui.Row(

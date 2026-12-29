@@ -85,3 +85,13 @@ Quit Tidyshelf, then run `Tidyshelf.App.exe --desktop-test`.
 - [ ] Idle for 10 minutes: CPU near 0% and memory noted in Task Manager (not measured in this build)
 - [ ] GitHub Actions workflow is green (it has never run: there is no GitHub repository yet)
 - [ ] Publish the release only after you decide to
+
+## What was tried without Windows
+
+The published app was run under Wine 9 on Linux with stand-in fonts. Every screen in
+`--self-check` opened, the first-start box appeared, rolled up, and showed its right-click menu.
+Wine is not Windows: **no check in this file counts as passed because of it.** The wallpaper
+service does not exist there, so nothing about wallpapers was tried.
+
+On your PC, you can first run `Tidyshelf.App.exe --self-check` and send back `self-check.txt`
+(written next to the program). It uses temporary data.

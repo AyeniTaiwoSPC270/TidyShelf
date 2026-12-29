@@ -28,3 +28,11 @@ Choices made where `BUILD.md` was silent or could not be followed as written.
 - **Text files.** Interface text is wrapped in `L.T`; the English wording is the key. The
   diagnostic `--desktop-test` window is left in plain English.
 - **Version tag** `v0.1.0` was put on the Task 14 commit, locally. Nothing has been pushed.
+
+## Added after trying the app under Wine
+
+- A first start (no saved data) creates one box titled "Drag files here", so the app is not just a tray icon.
+- A crash is written to `error.log` in the data folder.
+- `Tidyshelf.App.exe --self-check` opens every screen on temporary data and writes `self-check.txt`.
+  It finds screens that crash; it does not check looks or behaviour.
+- A widget switched on for the first time is placed where it covers no box or other widget.

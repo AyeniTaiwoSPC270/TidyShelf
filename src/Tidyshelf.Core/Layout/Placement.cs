@@ -14,6 +14,24 @@ public static class Placement
     private static double Distance(Rect a, Rect b) =>
         Math.Pow(a.X + a.W / 2 - b.X - b.W / 2, 2) + Math.Pow(a.Y + a.H / 2 - b.Y - b.H / 2, 2);
 
+    /// <summary>
+    /// A place for a new window that covers none of the taken ones: down the right edge first,
+    /// then the next column to the left. When there is no room it returns the top right.
+    /// </summary>
+    public static Rect FreeSpot(double w, double h, IReadOnlyList<Rect> screens, IReadOnlyList<Rect> taken)
+    {
+        const double Margin = 30, Step = 10;
+        foreach (var screen in screens)
+            for (var x = screen.X + screen.W - w - Margin; x >= screen.X; x -= Step)
+                for (var y = screen.Y + Margin; y + h <= screen.Y + screen.H; y += Step)
+                {
+                    var spot = new Rect(x, y, w, h);
+                    if (!taken.Any(t => Overlaps(spot, t))) return spot;
+                }
+        var first = screens[0];
+        return new(first.X + first.W - w - Margin, first.Y + Margin, w, h);
+    }
+
     /// <summary>Moves (and if necessary shrinks) a box so that all of it is on one screen.</summary>
     public static Rect Clamp(Rect box, IReadOnlyList<Rect> screens)
     {

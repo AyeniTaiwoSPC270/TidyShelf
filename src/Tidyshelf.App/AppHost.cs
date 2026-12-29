@@ -51,6 +51,17 @@ internal partial class AppHost
         RegisterHotkeys();
         StartSnapshots();
         StartFeatures();
+        if (loaded.Source == LoadSource.Fresh) Welcome();
+    }
+
+    /// <summary>A first start would otherwise show nothing but a tray icon.</summary>
+    private void Welcome()
+    {
+        var box = Boxes.CreateAtDefaultPlace();
+        box.Title = L.T("Drag files here");
+        Boxes.Changed();
+        Boxes.ShowPage();
+        _tray.Notify(L.T("Tidyshelf is running. Right-click its tray icon for settings and more."));
     }
 
     partial void StartFeatures();

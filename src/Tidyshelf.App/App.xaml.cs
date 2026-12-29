@@ -10,7 +10,7 @@ public partial class App : Application
     private AppHost? _host;
     private SingleInstance? _instance;
 
-    public static string DataFolder { get; } = Core.Extras.DataLocation.Choose(
+    public static string DataFolder { get; private set; } = Core.Extras.DataLocation.Choose(
         AppContext.BaseDirectory, Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData));
 
     protected override void OnStartup(StartupEventArgs e)
@@ -39,6 +39,16 @@ public partial class App : Application
             return;
         }
 
+        // Opens every screen on throw-away data and writes a report. Nothing on the PC is changed.
+        if (e.Args.Contains("--self-check"))
+        {
+            DataFolder = Directory.CreateTempSubdirectory("tidyshelf-check-").FullName;
+            DesktopHost.Start();
+            var report = Path.Combine(AppContext.BaseDirectory, "self-check.txt");
+            _ = SelfCheck.Run(this, report);
+            return;
+        }
+
         var command = e.Args.Contains("--new-box") ? "new-box" : "show";
         _instance = new SingleInstance();
         if (!_instance.IsFirst)
@@ -53,9 +63,26 @@ public partial class App : Application
         _instance.Listen(received => Dispatcher.BeginInvoke(() => _host.Run(received)));
 
         // Whatever goes wrong, the desktop icons come back.
-        DispatcherUnhandledException += (_, _) => _host.Shutdown();
+        DispatcherUnhandledException += (_, args) =>
+        {
+            _host.Shutdown();
+            Log(args.Exception);
+        };
         SessionEnding += (_, _) => _host.Shutdown();
         if (command == "new-box") _host.Run(command);
+    }
+
+    /// <summary>Keeps the details of a crash, so it can be reported.</summary>
+    private static void Log(Exception error)
+    {
+        try
+        {
+            Directory.CreateDirectory(DataFolder);
+            var file = Path.Combine(DataFolder, "error.log");
+            File.AppendAllText(file, $"{DateTime.Now:s}\n{error}\n\n");
+            Ui.Error(L.F("Tidyshelf had a problem and must close. Details are in {0}", file));
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
     }
 
     protected override void OnExit(ExitEventArgs e)

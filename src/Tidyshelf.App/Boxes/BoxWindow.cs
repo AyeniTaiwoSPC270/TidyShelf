@@ -56,7 +56,9 @@ internal partial class BoxWindow : Window
         Apply(manager.BoundsFor(boxes[0]));
 
         _title.MouseLeftButtonDown += OnTitleDown;
+        // The title, or any empty part of the box. Items handle their own right-click first.
         _title.MouseRightButtonUp += (_, e) => { ShowBoxMenu(); e.Handled = true; };
+        _chrome.MouseRightButtonUp += (_, e) => { ShowBoxMenu(); e.Handled = true; };
         _grip.DragDelta += (_, e) =>
         {
             Width = Math.Max(MinWidth, Width + e.HorizontalChange);

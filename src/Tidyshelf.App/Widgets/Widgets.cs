@@ -58,8 +58,10 @@ internal sealed class WidgetWindow : Window
         var size = widget.DefaultSize;
         var bounds = Placement.Clamp(state.BoundsByResolution.GetValueOrDefault(key)
             ?? state.BoundsByResolution.Values.FirstOrDefault()
-            ?? new Rect(screens[0].X + screens[0].W - size.Width - 30, screens[0].Y + 30, size.Width, size.Height), screens);
+            ?? Placement.FreeSpot(size.Width, size.Height, screens, Taken(manager, key, widget.Id)), screens);
         (Left, Top, Width, Height) = (bounds.X, bounds.Y, bounds.W, bounds.H);
+        // Remembered at once, so the next widget does not land on this one.
+        state.BoundsByResolution[key] = bounds;
 
         void Remember()
         {
@@ -92,4 +94,12 @@ internal sealed class WidgetWindow : Window
         DesktopHost.Attach(this);
         Closed += (_, _) => widget.Stop();
     }
+
+    private static List<Rect> Taken(BoxManager manager, string key, string self) =>
+    [
+        .. manager.State.Widgets.Where(w => w.Key != self && w.Value.Enabled)
+            .Select(w => w.Value.BoundsByResolution.GetValueOrDefault(key)).OfType<Rect>(),
+        .. manager.State.Layout.Pages.SelectMany(p => p.Boxes)
+            .Select(b => b.BoundsByResolution.GetValueOrDefault(key)).OfType<Rect>(),
+    ];
 }
