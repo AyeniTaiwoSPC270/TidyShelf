@@ -1,0 +1,54 @@
+namespace Tidyshelf.Core.Model;
+
+public enum ClickMode { FollowSystem, Single, Double }
+public enum MenuStyle { FollowSystem, Classic }
+public enum TitleMode { Always, Hover, Never }
+public enum TabSwitch { Click, Hover }
+
+public class BoxStyle
+{
+    public string Color { get; set; } = "#1E2430";
+    public double Opacity { get; set; } = 0.8;
+    public bool FadeWhenAway { get; set; }
+    public double AwayOpacity { get; set; } = 0.4;
+    public string TitleFont { get; set; } = "Segoe UI";
+    public double TitleSize { get; set; } = 13;
+    public TitleMode Titles { get; set; } = TitleMode.Always;
+    public TitleMode TabTitles { get; set; } = TitleMode.Always;
+    public bool Border { get; set; } = true;
+    public bool RoundedCorners { get; set; } = true;
+    public bool Glass { get; set; }
+    public bool ShortcutArrows { get; set; } = true;
+    public bool LabelShadows { get; set; } = true;
+
+    public BoxStyle Clone() => (BoxStyle)MemberwiseClone();
+}
+
+public class Settings
+{
+    public bool BoxesEnabled { get; set; } = true;
+    public BoxStyle Style { get; set; } = new();
+    public MenuStyle MenuStyle { get; set; }
+    public ClickMode ClickMode { get; set; }
+    public TabSwitch TabSwitch { get; set; }
+
+    public bool NotifyNewIcons { get; set; } = true;
+    public bool ShowNewCount { get; set; } = true;
+    public bool ShortcutsReturn { get; set; } = true;
+
+    public bool HideDesktopIcons { get; set; }
+    public bool DoubleClickToHide { get; set; } = true;
+    public bool ShowIconsAtStartup { get; set; } = true;
+    public bool DrawToCreate { get; set; } = true;
+    public bool StartWithWindows { get; set; }
+
+    public string HoldQuickAccessKey { get; set; } = "Alt+`";
+    public string ToggleQuickAccessKey { get; set; } = "Alt+T";
+    public string NextPageKey { get; set; } = "Ctrl+Alt+Right";
+    public string SearchKey { get; set; } = "Ctrl+Alt+Space";
+
+    public bool AvoidIcons { get; set; }
+    public bool SnapWhenMoving { get; set; } = true;
+    public bool SizeToCells { get; set; }
+    public bool ShiftOverrides { get; set; } = true;
+}

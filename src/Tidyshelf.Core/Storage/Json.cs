@@ -1,0 +1,33 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using Tidyshelf.Core.Model;
+
+namespace Tidyshelf.Core.Storage;
+
+public static class Json
+{
+    public static JsonSerializerOptions Options { get; } = new()
+    {
+        WriteIndented = true,
+        Converters = { new JsonStringEnumConverter() },
+    };
+
+    public static string Write<T>(T value) => JsonSerializer.Serialize(value, Options);
+
+    /// <summary>Parses a saved state, returning null when it is damaged or incomplete.</summary>
+    public static AppState? ReadState(string text)
+    {
+        try
+        {
+            var state = JsonSerializer.Deserialize<AppState>(text, Options);
+            var complete = state is { Settings.Style: not null, Rules: not null, CustomTypes: not null, KnownDesktopItems: not null }
+                           && state.Layout?.Pages is { Count: > 0 } pages
+                           && pages.All(p => p?.Boxes != null && p.Boxes.All(b => b is { Items: not null, BoundsByResolution: not null }));
+            return complete ? state : null;
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
+}

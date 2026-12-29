@@ -1,0 +1,17 @@
+using Tidyshelf.Core.Rules;
+
+namespace Tidyshelf.Core.Model;
+
+public class AppState
+{
+    public Layout Layout { get; set; } = new();
+    public List<Rule> Rules { get; set; } = [];
+    public List<ItemType> CustomTypes { get; set; } = [];
+    public Settings Settings { get; set; } = new();
+    public int Version { get; set; } = 1;
+
+    /// <summary>Desktop items seen before, so only genuinely new ones are announced.</summary>
+    public List<string> KnownDesktopItems { get; set; } = [];
+
+    public static AppState CreateDefault() => new() { Layout = Layout.CreateDefault() };
+}

@@ -220,8 +220,8 @@ Every task's test cycle is: write the test, run `dotnet test` and see it fail, i
 ### Task 5: Saving and loading
 **Files:** Create `Core/Storage/Store.cs`, `Core/Model/Settings.cs`; test `StoreTests.cs`.
 **Produces:** `class AppState { Layout Layout; List<Rule> Rules; List<ItemType> CustomTypes; Settings Settings; int Version = 1; }`; `class Store(string folder) { LoadResult Load(); void Save(AppState s); }`; `record LoadResult(AppState State, LoadSource Source)`; `enum LoadSource { Main, Backup, Fresh }`. `Settings` holds every option in Tasks 9 to 14 with the hotkey defaults above, hide-icons off.
-- [ ] Tests: `Roundtrip_preserves_boxes`; `Corrupt_main_loads_backup` asserts `Source == Backup` and a `state.corrupt.json` exists; `Both_corrupt_gives_Fresh_and_keeps_files`; `Leftover_tmp_is_ignored`.
-- [ ] Implement with `File.Replace`; commit `feat: safe state storage`.
+- [x] Tests: `Roundtrip_preserves_boxes`; `Corrupt_main_loads_backup` asserts `Source == Backup` and a `state.corrupt.json` exists; `Both_corrupt_gives_Fresh_and_keeps_files`; `Leftover_tmp_is_ignored`.
+- [x] Implement with `File.Replace`; commit `feat: safe state storage`.
 
 ### Task 6: Desktop watching and returning shortcuts
 **Files:** Create `Core/Desktop/DesktopScanner.cs`, `Reconciler.cs`; test `ReconcilerTests.cs`.
