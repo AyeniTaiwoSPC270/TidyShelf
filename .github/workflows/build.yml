@@ -34,6 +34,11 @@ jobs:
         shell: pwsh
         run: |
           Copy-Item publish "$env:RUNNER_TEMP\check" -Recurse
+          # A crash leaves a dump, so the log can say what was running.
+          $dumps = "HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\Tidyshelf.App.exe"
+          New-Item $dumps -Force | Out-Null
+          Set-ItemProperty $dumps DumpFolder "$env:RUNNER_TEMP\dumps"
+          Set-ItemProperty $dumps DumpType 2 -Type DWord
           $run = Start-Process "$env:RUNNER_TEMP\check\Tidyshelf.App.exe" "--self-check --real" -PassThru
           $null = $run.Handle
           $ended = $run.WaitForExit(240000)
@@ -41,6 +46,10 @@ jobs:
           if (-not $ended) { $run.Kill(); throw "The app did not finish." }
           if ($run.ExitCode -ne 0) {
             Get-WinEvent -LogName Application -MaxEvents 20 | Where-Object ProviderName -in ".NET Runtime", "Application Error" | Select-Object -First 4 -ExpandProperty Message
+            $cdb = "${env:ProgramFiles(x86)}\Windows Kits\10\Debuggers\x64\cdb.exe"
+            $dump = Get-ChildItem "$env:RUNNER_TEMP\dumps" -ErrorAction SilentlyContinue | Select-Object -First 1
+            "dump: $($dump.FullName), debugger: $(Test-Path $cdb)"
+            if ($dump -and (Test-Path $cdb)) { & $cdb -z $dump.FullName -y "srv*$env:RUNNER_TEMP\symbols*https://msdl.microsoft.com/download/symbols" -c ".ecxr; kc 40; ~*kc 14; q" | Select-Object -Last 260 }
             throw "Exit code $($run.ExitCode)"
           }
       - name: Quit cleanly after using each part of Windows
