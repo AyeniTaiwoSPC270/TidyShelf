@@ -29,6 +29,25 @@ jobs:
         with:
           name: Tidyshelf-win-x64
           path: publish
+      # Wine and unit tests cannot see what only real Windows does, so the app itself runs here too.
+      - name: Open every screen on real Windows
+        shell: pwsh
+        run: |
+          Copy-Item publish "$env:RUNNER_TEMP\check" -Recurse
+          $run = Start-Process "$env:RUNNER_TEMP\check\Tidyshelf.App.exe" "--self-check --real" -PassThru
+          $null = $run.Handle
+          $ended = $run.WaitForExit(240000)
+          Get-Content "$env:RUNNER_TEMP\check\self-check.txt"
+          if (-not $ended) { $run.Kill(); throw "The app did not finish." }
+          if ($run.ExitCode -ne 0) {
+            Get-WinEvent -LogName Application -MaxEvents 20 | Where-Object ProviderName -eq ".NET Runtime" | Select-Object -First 2 -ExpandProperty Message
+            throw "Exit code $($run.ExitCode)"
+          }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: self-check
+          path: ${{ runner.temp }}/check/self-check*
       - name: Attach zip to release
         if: startsWith(github.ref, 'refs/tags/v')
         shell: pwsh

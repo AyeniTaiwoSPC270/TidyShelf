@@ -1,10 +1,15 @@
 using System.Text;
 using System.Windows;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows.Threading;
+using Tidyshelf.App.Interop;
+using Tidyshelf.App.Makeover;
 using Tidyshelf.App.SettingsUi;
 using Tidyshelf.Core.Model;
 using Tidyshelf.Core.Snapshots;
 using Tidyshelf.Core.Storage;
+using Tidyshelf.Core.Wallpapers;
 
 namespace Tidyshelf.App;
 
@@ -14,7 +19,9 @@ namespace Tidyshelf.App;
 /// </summary>
 internal static class SelfCheck
 {
-    public static async Task Run(Application app, string reportPath)
+    [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern void keybd_event(byte key, byte scan, uint flags, IntPtr extra);
+
+    public static async Task Run(Application app, string reportPath, bool real)
     {
         var report = new StringBuilder($"Tidyshelf self-check, {DateTime.Now:s}, {Environment.OSVersion}\n");
         var failures = 0;
@@ -44,6 +51,21 @@ internal static class SelfCheck
                 report.AppendLine($"FAIL {name}: {e}");
             }
             File.WriteAllText(reportPath, report.ToString());
+        }
+
+        // Waits for something Windows does in its own time.
+        async Task Expect(string name, Func<bool> happened, int seconds = 10)
+        {
+            for (var i = 0; i < seconds * 10 && !happened(); i++) await Task.Delay(100);
+            await Step(name, () => { if (!happened()) throw new TimeoutException("This did not happen."); });
+        }
+
+        void Picture(string name)
+        {
+            var screen = System.Windows.Forms.Screen.PrimaryScreen!.Bounds;
+            using var picture = new System.Drawing.Bitmap(screen.Width, screen.Height);
+            using (var graphics = System.Drawing.Graphics.FromImage(picture)) graphics.CopyFromScreen(screen.Location, default, screen.Size);
+            picture.Save(Path.ChangeExtension(reportPath, name + ".png"));
         }
 
         AppHost? host = null;
@@ -103,10 +125,58 @@ internal static class SelfCheck
             await Step("main window", host.ShowHome);
             await Step("search", host.ShowSearch);
             await Step("dock", () => host.ShowDock(replaces: false));
+            await Expect("installed apps are read", () => InstalledApps.Ready, 30);
+            report.AppendLine($"note: {InstalledApps.All.Count} apps, {InstalledApps.All.Count(a => a.Id.StartsWith(Core.Desktop.AppEntry.Folder))} from the apps folder, {host.Boxes.Settings.DockPins.Count} pinned to the dock");
+            await Step("app icons", () => { foreach (var app in InstalledApps.All) InstalledApps.Icon(app, 28); });
             await Step("start menu", host.ToggleStart);
             await Step("start menu closes", host.ToggleStart);
+            if (real) await Real(host);
             await Step("private box", host.ShowPrivateBox);
             await Step("quit", host.Shutdown);
+        }
+
+        async Task Real(AppHost host)
+        {
+            static bool Bar() => Native.IsWindowVisible(Native.FindWindow("Shell_TrayWnd", null));
+            bool Start() => app.Windows.OfType<StartMenu>().Any(w => w.IsVisible);
+            void WindowsKey() { keybd_event(0x5B, 0, 1, 0); keybd_event(0x5B, 0, 1 | 2, 0); }
+
+            await Step("dock closes", () => host.SetMakeover(false));
+            foreach (var window in app.Windows.OfType<SettingsWindow>().ToList()) window.Close();
+            await Expect("REAL Windows taskbar is there", Bar);
+            await Step("REAL turn it on", () => host.SetMakeover(true));
+            await Expect("REAL Windows taskbar is hidden", () => !Bar());
+            await Expect("REAL dock is there", () => app.Windows.OfType<DockWindow>().Any(w => w.IsVisible));
+            await Task.Delay(3000);
+            await Step("REAL picture of the dock", () => Picture("dock"));
+            await Step("REAL Windows key", WindowsKey);
+            await Expect("REAL Start is open", Start);
+            await Task.Delay(1500);
+            await Step("REAL picture of Start", () => Picture("start"));
+            await Step("REAL Windows key again", WindowsKey);
+            await Expect("REAL Start is closed", () => !Start());
+            await Expect("REAL taskbar stays hidden", () => !Bar());
+
+            await Step("REAL live wallpaper", () =>
+            {
+                var gif = new GifBitmapEncoder();
+                foreach (var colour in new[] { Colors.OrangeRed, Colors.Gold })
+                {
+                    var pixels = Enumerable.Repeat(new[] { colour.B, colour.G, colour.R, (byte)255 }, 64 * 64).SelectMany(p => p).ToArray();
+                    gif.Frames.Add(BitmapFrame.Create(BitmapSource.Create(64, 64, 96, 96, PixelFormats.Bgra32, null, pixels, 256)));
+                }
+                var file = Path.Combine(sample, "live.gif");
+                using (var stream = File.Create(file)) gif.Save(stream);
+                host.ApplyWallpaper(new WallpaperEntry { Path = file }, null);
+            });
+            await Task.Delay(1500);
+            await Step("REAL picture of the live wallpaper", () => Picture("live"));
+            await Expect("REAL live wallpaper plays", () => host.Playing != null, 1);
+            await Step("REAL live wallpaper stops", host.StopLiveWallpaper);
+
+            await Step("REAL go back", () => host.SetMakeover(false));
+            await Expect("REAL Windows taskbar is back", Bar);
+            await Step("REAL picture afterwards", () => Picture("after"));
         }
 
         report.AppendLine(failures == 0 ? "RESULT: every screen opened" : $"RESULT: {failures} failure(s)");

@@ -48,13 +48,14 @@ public partial class App : Application
             return;
         }
 
-        // Opens every screen on throw-away data and writes a report. Nothing on the PC is changed.
+        // Opens every screen on throw-away data and writes a report. Nothing on the PC is changed, unless "--real"
+        // is added: then it also hides the taskbar and plays a live wallpaper for a moment. The build server does that.
         if (e.Args.Contains("--self-check"))
         {
             DataFolder = Directory.CreateTempSubdirectory("tidyshelf-check-").FullName;
             DesktopHost.Start();
             var report = Path.Combine(AppContext.BaseDirectory, "self-check.txt");
-            _ = SelfCheck.Run(this, report);
+            _ = SelfCheck.Run(this, report, real: e.Args.Contains("--real"));
             return;
         }
 
