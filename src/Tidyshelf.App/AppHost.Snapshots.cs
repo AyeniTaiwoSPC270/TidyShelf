@@ -37,4 +37,19 @@ internal partial class AppHost
         ShowWidgets();
         ApplyTaskbar();
     });
+
+    public void ImportLayout(Core.Model.AppState imported) => Ui.Safe(() =>
+    {
+        TakeSnapshot(L.T("Before import"), SnapshotType.Manual);
+        // Only the layout, rules, types and box style come from the file.
+        var state = Boxes.State;
+        state.Layout = imported.Layout;
+        state.Rules = imported.Rules;
+        state.CustomTypes = imported.CustomTypes;
+        state.Settings.Style = imported.Settings.Style;
+        state.DesktopBox = null;
+        Boxes.SaveNow();
+        Boxes.ItemsChanged();
+        Boxes.ShowPage();
+    });
 }

@@ -363,10 +363,10 @@ Same method as Stage 1. Logic goes in `Tidyshelf.Core` with tests; screens in `T
 - [x] Original pet art; idle, walk, sleep, react; chat through `IAiClient`; actions limited to a fixed list (open search, new note, start Pomodoro) that the user confirms. Personality setting. "From your photo" needs an image-capable service the user configures; hide it otherwise, and say the photo is uploaded to that service. PC check.
 
 ### Task 31: Extras
-- [ ] Undo last sort (test: undo restores exact previous boxes).
-- [ ] Portable mode: a `portable.flag` beside the app stores data there (test path choice).
-- [ ] Export and import a layout as one file; paths under the user profile are stored relative (test on a different user name; private box contents excluded).
-- [ ] "Suggest boxes" from file types, locally, preview before applying.
+- [x] Undo last sort (test: undo restores exact previous boxes).
+- [x] Portable mode: a `portable.flag` beside the app stores data there (test path choice).
+- [x] Export and import a layout as one file; paths under the user profile are stored relative (test on a different user name; private box contents excluded).
+- [x] "Suggest boxes" from file types, locally, preview before applying.
 
 ### Task 32: Languages
 - [ ] All text in `.resx`; English complete; test that every key exists in each language file. Add others only with review by a speaker.

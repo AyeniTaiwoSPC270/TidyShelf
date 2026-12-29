@@ -82,8 +82,38 @@ public partial class BoxManager
         Refresh();
     }
 
+    private Core.Extras.SortUndo? _undo;
+
+    public bool CanUndoSort => _undo != null;
+
+    public void UndoSort()
+    {
+        _undo?.Restore(State.Layout);
+        _undo = null;
+        Changed();
+        ItemsChanged();
+    }
+
+    public IReadOnlyList<Core.Extras.Suggestion> SuggestBoxes() =>
+        Core.Extras.BoxSuggester.Suggest(State.Layout, _desktop, AllTypes, Shell.ShortcutTarget);
+
+    public void AddSuggested(IEnumerable<Core.Extras.Suggestion> suggestions)
+    {
+        _undo = Core.Extras.SortUndo.Capture(State.Layout);
+        foreach (var suggestion in suggestions)
+        {
+            var box = CreateAtDefaultPlace();
+            box.Title = L.T(suggestion.Title);
+            foreach (var item in suggestion.Items) State.Layout.Place(box.Id, item);
+        }
+        Changed();
+        ShowPage();
+        ItemsChanged();
+    }
+
     public int Organize(ApplyScope scope)
     {
+        _undo = Core.Extras.SortUndo.Capture(State.Layout);
         var placed = RuleEngine.Apply(State.Layout, _desktop, State.Rules, AllTypes, scope, Shell.ShortcutTarget);
         Changed();
         ItemsChanged();

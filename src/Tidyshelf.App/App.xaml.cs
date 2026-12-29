@@ -10,8 +10,8 @@ public partial class App : Application
     private AppHost? _host;
     private SingleInstance? _instance;
 
-    public static string DataFolder { get; } =
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Tidyshelf");
+    public static string DataFolder { get; } = Core.Extras.DataLocation.Choose(
+        AppContext.BaseDirectory, Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData));
 
     protected override void OnStartup(StartupEventArgs e)
     {

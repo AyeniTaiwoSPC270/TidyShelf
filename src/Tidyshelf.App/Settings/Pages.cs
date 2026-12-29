@@ -15,6 +15,7 @@ internal partial class SettingsWindow
         AddPage(L.T("Taskbar and Start"), TaskbarTab);
         AddPage(L.T("AI"), AiTab);
         AddPage(L.T("Pet"), PetTab);
+        AddPage(L.T("Extras"), ExtrasTab);
         AddPage(L.T("Snapshots"), SnapshotTab);
     }
 }

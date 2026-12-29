@@ -110,6 +110,7 @@ internal partial class AppHost
         TrayIcon.Add(items, L.T("Boxes enabled"), () => Boxes.SetEnabled(!Boxes.Settings.BoxesEnabled), Boxes.Settings.BoxesEnabled);
         TrayIcon.Add(items, L.T("Organize now"), () => _tray.Notify(L.F("{0} item(s) sorted.", Boxes.Organize(ApplyScope.Unassigned))));
         TrayIcon.Add(items, L.T("New box"), () => Run("new-box"));
+        if (Boxes.CanUndoSort) TrayIcon.Add(items, L.T("Undo last sort"), Boxes.UndoSort);
 
         var pages = new Forms.ToolStripMenuItem(L.T("Pages"));
         for (var i = 0; i < Boxes.State.Layout.Pages.Count; i++)
