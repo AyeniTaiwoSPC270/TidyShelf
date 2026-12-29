@@ -258,12 +258,12 @@ Every task's test cycle is: write the test, run `dotnet test` and see it fail, i
 ### Task 11: Tray, hotkeys, quick hide, startup (PC check)
 **Files:** Create `App/Tray/TrayIcon.cs`, `App/Interop/Hotkeys.cs`, `DesktopClicks.cs`; test `VisibilityTests.cs` on `Core/Desktop/Visibility.cs`.
 **Produces:** `static bool Visibility.IsVisible(Box box, bool quickHidden)`; `bool Hotkeys.Register(string gesture, Action down, Action? up)`.
-- [ ] Test: `Excluded_box_stays_visible_when_quick_hidden`.
-- [ ] Tray: show/hide, organize now, new box, settings, restore icons, start with Windows (`HKCU\...\Run`), quit.
-- [ ] Double-click empty desktop toggles quick hide; dragging on empty desktop offers "Create box here".
-- [ ] Desktop right-click "New Tidyshelf box" (`HKCU\Software\Classes\Directory\Background\shell`), passed to the running instance over a named pipe.
-- [ ] Hold and toggle quick access bring non-excluded boxes to the front. A failed registration shows a notice naming the gesture.
-- [ ] Commit `feat: tray, hotkeys and quick actions`.
+- [x] Test: `Excluded_box_stays_visible_when_quick_hidden`.
+- [x] Tray: show/hide, organize now, new box, settings, restore icons, start with Windows (`HKCU\...\Run`), quit.
+- [x] Double-click empty desktop toggles quick hide; dragging on empty desktop offers "Create box here".
+- [x] Desktop right-click "New Tidyshelf box" (`HKCU\Software\Classes\Directory\Background\shell`), passed to the running instance over a named pipe.
+- [x] Hold and toggle quick access bring non-excluded boxes to the front. A failed registration shows a notice naming the gesture.
+- [x] Commit `feat: tray, hotkeys and quick actions`.
 
 ### Task 12: Settings window: boxes and appearance (PC check)
 **Files:** Create `App/Settings/SettingsWindow.xaml`, `BoxTab.xaml`, `AppearanceTab.xaml`.
