@@ -26,6 +26,8 @@ tidy glass boxes that sit on your desktop. Your files are never moved or deleted
 No ads. No account. No telemetry.
 
 ## Features
+- **Your own Start menu and dock**: a glass dock in place of the Windows taskbar, and a Start menu that opens
+  with the Windows key. Off until you turn it on, and one click brings the Windows ones back
 - **Tidy my desktop**: one click sorts your icons into Programs, Folders and Files, and one click undoes it
 - **Boxes** you drag files into, rename, resize, roll up and join as tabs
 - **Pages** of boxes, and **folder portals** that show a folder live
@@ -33,8 +35,9 @@ No ads. No account. No telemetry.
 - **Quick hide**: double-click the desktop to clear it
 - **Search** for apps and files
 - **Widgets**: clock, schedule and reminders, sticky notes, focus timer, weather, quick tools
-- **Wallpapers**: 12 original ones, plus your own pictures and videos
-- Themes, icon styles and taskbar looks
+- **Wallpapers**: 12 original ones, plus your own pictures
+- **Live wallpapers**: add a video or GIF and it plays behind your icons
+- Themes, icon styles and mouse pointers
 - **Liquid glass** look with Clear, Frost and Night finishes
 - **Private box** that encrypts files with a password
 
@@ -58,8 +61,24 @@ Choose *More info* > *Run anyway* only if you got the file from a source you tru
 4. Drag a box by its title to move it. Point at it to see its menu and the arrow that rolls it up.
 5. Close the main window when you are done. Tidyshelf keeps running by the clock.
 
+### The new Start menu and dock
+<img src="docs/images/start-and-dock.png" alt="The Start menu open above the glass dock" width="720">
+
+Open **Start and dock** and press **Turn it on**. Tidyshelf asks whether it works on your PC; without an answer
+the Windows taskbar comes back by itself. The Windows taskbar is only hidden, and it returns when Tidyshelf quits.
+
+- Right-click an app to pin it, close it or open another window. Drag pinned apps to change their order.
+- The small arrow shows the Windows taskbar for a moment, for icons that are only there.
+- Click Wi-Fi and sound, or the clock, for the usual Windows panels.
+
+### Live wallpapers
+**Wallpapers** > **Add live wallpaper**, then choose a video (MP4, MOV, WMV, AVI, MKV) or a GIF. You can also drop
+one on that page. It plays without sound on the main screen and pauses for full-screen apps and battery saver.
+
+### Shortcuts
 | Shortcut | Does |
 | --- | --- |
+| Windows key | Open Start (with the dock on) |
 | Double-click the desktop | Hide or show boxes and icons |
 | Hold `Alt` + `` ` `` | Bring boxes to the front |
 | `Alt` + `T` | Keep boxes in front, or send them back |
@@ -76,7 +95,8 @@ Everything else is in the same window, down the left side:
 Windows Settings > Apps > Tidyshelf > Uninstall. Your boxes, notes and private box stay in
 `%APPDATA%\Tidyshelf`. Export anything in the private box before deleting that folder.
 
-If desktop icons ever stay hidden, run `Tidyshelf.App.exe --restore-icons`.
+If desktop icons ever stay hidden, run `Tidyshelf.App.exe --restore-icons`. For the taskbar it is
+`Tidyshelf.App.exe --restore-taskbar`.
 
 ## Build it yourself
 You need Windows and the [.NET 10 SDK](https://dotnet.microsoft.com/download). The installer also needs

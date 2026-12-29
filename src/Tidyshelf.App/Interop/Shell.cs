@@ -53,13 +53,13 @@ internal static class Shell
         try
         {
             var type = Type.GetTypeFromProgID("WScript.Shell");
-            if (type == null) return null;
+            if (type == null) return ShellImages.FileOf(item.Path);
             dynamic shell = Activator.CreateInstance(type)!;
             return (string?)shell.CreateShortcut(item.Path).TargetPath;
         }
         // One shortcut that cannot be read must not stop the rest from being sorted.
         catch (Exception e) when (e is COMException or NotImplementedException or InvalidCastException or IOException or UnauthorizedAccessException
-            or ArgumentException or Microsoft.CSharp.RuntimeBinder.RuntimeBinderException) { return null; }
+            or ArgumentException or Microsoft.CSharp.RuntimeBinder.RuntimeBinderException) { return ShellImages.FileOf(item.Path); }
     }
 
     /// <summary>Whether Explorer is set to open items with a single click.</summary>

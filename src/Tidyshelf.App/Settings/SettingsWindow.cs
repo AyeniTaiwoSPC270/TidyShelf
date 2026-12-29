@@ -27,6 +27,7 @@ internal partial class SettingsWindow : GlassWindow
         _sections =
         [
             new(Icons.Home, L.T("Home"), [new(L.T("Home"), HomePage)]),
+            new(Icons.Dock, L.T("Start and dock"), [new(L.T("Start and dock"), MakeoverTab)]),
             new(Icons.Box, L.T("Boxes"),
             [
                 new(L.T("Boxes"), BoxTab), new(L.T("Appearance"), AppearanceTab), new(L.T("Sorting"), OrganizationTab),
@@ -34,7 +35,7 @@ internal partial class SettingsWindow : GlassWindow
             ]),
             new(Icons.Picture, L.T("Wallpapers"), [new(L.T("Gallery"), WallpaperTab), new(L.T("Make your own"), WallpaperMaker)]),
             new(Icons.Brush, L.T("Style"),
-                [new(L.T("Themes"), ThemesTab), new(L.T("Icons"), IconsTab), new(L.T("Start and taskbar"), TaskbarTab), new(L.T("Mouse"), CursorsTab)]),
+                [new(L.T("Themes"), ThemesTab), new(L.T("Icons"), IconsTab), new(L.T("Mouse"), CursorsTab)]),
             new(Icons.Widgets, L.T("Widgets"), [new(L.T("Widgets"), WidgetsTab)]),
             new(Icons.Sliders, L.T("General"), [new(L.T("General"), GeneralTab)]),
         ];

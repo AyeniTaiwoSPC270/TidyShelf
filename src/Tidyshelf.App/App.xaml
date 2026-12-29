@@ -160,6 +160,28 @@
                 <Setter Property="Padding" Value="6" />
             </Style>
 
+            <Style TargetType="ListBoxItem">
+                <Setter Property="Foreground" Value="{DynamicResource Ink}" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="Padding" Value="10,5" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ListBoxItem">
+                            <Border x:Name="Face" Background="#01FFFFFF" BorderBrush="Transparent" BorderThickness="1.2" CornerRadius="14" Padding="{TemplateBinding Padding}" Margin="0,1,8,1">
+                                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Face" Property="Background" Value="{DynamicResource HoverFill}" /></Trigger>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter TargetName="Face" Property="Background" Value="{DynamicResource GlassFill}" />
+                                    <Setter TargetName="Face" Property="BorderBrush" Value="{StaticResource GlassRim}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
             <Style x:Key="NavItem" TargetType="RadioButton">
                 <Setter Property="Foreground" Value="{DynamicResource Ink}" />
                 <Setter Property="Cursor" Value="Hand" />

@@ -19,11 +19,11 @@ internal partial class AppHost
         Wallpapers.DesktopBackdrop.Start();
         ShowWidgets();
         StartLiveWallpaper();
-        // Keys saved for the AI tools of 0.3.1 and earlier. Nothing can use them any more.
-        Ui.Safe(() => { foreach (var old in new[] { "ai.key", "image.key" }) File.Delete(Path.Combine(App.DataFolder, old)); });
-        // A crash may have left the taskbar styled: put it back before applying the setting.
-        Taskbar.Restore();
-        ApplyTaskbar();
+        // Left by the AI tools and the taskbar colours of earlier versions. Nothing uses them any more.
+        Ui.Safe(() => { foreach (var old in new[] { "ai.key", "image.key", "taskbar-styled" }) File.Delete(Path.Combine(App.DataFolder, old)); });
+        if (Boxes.Settings.Makeover) StartMakeover();
+        // The taskbar can still be hidden from last time when the PC lost power.
+        else Makeover.WindowsBar.Restore();
         // The timer and reminders run whether or not their widgets are showing.
         _minute.Tick += (_, _) => CheckTimers();
         _minute.Start();
@@ -115,11 +115,12 @@ internal partial class AppHost
 
     partial void StopFeatures()
     {
+        // First, so that nothing that goes wrong later can leave the PC without a taskbar.
+        StopMakeover();
         _minute.Stop();
         Wallpapers.DesktopBackdrop.Stop();
         _live?.Dispose();
         _private?.Close();
-        Taskbar.Restore();
         foreach (var window in _widgetWindows.Values) window.Close();
         _widgetWindows.Clear();
     }

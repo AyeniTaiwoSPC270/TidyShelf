@@ -66,6 +66,26 @@ internal static class ShellImages
         finally { Marshal.ReleaseComObject(factory); }
     }
 
+    /// <summary>The file a shortcut opens, read from the shortcut itself. Null when it opens something else, such as a store app.</summary>
+    public static string? FileOf(string shortcut)
+    {
+        var link = Activator.CreateInstance(Type.GetTypeFromCLSID(new Guid("00021401-0000-0000-C000-000000000046"))!)!;
+        var text = Marshal.AllocHGlobal(2048);
+        try
+        {
+            Marshal.WriteInt16(text, 0);
+            ((System.Runtime.InteropServices.ComTypes.IPersistFile)link).Load(shortcut, 0);
+            ((IShellLink)link).GetPath(text, 1024, IntPtr.Zero, 0);
+            return Marshal.PtrToStringUni(text) is { Length: > 0 } file ? file : null;
+        }
+        catch (Exception e) when (e is COMException or InvalidCastException or IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException) { return null; }
+        finally
+        {
+            Marshal.FreeHGlobal(text);
+            Marshal.ReleaseComObject(link);
+        }
+    }
+
     /// <summary>
     /// What a shortcut opens, when the shortcut has no usable icon of its own. Store apps are like
     /// that: asking the shortcut itself gives a blank page.

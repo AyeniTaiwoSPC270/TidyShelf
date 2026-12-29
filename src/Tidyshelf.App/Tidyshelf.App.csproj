@@ -8,7 +8,7 @@
     <OutputType>WinExe</OutputType>
     <ApplicationIcon>..\..\assets\tidyshelf.ico</ApplicationIcon>
     <Product>Tidyshelf</Product>
-    <Version>0.4.0</Version>
+    <Version>0.5.0</Version>
     <TargetFramework>net10.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>

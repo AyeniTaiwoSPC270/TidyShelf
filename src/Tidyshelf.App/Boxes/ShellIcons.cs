@@ -28,7 +28,8 @@ internal static class ShellIcons
         var special = item.Path == ItemRef.RecycleBin;
         var key = (item.Path.ToLowerInvariant(), special ? default : File.GetLastWriteTimeUtc(item.Path));
         if (Large.TryGetValue(key, out var ready) && ready != null) { target.Source = ready; return; }
-        target.Source = Get(item, false, false);
+        // An entry of the apps folder is not a file, so it only has the large picture.
+        if (!item.Path.StartsWith(Core.Desktop.AppEntry.Folder, StringComparison.OrdinalIgnoreCase)) target.Source = Get(item, false, false);
         if (Large.ContainsKey(key)) return;
 
         if (!_started)

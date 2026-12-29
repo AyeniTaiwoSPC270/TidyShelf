@@ -29,7 +29,7 @@ internal sealed class LiveWallpaper : IDisposable
     private DispatcherTimer? _gif;
     private bool _locked;
 
-    private LiveWallpaper(IntPtr host, WallpaperEntry entry)
+    private LiveWallpaper(IntPtr host, WallpaperEntry entry, Action<string> failed)
     {
         var screen = System.Windows.Forms.Screen.PrimaryScreen!.Bounds;
         var scale = Shell.Scale;
@@ -40,7 +40,7 @@ internal sealed class LiveWallpaper : IDisposable
             Background = Brushes.Black, Width = screen.Width / scale, Height = screen.Height / scale,
             Left = screen.X / scale, Top = screen.Y / scale, Title = "Tidyshelf live wallpaper",
         };
-        _window.Content = entry.Path.EndsWith(".gif", StringComparison.OrdinalIgnoreCase) ? Gif(entry) : Video(entry);
+        _window.Content = entry.Path.EndsWith(".gif", StringComparison.OrdinalIgnoreCase) ? Gif(entry) : Video(entry, failed);
         _window.Show();
         var handle = new WindowInteropHelper(_window).Handle;
         SetParent(handle, host);
@@ -53,10 +53,10 @@ internal sealed class LiveWallpaper : IDisposable
     }
 
     /// <returns>Null when this version of Windows offers no layer behind the icons.</returns>
-    public static LiveWallpaper? Start(WallpaperEntry entry)
+    public static LiveWallpaper? Start(WallpaperEntry entry, Action<string> failed)
     {
         var host = FindLayer();
-        return host == IntPtr.Zero ? null : new LiveWallpaper(host, entry);
+        return host == IntPtr.Zero ? null : new LiveWallpaper(host, entry, failed);
     }
 
     private static IntPtr FindLayer()
@@ -80,7 +80,7 @@ internal sealed class LiveWallpaper : IDisposable
         return layer;
     }
 
-    private UIElement Video(WallpaperEntry entry)
+    private UIElement Video(WallpaperEntry entry, Action<string> failed)
     {
         _video = new MediaElement
         {
@@ -94,7 +94,7 @@ internal sealed class LiveWallpaper : IDisposable
             _video.Position = TimeSpan.FromMilliseconds(1);
             _video.Play();
         };
-        _video.MediaFailed += (_, e) => Ui.Error(L.F("This video cannot be played: {0}", e.ErrorException.Message));
+        _video.MediaFailed += (_, e) => _window.Dispatcher.BeginInvoke(() => failed(e.ErrorException.Message));
         _video.Play();
         return new Grid { ClipToBounds = true, Children = { _video } };
     }

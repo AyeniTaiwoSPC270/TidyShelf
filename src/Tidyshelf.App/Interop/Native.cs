@@ -53,6 +53,43 @@ internal static class Native
 
     [DllImport("user32.dll", CharSet = CharSet.Unicode)]
     public static extern uint RegisterWindowMessage(string name);
+
+    [StructLayout(LayoutKind.Sequential)] public struct Edges { public int Left, Top, Right, Bottom; }
+    [StructLayout(LayoutKind.Sequential)] private struct Input { public int Kind; public MouseInput Mouse; }
+    [StructLayout(LayoutKind.Sequential)] private struct MouseInput { public int X, Y; public uint Data, Flags, Time; public IntPtr Extra; }
+
+    [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+    [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr hwnd, out Edges area);
+    [DllImport("user32.dll")] public static extern bool IsZoomed(IntPtr hwnd);
+    [DllImport("user32.dll")] public static extern IntPtr GetAncestor(IntPtr hwnd, uint which);
+    [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hwnd, out int process);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetClassName(IntPtr hwnd, System.Text.StringBuilder name, int size);
+    [DllImport("user32.dll")] public static extern bool IsIconic(IntPtr hwnd);
+    [DllImport("user32.dll")] private static extern bool ShowWindowAsync(IntPtr hwnd, int command);
+    [DllImport("user32.dll")] private static extern IntPtr GetLastActivePopup(IntPtr hwnd);
+    [DllImport("user32.dll")] private static extern bool SetForegroundWindow(IntPtr hwnd);
+    [DllImport("user32.dll")] private static extern uint SendInput(uint count, Input[] inputs, int size);
+    [DllImport("user32.dll")] private static extern bool PostMessage(IntPtr hwnd, uint message, IntPtr w, IntPtr l);
+
+    public static string ClassOf(IntPtr hwnd)
+    {
+        var name = new System.Text.StringBuilder(128);
+        GetClassName(hwnd, name, name.Capacity);
+        return name.ToString();
+    }
+
+    public static void BringToFront(IntPtr hwnd)
+    {
+        if (IsIconic(hwnd)) ShowWindowAsync(hwnd, 9 /* restore */);
+        // Windows only lets the program with the latest input choose the front window. This movement of nothing counts as input.
+        SendInput(1, [new Input()], Marshal.SizeOf<Input>());
+        SetForegroundWindow(GetLastActivePopup(hwnd));
+    }
+
+    public static void Minimise(IntPtr hwnd) => ShowWindowAsync(hwnd, 6);
+
+    /// <summary>Asks the window to close, so the program can still offer to save.</summary>
+    public static void AskToClose(IntPtr hwnd) => PostMessage(hwnd, 0x10, IntPtr.Zero, IntPtr.Zero);
 }
 
 internal static partial class NativeShell

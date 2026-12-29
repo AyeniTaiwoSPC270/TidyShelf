@@ -6,7 +6,7 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Tidyshelf had a problem and must close. Details are in {0}" xml:space="preserve"><value>Tidyshelf had a problem and must close. Details are in {0}</value></data>
   <data name="Search" xml:space="preserve"><value>Search</value></data>
-  <data name="Start launcher" xml:space="preserve"><value>Start launcher</value></data>
+  <data name="Tidyshelf dock and Start" xml:space="preserve"><value>Tidyshelf dock and Start</value></data>
   <data name="Private box" xml:space="preserve"><value>Private box</value></data>
   <data name="New folder portal" xml:space="preserve"><value>New folder portal</value></data>
   <data name="Screenshot" xml:space="preserve"><value>Screenshot</value></data>
@@ -17,11 +17,13 @@
   <data name="Scrolling area (Esc stops)" xml:space="preserve"><value>Scrolling area (Esc stops)</value></data>
   <data name="There is no theme to undo." xml:space="preserve"><value>There is no theme to undo.</value></data>
   <data name="The cursor files are missing from the program folder." xml:space="preserve"><value>The cursor files are missing from the program folder.</value></data>
+  <data name="Windows did not let Tidyshelf use the Windows key. Click Start on the dock instead." xml:space="preserve"><value>Windows did not let Tidyshelf use the Windows key. Click Start on the dock instead.</value></data>
   <data name="Automatic" xml:space="preserve"><value>Automatic</value></data>
   <data name="Before restore" xml:space="preserve"><value>Before restore</value></data>
   <data name="Before import" xml:space="preserve"><value>Before import</value></data>
   <data name="Missing: {0}" xml:space="preserve"><value>Missing: {0}</value></data>
   <data name="Live wallpapers are not supported on this version of Windows." xml:space="preserve"><value>Live wallpapers are not supported on this version of Windows.</value></data>
+  <data name="This video cannot be played: {0}" xml:space="preserve"><value>This video cannot be played: {0}</value></data>
   <data name="Mine" xml:space="preserve"><value>Mine</value></data>
   <data name="Focus finished. Take a short break." xml:space="preserve"><value>Focus finished. Take a short break.</value></data>
   <data name="Break over. Back to focus." xml:space="preserve"><value>Break over. Back to focus.</value></data>
@@ -89,16 +91,43 @@
   <data name="Close" xml:space="preserve"><value>Close</value></data>
   <data name="New Tidyshelf box" xml:space="preserve"><value>New Tidyshelf box</value></data>
   <data name="Recycle Bin" xml:space="preserve"><value>Recycle Bin</value></data>
+  <data name="Start" xml:space="preserve"><value>Start</value></data>
+  <data name="Show the Windows taskbar and its hidden icons" xml:space="preserve"><value>Show the Windows taskbar and its hidden icons</value></data>
+  <data name="Wi-Fi, sound and battery" xml:space="preserve"><value>Wi-Fi, sound and battery</value></data>
+  <data name="Calendar and notifications" xml:space="preserve"><value>Calendar and notifications</value></data>
+  <data name="Tidyshelf settings" xml:space="preserve"><value>Tidyshelf settings</value></data>
+  <data name="Windows settings" xml:space="preserve"><value>Windows settings</value></data>
+  <data name="Task Manager" xml:space="preserve"><value>Task Manager</value></data>
+  <data name="Show the Windows taskbar for a moment" xml:space="preserve"><value>Show the Windows taskbar for a moment</value></data>
+  <data name="Go back to the Windows taskbar and Start" xml:space="preserve"><value>Go back to the Windows taskbar and Start</value></data>
+  <data name="Open another window" xml:space="preserve"><value>Open another window</value></data>
+  <data name="Unpin from the dock" xml:space="preserve"><value>Unpin from the dock</value></data>
+  <data name="Pin to the dock" xml:space="preserve"><value>Pin to the dock</value></data>
+  <data name="Close all windows" xml:space="preserve"><value>Close all windows</value></data>
+  <data name="It works, keep it" xml:space="preserve"><value>It works, keep it</value></data>
+  <data name="Go back" xml:space="preserve"><value>Go back</value></data>
+  <data name="Your new dock and Start menu are on. Try them: press the Windows key, click an app on the dock, click the clock." xml:space="preserve"><value>Your new dock and Start menu are on. Try them: press the Windows key, click an app on the dock, click the clock.</value></data>
+  <data name="Without an answer, the Windows taskbar comes back in {0} seconds." xml:space="preserve"><value>Without an answer, the Windows taskbar comes back in {0} seconds.</value></data>
   <data name="Search apps" xml:space="preserve"><value>Search apps</value></data>
+  <data name="Apps" xml:space="preserve"><value>Apps</value></data>
+  <data name="Search files" xml:space="preserve"><value>Search files</value></data>
+  <data name="Lock" xml:space="preserve"><value>Lock</value></data>
+  <data name="Sign out" xml:space="preserve"><value>Sign out</value></data>
+  <data name="Sign out now?" xml:space="preserve"><value>Sign out now?</value></data>
   <data name="Sleep" xml:space="preserve"><value>Sleep</value></data>
   <data name="Restart" xml:space="preserve"><value>Restart</value></data>
   <data name="Restart this PC now?" xml:space="preserve"><value>Restart this PC now?</value></data>
   <data name="Shut down" xml:space="preserve"><value>Shut down</value></data>
   <data name="Shut down this PC now?" xml:space="preserve"><value>Shut down this PC now?</value></data>
-  <data name="Sign out" xml:space="preserve"><value>Sign out</value></data>
-  <data name="Sign out now?" xml:space="preserve"><value>Sign out now?</value></data>
-  <data name="Pinned (right-click an app to pin it)" xml:space="preserve"><value>Pinned (right-click an app to pin it)</value></data>
+  <data name="Back to pinned" xml:space="preserve"><value>Back to pinned</value></data>
   <data name="All apps" xml:space="preserve"><value>All apps</value></data>
+  <data name="Best matches" xml:space="preserve"><value>Best matches</value></data>
+  <data name="No app has that name" xml:space="preserve"><value>No app has that name</value></data>
+  <data name="Looking for your apps…" xml:space="preserve"><value>Looking for your apps…</value></data>
+  <data name="Nothing pinned. Right-click an app to pin it." xml:space="preserve"><value>Nothing pinned. Right-click an app to pin it.</value></data>
+  <data name="Pinned" xml:space="preserve"><value>Pinned</value></data>
+  <data name="Unpin from Start" xml:space="preserve"><value>Unpin from Start</value></data>
+  <data name="Pin to Start" xml:space="preserve"><value>Pin to Start</value></data>
   <data name="Copied to the clipboard and saved to {0}" xml:space="preserve"><value>Copied to the clipboard and saved to {0}</value></data>
   <data name="School" xml:space="preserve"><value>School</value></data>
   <data name="Glass finish" xml:space="preserve"><value>Glass finish</value></data>
@@ -170,8 +199,10 @@
   <data name="Show everything" xml:space="preserve"><value>Show everything</value></data>
   <data name="Hide everything" xml:space="preserve"><value>Hide everything</value></data>
   <data name="Or double-click the desktop" xml:space="preserve"><value>Or double-click the desktop</value></data>
+  <data name="Start and dock" xml:space="preserve"><value>Start and dock</value></data>
+  <data name="On. Press the Windows key" xml:space="preserve"><value>On. Press the Windows key</value></data>
+  <data name="Replace the taskbar and Start menu" xml:space="preserve"><value>Replace the taskbar and Start menu</value></data>
   <data name="Files behind a password" xml:space="preserve"><value>Files behind a password</value></data>
-  <data name="Clock, notes, weather" xml:space="preserve"><value>Clock, notes, weather</value></data>
   <data name="Closing this window keeps Tidyshelf running by the clock." xml:space="preserve"><value>Closing this window keeps Tidyshelf running by the clock.</value></data>
   <data name="Quit Tidyshelf" xml:space="preserve"><value>Quit Tidyshelf</value></data>
   <data name="Moving and sizing" xml:space="preserve"><value>Moving and sizing</value></data>
@@ -197,6 +228,15 @@
   <data name="Mouse cursors" xml:space="preserve"><value>Mouse cursors</value></data>
   <data name="Restore my cursors" xml:space="preserve"><value>Restore my cursors</value></data>
   <data name="Your current cursors are saved first. Restore them before uninstalling." xml:space="preserve"><value>Your current cursors are saved first. Restore them before uninstalling.</value></data>
+  <data name="Your new dock and Start menu are on" xml:space="preserve"><value>Your new dock and Start menu are on</value></data>
+  <data name="A new Start menu and taskbar" xml:space="preserve"><value>A new Start menu and taskbar</value></data>
+  <data name="Press the Windows key to open Start. Right-click an app on the dock to pin or close it, and drag to change the order." xml:space="preserve"><value>Press the Windows key to open Start. Right-click an app on the dock to pin or close it, and drag to change the order.</value></data>
+  <data name="A glass dock takes the place of the Windows taskbar, and the Windows key opens Tidyshelf's Start menu. You can go back at any time." xml:space="preserve"><value>A glass dock takes the place of the Windows taskbar, and the Windows key opens Tidyshelf's Start menu. You can go back at any time.</value></data>
+  <data name="Turn it on" xml:space="preserve"><value>Turn it on</value></data>
+  <data name="Then the dock is also there after a restart." xml:space="preserve"><value>Then the dock is also there after a restart.</value></data>
+  <data name="The Windows taskbar is only hidden, never removed. It comes back when Tidyshelf quits, is uninstalled or stops by accident." xml:space="preserve"><value>The Windows taskbar is only hidden, never removed. It comes back when Tidyshelf quits, is uninstalled or stops by accident.</value></data>
+  <data name="The small arrow on the dock shows the Windows taskbar for a moment, for icons that are only there." xml:space="preserve"><value>The small arrow on the dock shows the Windows taskbar for a moment, for icons that are only there.</value></data>
+  <data name="While a program that runs as administrator is in front, the Windows key opens the Windows Start menu. Windows does not let other programs change that." xml:space="preserve"><value>While a program that runs as administrator is in front, the Windows key opens the Windows Start menu. Windows does not let other programs change that.</value></data>
   <data name="New desktop icons follow these rules. The first rule that fits wins." xml:space="preserve"><value>New desktop icons follow these rules. The first rule that fits wins.</value></data>
   <data name="Sort unassigned icons" xml:space="preserve"><value>Sort unassigned icons</value></data>
   <data name="Sort all icons again" xml:space="preserve"><value>Sort all icons again</value></data>
@@ -251,7 +291,6 @@
   <data name="Style" xml:space="preserve"><value>Style</value></data>
   <data name="Themes" xml:space="preserve"><value>Themes</value></data>
   <data name="Icons" xml:space="preserve"><value>Icons</value></data>
-  <data name="Start and taskbar" xml:space="preserve"><value>Start and taskbar</value></data>
   <data name="General" xml:space="preserve"><value>General</value></data>
   <data name="A snapshot holds boxes, rules and options. It never contains your files." xml:space="preserve"><value>A snapshot holds boxes, rules and options. It never contains your files.</value></data>
   <data name="Create snapshot" xml:space="preserve"><value>Create snapshot</value></data>
@@ -261,26 +300,20 @@
   <data name="Restore {0}" xml:space="preserve"><value>Restore {0}</value></data>
   <data name='Restore "{0}"? The current layout is saved first.' xml:space="preserve"><value>Restore "{0}"? The current layout is saved first.</value></data>
   <data name='Delete the snapshot "{0}"?' xml:space="preserve"><value>Delete the snapshot "{0}"?</value></data>
-  <data name="This uses a method Windows does not support. It can break after updates and may make antivirus software complain." xml:space="preserve"><value>This uses a method Windows does not support. It can break after updates and may make antivirus software complain.</value></data>
-  <data name="Leave as it is" xml:space="preserve"><value>Leave as it is</value></data>
-  <data name="Transparent" xml:space="preserve"><value>Transparent</value></data>
-  <data name="Blur" xml:space="preserve"><value>Blur</value></data>
-  <data name="Colour" xml:space="preserve"><value>Colour</value></data>
-  <data name="Change the taskbar anyway? It is put back when you quit." xml:space="preserve"><value>Change the taskbar anyway? It is put back when you quit.</value></data>
-  <data name="Taskbar colour (#RRGGBB)" xml:space="preserve"><value>Taskbar colour (#RRGGBB)</value></data>
-  <data name="Tidyshelf's own launcher. It does not change the Windows Start menu." xml:space="preserve"><value>Tidyshelf's own launcher. It does not change the Windows Start menu.</value></data>
-  <data name="List" xml:space="preserve"><value>List</value></data>
-  <data name="Grid" xml:space="preserve"><value>Grid</value></data>
-  <data name="Compact" xml:space="preserve"><value>Compact</value></data>
-  <data name="Shortcut (such as Ctrl+Alt+S)" xml:space="preserve"><value>Shortcut (such as Ctrl+Alt+S)</value></data>
-  <data name="Open launcher" xml:space="preserve"><value>Open launcher</value></data>
-  <data name="Taskbar style (risky, off by default)" xml:space="preserve"><value>Taskbar style (risky, off by default)</value></data>
   <data name="Windows did not let Tidyshelf read the wallpaper, so per-monitor wallpapers are not available." xml:space="preserve"><value>Windows did not let Tidyshelf read the wallpaper, so per-monitor wallpapers are not available.</value></data>
+  <data name="No live wallpapers yet. Add a video or GIF with the button above, or drop one here." xml:space="preserve"><value>No live wallpapers yet. Add a video or GIF with the button above, or drop one here.</value></data>
   <data name="Nothing here. Add pictures or videos of your own." xml:space="preserve"><value>Nothing here. Add pictures or videos of your own.</value></data>
   <data name="Search wallpapers" xml:space="preserve"><value>Search wallpapers</value></data>
+  <data name="Live" xml:space="preserve"><value>Live</value></data>
   <data name="All" xml:space="preserve"><value>All</value></data>
   <data name="All monitors" xml:space="preserve"><value>All monitors</value></data>
   <data name="Monitor {0}" xml:space="preserve"><value>Monitor {0}</value></data>
+  <data name="Add live wallpaper" xml:space="preserve"><value>Add live wallpaper</value></data>
+  <data name="Videos and GIFs" xml:space="preserve"><value>Videos and GIFs</value></data>
+  <data name="Live wallpaper" xml:space="preserve"><value>Live wallpaper</value></data>
+  <data name="Playing: {0}" xml:space="preserve"><value>Playing: {0}</value></data>
+  <data name="Stop" xml:space="preserve"><value>Stop</value></data>
+  <data name="Choose a video or GIF and it plays behind your icons, without sound." xml:space="preserve"><value>Choose a video or GIF and it plays behind your icons, without sound.</value></data>
   <data name="Your own" xml:space="preserve"><value>Your own</value></data>
   <data name="Add files" xml:space="preserve"><value>Add files</value></data>
   <data name="Pictures and videos" xml:space="preserve"><value>Pictures and videos</value></data>
@@ -322,10 +355,8 @@
   <data name="Save a copy" xml:space="preserve"><value>Save a copy</value></data>
   <data name="Move out" xml:space="preserve"><value>Move out</value></data>
   <data name="Change password" xml:space="preserve"><value>Change password</value></data>
-  <data name="Lock" xml:space="preserve"><value>Lock</value></data>
   <data name="Landscapes" xml:space="preserve"><value>Landscapes</value></data>
   <data name="Glass and colour" xml:space="preserve"><value>Glass and colour</value></data>
-  <data name="This video cannot be played: {0}" xml:space="preserve"><value>This video cannot be played: {0}</value></data>
   <data name="Clock" xml:space="preserve"><value>Clock</value></data>
   <data name="Add a time zone" xml:space="preserve"><value>Add a time zone</value></data>
   <data name="Right-click to remove" xml:space="preserve"><value>Right-click to remove</value></data>
@@ -336,7 +367,6 @@
   <data name="Note colour" xml:space="preserve"><value>Note colour</value></data>
   <data name="New note" xml:space="preserve"><value>New note</value></data>
   <data name="Pomodoro" xml:space="preserve"><value>Pomodoro</value></data>
-  <data name="Start" xml:space="preserve"><value>Start</value></data>
   <data name="Reset" xml:space="preserve"><value>Reset</value></data>
   <data name="Focus" xml:space="preserve"><value>Focus</value></data>
   <data name="Break" xml:space="preserve"><value>Break</value></data>
@@ -370,8 +400,6 @@
   <data name="Change city" xml:space="preserve"><value>Change city</value></data>
   <data name="Weather data by Open-Meteo.com (CC BY 4.0)" xml:space="preserve"><value>Weather data by Open-Meteo.com (CC BY 4.0)</value></data>
   <data name="Close {0}" xml:space="preserve"><value>Close {0}</value></data>
-  <data name="This version of Windows is too old for taskbar styles." xml:space="preserve"><value>This version of Windows is too old for taskbar styles.</value></data>
-  <data name="Windows 11 22H2 and later draw the taskbar in a way Tidyshelf cannot restyle." xml:space="preserve"><value>Windows 11 22H2 and later draw the taskbar in a way Tidyshelf cannot restyle.</value></data>
   <data name="Applications" xml:space="preserve"><value>Applications</value></data>
   <data name="Executable files" xml:space="preserve"><value>Executable files</value></data>
   <data name="Web links" xml:space="preserve"><value>Web links</value></data>

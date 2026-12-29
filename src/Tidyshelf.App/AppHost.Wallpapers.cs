@@ -9,6 +9,9 @@ internal partial class AppHost
 {
     private LiveWallpaper? _live;
 
+    /// <summary>The live wallpaper that is really on the desktop now.</summary>
+    public WallpaperEntry? Playing => _live == null ? null : Boxes.State.LiveWallpaper;
+
     /// <summary>Remembers each monitor's wallpaper the first time Tidyshelf changes anything.</summary>
     private void BackUpWallpaper()
     {
@@ -25,6 +28,10 @@ internal partial class AppHost
             Boxes.State.LiveWallpaper = entry;
             Boxes.Changed();
             StartLiveWallpaper();
+            // Not kept when it cannot play, or every start would try it again.
+            if (_live != null) return;
+            StopLiveWallpaper();
+            Ui.Error(L.T("Live wallpapers are not supported on this version of Windows."));
             return;
         }
         StopLiveWallpaper();
@@ -40,9 +47,13 @@ internal partial class AppHost
         if (Boxes.State.LiveWallpaper is not { } entry || !File.Exists(entry.Path)) return;
         Ui.Safe(() =>
         {
-            _live = LiveWallpaper.Start(entry);
+            _live = LiveWallpaper.Start(entry, reason =>
+            {
+                // A video that cannot play would leave a black screen over the normal wallpaper.
+                StopLiveWallpaper();
+                Ui.Error(L.F("This video cannot be played: {0}", reason));
+            });
             DesktopBackdrop.Moving = _live != null;
-            if (_live == null) Ui.Error(L.T("Live wallpapers are not supported on this version of Windows."));
         });
     }
 

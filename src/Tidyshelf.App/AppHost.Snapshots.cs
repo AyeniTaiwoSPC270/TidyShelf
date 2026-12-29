@@ -32,10 +32,14 @@ internal partial class AppHost
         var saved = Snapshots.Restore(id);
         // Keep the way back before anything is replaced.
         TakeSnapshot(L.T("Before restore"), SnapshotType.Auto);
+        // A snapshot brings back boxes and looks. It does not switch the taskbar, and an old one has no pins to bring back.
+        var (now, then) = (Boxes.Settings, saved.Settings);
+        then.Makeover = now.Makeover;
+        if (!then.PinsFilled) (then.DockPins, then.Pinned, then.PinsFilled) = (now.DockPins, now.Pinned, now.PinsFilled);
         Boxes.Replace(saved);
         RegisterHotkeys();
         ShowWidgets();
-        ApplyTaskbar();
+        _dock?.Refresh();
     });
 
     public void ImportLayout(Core.Model.AppState imported) => Ui.Safe(() =>

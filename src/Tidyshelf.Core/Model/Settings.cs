@@ -4,8 +4,6 @@ public enum ClickMode { FollowSystem, Single, Double }
 public enum MenuStyle { FollowSystem, Classic }
 public enum TitleMode { Always, Hover, Never }
 public enum TabSwitch { Click, Hover }
-public enum TaskbarStyle { Unchanged, Transparent, Blur, Colour }
-public enum StartStyle { List, Grid, Compact }
 public enum IconStyle { Original, Tile, Squircle, Circle, Square }
 
 public class BoxStyle
@@ -52,11 +50,12 @@ public class Settings
     public string NextPageKey { get; set; } = "Ctrl+Alt+Right";
     public string SearchKey { get; set; } = "Ctrl+Alt+Space";
 
-    public TaskbarStyle Taskbar { get; set; }
-    public string TaskbarColor { get; set; } = "#1E2430";
-    public StartStyle StartStyle { get; set; }
-    public string StartMenuKey { get; set; } = "";
+    /// <summary>Tidyshelf's dock and Start menu in place of the Windows taskbar and Start menu.</summary>
+    public bool Makeover { get; set; }
+    public List<string> DockPins { get; set; } = [];
+    /// <summary>Apps pinned in the Start menu.</summary>
     public List<string> Pinned { get; set; } = [];
+    public bool PinsFilled { get; set; }
 
     public bool AvoidIcons { get; set; }
     public List<string> SearchFolders { get; set; } = [];

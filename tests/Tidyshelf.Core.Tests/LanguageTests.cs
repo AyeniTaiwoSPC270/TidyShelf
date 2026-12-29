@@ -30,11 +30,10 @@ public partial class LanguageTests
             .SelectMany(f => Literal().Matches(File.ReadAllText(f)).Select(m => Regex.Unescape(m.Groups[1].Value)));
 
         var weather = Enumerable.Range(0, 100).Select(WeatherData.Describe);
-        var taskbar = new[] { 10000, 26100 }.Select(build => { TaskbarSupport.IsSupported(build, out var reason); return reason; });
         var errors = Directory.EnumerateFiles(Path.Combine(Root(), "src", "Tidyshelf.Core"), "*.cs", SearchOption.AllDirectories)
             .SelectMany(f => Thrown().Matches(File.ReadAllText(f)).Select(m => m.Groups[1].Value));
 
-        return literals.Concat(errors).Concat(weather).Concat(taskbar).Concat(ItemTypes.BuiltIn.Select(t => t.Name)).Distinct();
+        return literals.Concat(errors).Concat(weather).Concat(ItemTypes.BuiltIn.Select(t => t.Name)).Distinct();
     }
 
     private static HashSet<string> Keys(string file) =>

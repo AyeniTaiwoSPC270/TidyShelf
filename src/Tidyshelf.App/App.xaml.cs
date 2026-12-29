@@ -26,8 +26,17 @@ public partial class App : Application
 
         if (e.Args.Contains("--restore-taskbar"))
         {
-            Looks.Taskbar.Restore();
+            // A running copy would hide it again, so that one switches its dock off as well.
+            using (var running = new SingleInstance()) if (!running.IsFirst) SingleInstance.Send("windows-taskbar");
+            Makeover.WindowsBar.Restore();
             Shutdown();
+            return;
+        }
+
+        // Started by a copy with the dock on. It waits for that copy to end in any way, then makes sure the taskbar is back.
+        if (e.Args is ["--guard", var id])
+        {
+            _ = Guard(int.Parse(id));
             return;
         }
 
@@ -70,7 +79,11 @@ public partial class App : Application
         {
             if (args.ExceptionObject is Exception error) Log(error);
             if (_host != null) _host.Shutdown();
-            else DesktopIcons.SetVisible(true);
+            else
+            {
+                Makeover.WindowsBar.Restore();
+                DesktopIcons.SetVisible(true);
+            }
         };
 
         DesktopHost.Start();
@@ -80,6 +93,14 @@ public partial class App : Application
         SessionEnding += (_, _) => _host.Shutdown();
         if (command == "new-box") _host.Run(command);
         else if (!e.Args.Contains("--startup")) _host.ShowHome();
+    }
+
+    private async Task Guard(int id)
+    {
+        try { await System.Diagnostics.Process.GetProcessById(id).WaitForExitAsync(); }
+        catch (ArgumentException) { }
+        Makeover.WindowsBar.Restore();
+        Shutdown();
     }
 
     /// <summary>Keeps the details of a crash, so it can be reported.</summary>

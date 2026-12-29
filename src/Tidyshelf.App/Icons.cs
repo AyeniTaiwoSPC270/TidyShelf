@@ -42,6 +42,11 @@ internal static class Icons
         Menu = "M4,7 H20 M4,12 H20 M4,17 H20",
         Check = "M5,12.5 L10,17.5 L19,7",
         Shortcut = "M6,18 L18,6 M9,6 H18 V15",
+        Wifi = "M3,9.5 C8,4.8 16,4.8 21,9.5 M6.3,13 C9.6,10 14.4,10 17.7,13 M9.6,16.3 C11,15.1 13,15.1 14.4,16.3 M12,19.4 V19.5",
+        Sound = "M4,9.5 H8 L13,5 V19 L8,14.5 H4 Z M16,9 C17.6,10.6 17.6,13.4 16,15 M18.6,6.4 C21.6,9.4 21.6,14.6 18.6,17.6",
+        Moon = "M19,14.5 A7.6,7.6 0 1 1 9.5,5 A6.4,6.4 0 0 0 19,14.5 Z",
+        Leave = "M10,4 H5 V20 H10 M9,12 H20 M16,8 L20,12 L16,16",
+        Dock = "M4,5 H20 V19 H4 Z M7.5,15.5 H16.5",
         Power = "M12,3 V12 M7,6.5 A7.5,7.5 0 1 0 17,6.5";
 
     public static FrameworkElement Get(string data, double size, Brush? stroke = null, double thickness = 1.8)

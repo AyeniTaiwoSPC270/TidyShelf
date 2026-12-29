@@ -114,7 +114,7 @@ internal sealed class LiquidPane : Decorator
         {
             var light = LiquidGlass.Brightness(behind, x, y, w, h);
             // Light glass from the middle up: darkening a pale wallpaper only makes it muddy.
-            if (light > 130) look = look with { Tint = 0xFFFFFF, TintAmount = Math.Clamp((190 - light) / (255 - light), 0.12, 0.6) };
+            if (light > 130) look = look with { Tint = 0xFFFFFF, TintAmount = Math.Max(look.TintAmount, Math.Clamp((190 - light) / (255 - light), 0.12, 0.6)) };
             else look = LiquidGlass.ForWhiteText(look with { Tint = LiquidGlass.DeepColour(behind, x, y, w, h) }, light);
             UseInk(dark: light <= 130);
         }

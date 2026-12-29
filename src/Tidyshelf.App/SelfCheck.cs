@@ -102,7 +102,9 @@ internal static class SelfCheck
 
             await Step("main window", host.ShowHome);
             await Step("search", host.ShowSearch);
-            await Step("start launcher", host.ShowStart);
+            await Step("dock", () => host.ShowDock(replaces: false));
+            await Step("start menu", host.ToggleStart);
+            await Step("start menu closes", host.ToggleStart);
             await Step("private box", host.ShowPrivateBox);
             await Step("quit", host.Shutdown);
         }

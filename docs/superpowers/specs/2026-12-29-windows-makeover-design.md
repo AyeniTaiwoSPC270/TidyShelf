@@ -1,6 +1,6 @@
 # Windows makeover: design
 
-Status: approved by the owner on 2026-12-29. The safety test (`tools/DockTest`) is built and waiting for a run on the owner's PC.
+Status: approved by the owner on 2026-12-29. Step 1 is built (0.5.0) and waiting for a run on the owner's PC. The safety test became part of it: a 45 second question and a crash guard.
 
 **Why:** make Windows look less boring and more organised, as one polished product. No AI.
 
@@ -23,7 +23,7 @@ Status: approved by the owner on 2026-12-29. The safety test (`tools/DockTest`) 
 A small test build that hides the Windows taskbar, shows a plain dock, catches the Windows key and
 puts everything back, also after a crash. If it fails on the owner's PC, stop and report.
 
-### 1. Dock and Start (0.4)
+### 1. Dock and Start (0.5, built)
 - Dock: Start, pinned apps, open apps with a mark, clock. Click opens, switches or minimises.
   Right-click pins, closes or opens another window. Drag to reorder.
 - The clock area opens Windows' own quick settings and notifications. A button shows the Windows bar
@@ -34,12 +34,12 @@ puts everything back, also after a crash. If it fails on the owner's PC, stop an
 - Both are off until switched on. Quitting, uninstalling or a crash brings the Windows bar back.
 - The old taskbar colours and the separate launcher styles are removed.
 
-### 2. Scenes and Modes (0.5)
+### 2. Scenes and Modes (0.6)
 - A Scene sets wallpaper, boxes, dock, Start, widgets' glass and cursor together, with undo.
 - A Mode (School, Work, Gaming, or your own) has its own boxes, widgets and Scene.
   Switch from the dock or a shortcut. The present desktop becomes the first Mode.
 
-### 3. Quick preview and Now playing (0.6)
+### 3. Quick preview and Now playing (0.7)
 - Space previews the selected file in a box: pictures, PDF, text, video. Space or Esc closes it.
 - Now playing shows title, cover and controls for whatever Windows reports as playing.
 

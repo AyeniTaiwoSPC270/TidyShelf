@@ -19,8 +19,6 @@ Choices made where `BUILD.md` was silent or could not be followed as written.
 - **Themes** change box colours and wallpaper only, not Windows' own light or dark setting.
 - **Icon styles** apply to icons in boxes; desktop icons are not rewritten.
 - **Cursor sets** replace the arrow, hand and text cursors only.
-- **Glass effect and taskbar styles** use an undocumented Windows call. Taskbar styles are
-  disabled on Windows 11 22H2 and later.
 - **Live wallpaper** plays on the main monitor only.
 - **Screenshots** are copied to the clipboard and saved to Pictures\Tidyshelf.
 - **Snapshot preview** is a drawing of box positions, not a screen capture.
@@ -74,3 +72,22 @@ Choices made where `BUILD.md` was silent or could not be followed as written.
 - A box window is 26 px larger on each side for its shadow. Clicks there go to the box next to it, but not
   to the desktop below.
 - **Crashes while starting are written to `error.log`** too. Before, only later ones were.
+
+## Own dock and Start menu, no launcher (0.5.0)
+
+- The owner wants Tidyshelf to **change the Start menu and taskbar**, not to add a launcher beside them. The
+  launcher, its three styles and its shortcut are gone, and so are the taskbar colours, which newer Windows ignored.
+- **One switch for both.** The dock without the Windows key, or the other way round, would leave two Start menus.
+- **Off until switched on**, and then it asks "does it work?" for 45 seconds. No answer means going back.
+  This replaces the separate dock test program.
+- The Windows taskbar is set to hide automatically and its window is hidden. The old setting is written to
+  `taskbar-before.txt` first. A second copy of the program (`--guard`) waits and restores it after a crash.
+- **Restoring a snapshot does not switch the dock** on or off.
+- The first pins come from the Windows taskbar's pinned shortcuts. Pinned store apps cannot be read from there,
+  so a few everyday apps are added.
+- Start's glass shows a **blurred picture of the screen behind it**, taken when it opens and never saved.
+- **The Windows key** keeps its usual meaning in full-screen apps, and while a program that runs as administrator
+  is in front, because Windows hides those keys from other programs.
+- Not there: flashing or badges for new messages, previews of open windows, and a dock on a second screen.
+- **Live wallpapers** have a button of their own, and adding one plays it at once. A video that cannot play is
+  not kept, so it cannot leave a black screen or complain at every start.

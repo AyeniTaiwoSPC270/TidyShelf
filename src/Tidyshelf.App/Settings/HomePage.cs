@@ -47,8 +47,8 @@ internal partial class SettingsWindow
         tiles.Children.Add(Ui.Tile(Icons.NewFolder, L.T("Folder portal"), L.T("Show a folder on the desktop"), () => { boxes.CreatePortal(); Reload(); }, "TealButton"));
         tiles.Children.Add(Ui.Tile(Icons.Search, L.T("Search"), Options.SearchKey.Length > 0 ? Options.SearchKey : L.T("Find apps and files"), _host.ShowSearch));
         tiles.Children.Add(Ui.Tile(Icons.Eye, boxes.QuickHidden ? L.T("Show everything") : L.T("Hide everything"), L.T("Or double-click the desktop"), () => { boxes.SetQuickHidden(!boxes.QuickHidden); Reload(); }));
+        tiles.Children.Add(Ui.Tile(Icons.Dock, L.T("Start and dock"), Options.Makeover ? L.T("On. Press the Windows key") : L.T("Replace the taskbar and Start menu"), () => Show(Icons.Dock)));
         tiles.Children.Add(Ui.Tile(Icons.Lock, L.T("Private box"), L.T("Files behind a password"), _host.ShowPrivateBox));
-        tiles.Children.Add(Ui.Tile(Icons.Widgets, L.T("Widgets"), L.T("Clock, notes, weather"), () => Show(Icons.Widgets)));
 
         return Ui.Stack(
             card,

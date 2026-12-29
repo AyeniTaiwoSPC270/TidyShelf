@@ -36,6 +36,21 @@ internal static class BuiltIn
         catch (Exception e) when (e is IOException or NotSupportedException or UnauthorizedAccessException or InvalidOperationException or UriFormatException or System.Runtime.InteropServices.COMException) { return null; }
     }
 
+    /// <summary>A picture of any wallpaper. For a video it is the one File Explorer shows.</summary>
+    public static Task<BitmapSource?> Preview(WallpaperEntry entry)
+    {
+        if (!entry.IsLive || entry.Path.EndsWith(".gif", StringComparison.OrdinalIgnoreCase)) return Task.Run(() => Small(entry.Path));
+        var done = new TaskCompletionSource<BitmapSource?>();
+        var thread = new Thread(() =>
+        {
+            try { done.SetResult(Interop.ShellImages.Get(entry.Path, 262)); }
+            catch (Exception e) when (e is System.Runtime.InteropServices.COMException or InvalidCastException or IOException or UnauthorizedAccessException or NotSupportedException or ArgumentException) { done.SetResult(null); }
+        }) { IsBackground = true, Name = "Video preview" };
+        thread.SetApartmentState(ApartmentState.STA);
+        thread.Start();
+        return done.Task;
+    }
+
     public static BitmapSource? Thumbnail(string name)
     {
         if (!Thumbnails.TryGetValue(name, out var picture)) Thumbnails[name] = picture = Small(PathOf(name));

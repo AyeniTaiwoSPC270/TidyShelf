@@ -31,6 +31,19 @@ public sealed class StoreTests : IDisposable
     }
 
     [Fact]
+    public void Settings_from_before_the_dock_still_load()
+    {
+        new Store(_temp.Path).Save(WithBox("Work"));
+        var text = File.ReadAllText(Main);
+        File.WriteAllText(Main, text.Replace("\"SearchKey\"", "\"Taskbar\": \"Blur\", \"TaskbarColor\": \"#112233\", \"StartStyle\": \"Grid\", \"StartMenuKey\": \"\", \"SearchKey\""));
+        Assert.NotEqual(text, File.ReadAllText(Main));
+
+        var loaded = new Store(_temp.Path).Load();
+
+        Assert.Equal((LoadSource.Main, false), (loaded.Source, loaded.State.Settings.Makeover));
+    }
+
+    [Fact]
     public void Corrupt_main_loads_backup()
     {
         var store = new Store(_temp.Path);

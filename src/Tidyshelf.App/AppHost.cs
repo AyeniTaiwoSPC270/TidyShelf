@@ -44,7 +44,7 @@ internal partial class AppHost
         {
             // Explorer needs a moment to build its icon view again.
             var timer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
-            timer.Tick += (_, _) => { timer.Stop(); Boxes.ApplyIconVisibility(); Boxes.ShowPage(); ShowWidgets(); StartLiveWallpaper(); };
+            timer.Tick += (_, _) => { timer.Stop(); Boxes.ApplyIconVisibility(); Boxes.ShowPage(); ShowWidgets(); StartLiveWallpaper(); _dock?.MakeRoom(); };
             timer.Start();
         };
         SystemEvents.DisplaySettingsChanged += OnDisplayChanged;
@@ -66,7 +66,7 @@ internal partial class AppHost
     partial void AddFeatureMenu(Forms.ToolStripItemCollection items);
     partial void RunFeature(string command);
 
-    private void OnDisplayChanged(object? sender, EventArgs e) => Application.Current.Dispatcher.BeginInvoke(() => { Boxes.ShowPage(); ShowWidgets(); });
+    private void OnDisplayChanged(object? sender, EventArgs e) => Application.Current.Dispatcher.BeginInvoke(() => { _dock?.MakeRoom(); Boxes.ShowPage(); ShowWidgets(); });
 
     public void RegisterHotkeys()
     {

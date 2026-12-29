@@ -32,6 +32,21 @@ public sealed class WallpaperTests : IDisposable
     }
 
     [Theory]
+    [InlineData("rain.mp4")]
+    [InlineData("rain.MKV")]
+    [InlineData("rain.avi")]
+    [InlineData("rain.gif")]
+    public void Videos_and_gifs_are_live(string file) => Assert.True(new WallpaperEntry { Path = @"C:\w\" + file }.IsLive);
+
+    [Fact]
+    public void Live_wallpapers_can_be_shown_alone()
+    {
+        _library.Add(new() { Path = @"C:\w\beach.jpg" });
+        _library.Add(new() { Path = @"C:\w\waves.mp4" });
+        Assert.Equal("waves", Assert.Single(WallpaperLibrary.Find(_library, "", null, WallpaperSort.Name, liveOnly: true)).Name);
+    }
+
+    [Theory]
     [InlineData(false, false, false, true)]
     [InlineData(true, false, false, false)]
     [InlineData(false, true, false, false)]

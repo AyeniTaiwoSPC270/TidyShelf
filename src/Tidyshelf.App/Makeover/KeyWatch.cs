@@ -2,7 +2,7 @@ using System.Runtime.InteropServices;
 using System.Windows.Threading;
 using Tidyshelf.Core.Desktop;
 
-namespace DockTest;
+namespace Tidyshelf.App.Makeover;
 
 /// <summary>Catches the Windows key pressed alone. It runs on its own thread, so a busy window cannot delay typing.</summary>
 internal sealed class KeyWatch : IDisposable
@@ -21,16 +21,15 @@ internal sealed class KeyWatch : IDisposable
     private readonly WinKeyTap _keys = new();
     private readonly Hook _keyHook, _mouseHook;
     private readonly Action _tapped;
-    private readonly Action<int> _combination;
     private Dispatcher? _thread;
 
     /// <summary>While true (a game or video fills the screen) every key goes to Windows as usual.</summary>
     public volatile bool Paused;
     public bool Works { get; private set; }
 
-    public KeyWatch(Action tapped, Action<int> combination)
+    public KeyWatch(Action tapped)
     {
-        (_tapped, _combination, _keyHook, _mouseHook) = (tapped, combination, OnKey, OnMouse);
+        (_tapped, _keyHook, _mouseHook) = (tapped, OnKey, OnMouse);
         using var ready = new ManualResetEventSlim();
         var thread = new Thread(() =>
         {
@@ -69,7 +68,6 @@ internal sealed class KeyWatch : IDisposable
             // The lock screen and administrator prompts swallow releases, so stale keys are dropped here.
             if (win && !_keys.Held.Contains(key.Code) && _keys.Held.All(k => GetAsyncKeyState(k) >= 0)) _keys.Reset();
             _keys.Down(key.Code);
-            if (!win && _keys.Held.Any(k => k is 0x5B or 0x5C)) _combination(key.Code);
         }
         else if (_keys.Up(key.Code) && !Paused)
         {

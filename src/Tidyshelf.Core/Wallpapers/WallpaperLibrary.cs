@@ -21,7 +21,7 @@ public enum WallpaperSort { Name, Newest }
 
 public static class WallpaperLibrary
 {
-    internal static readonly string[] Live = [".mp4", ".wmv", ".m4v", ".mov", ".gif"];
+    internal static readonly string[] Live = [".mp4", ".wmv", ".m4v", ".mov", ".avi", ".mkv", ".gif"];
     private static readonly string[] Still = [".jpg", ".jpeg", ".png", ".bmp"];
 
     public static bool IsSupported(string path) => Still.Contains(PathText.Extension(path)) || Live.Contains(PathText.Extension(path));
@@ -39,10 +39,10 @@ public static class WallpaperLibrary
         return added.Count;
     }
 
-    public static IEnumerable<WallpaperEntry> Find(IEnumerable<WallpaperEntry> library, string text, string? category, WallpaperSort sort)
+    public static IEnumerable<WallpaperEntry> Find(IEnumerable<WallpaperEntry> library, string text, string? category, WallpaperSort sort, bool liveOnly = false)
     {
         var found = library.Where(e => e.Name.Contains(text.Trim(), StringComparison.OrdinalIgnoreCase)
-                                       && (category == null || e.Category == category));
+                                       && (category == null || e.Category == category) && (!liveOnly || e.IsLive));
         return sort == WallpaperSort.Name
             ? found.OrderBy(e => e.Name, StringComparer.OrdinalIgnoreCase)
             : found.OrderByDescending(e => e.Added);
