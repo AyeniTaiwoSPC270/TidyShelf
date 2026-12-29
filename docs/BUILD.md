@@ -232,8 +232,8 @@ Every task's test cycle is: write the test, run `dotnet test` and see it fail, i
 ### Task 7: Layout maths
 **Files:** Create `Core/Layout/Placement.cs`; test `PlacementTests.cs`.
 **Produces:** `static class Placement { Rect Clamp(Rect box, IReadOnlyList<Rect> screens); Rect Snap(Rect moving, IReadOnlyList<Rect> others, double threshold = 8); Rect SizeToCells(Rect r, double cellW, double cellH); Rect Avoid(Rect box, IReadOnlyList<Rect> occupied, Rect screen); string ResolutionKey(IReadOnlyList<Rect> screens); }`
-- [ ] Tests: `Offscreen_box_is_brought_onscreen`; `Snap_aligns_edges_within_8px`; `Snap_ignores_9px`; `SizeToCells_rounds_to_nearest_at_least_one`; `Avoid_returns_non_overlapping_rect`; `ResolutionKey_differs_between_1080p_and_768p`.
-- [ ] Implement; commit `feat: placement rules`.
+- [x] Tests: `Offscreen_box_is_brought_onscreen`; `Snap_aligns_edges_within_8px`; `Snap_ignores_9px`; `SizeToCells_rounds_to_nearest_at_least_one`; `Avoid_returns_non_overlapping_rect`; `ResolutionKey_differs_between_1080p_and_768p`.
+- [x] Implement; commit `feat: placement rules`.
 
 ### Task 8: Snapshots
 **Files:** Create `Core/Snapshots/SnapshotService.cs`; test `SnapshotTests.cs`.
