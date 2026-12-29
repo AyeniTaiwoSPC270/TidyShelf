@@ -61,14 +61,19 @@ public static class DesktopHost
     {
         var handle = new WindowInteropHelper(window).Handle;
         if (handle == IntPtr.Zero) return;
-        if (raised) Raised.Add(handle);
         const uint flags = Native.SwpNoMove | Native.SwpNoSize | Native.SwpNoActivate;
         if (raised)
+        {
+            Raised.Add(handle);
+            // Windows never lets a window that belongs to the desktop come above other programs.
+            Native.SetWindowLongPtr(handle, Native.GwlpHwndParent, IntPtr.Zero);
             Native.SetWindowPos(handle, Native.HwndTopmost, 0, 0, 0, 0, flags);
+        }
         else
         {
             Native.SetWindowPos(handle, Native.HwndNoTopmost, 0, 0, 0, 0, flags);
             Raised.Remove(handle);
+            if (FindDesktop() is var desktop && desktop != IntPtr.Zero) Native.SetWindowLongPtr(handle, Native.GwlpHwndParent, desktop);
             Lower(handle);
         }
     }

@@ -197,15 +197,7 @@ internal static class SelfCheck
             report.AppendLine("note: box on the desktop is " + Order());
             await Step("REAL raise a box", () => DesktopHost.Raise(box, true));
             report.AppendLine("note: raised box is " + Order());
-            if (Over() != handle)
-            {
-                Native.SetWindowLongPtr(handle, Native.GwlpHwndParent, IntPtr.Zero);
-                Native.SetWindowPos(handle, Native.HwndTopmost, 0, 0, 0, 0, Native.SwpNoMove | Native.SwpNoSize | Native.SwpNoActivate);
-                await Task.Delay(300);
-                report.AppendLine("note: without its owner it is " + Order());
-            }
-            for (var i = 0; i < 5 && Over() != handle; i++) { Native.ShowWindow(Native.GetAncestor(Over(), 2), 6 /* minimise */); await Task.Delay(500); }
-            report.AppendLine("note: with the others minimised it is " + Order());
+            await Expect("REAL raised box is above other programs", () => Over() == handle, 2);
             void Mouse(double x, double y, uint flags)
             {
                 System.Windows.Forms.Cursor.Position = new((int)(x * Shell.Scale), (int)(y * Shell.Scale));
@@ -222,6 +214,9 @@ internal static class SelfCheck
             }
             await Expect("REAL box is larger", () => box.Bounds.W > before.W + 30 && box.Bounds.H > before.H + 30, 2);
             report.AppendLine($"note: box was {before.W:0} x {before.H:0}, now {box.Bounds.W:0} x {box.Bounds.H:0}");
+            await Step("REAL lower the box", () => DesktopHost.Raise(box, false));
+            report.AppendLine("note: lowered box is " + Order());
+            await Step("REAL lowered box is back on the desktop", () => { if (Native.GetWindowLongPtr(handle, Native.GwlpHwndParent) == IntPtr.Zero || (Native.GetWindowLongPtr(handle, Native.GwlExStyle).ToInt64() & 8) != 0) throw new InvalidDataException(Order()); });
             await Step("REAL picture afterwards", () => Picture("after"));
         }
 

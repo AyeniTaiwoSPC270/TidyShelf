@@ -102,3 +102,5 @@ Choices made where `BUILD.md` was silent or could not be followed as written.
 - **A video that stands still for some seconds is started again**, for example after sleep.
 - **Boxes and widgets resize by every edge and corner.** The old handle was invisible and lay mostly outside the
   round corner. A small mark now shows in the corner under the pointer.
+- **Raised boxes leave the desktop for that moment.** Windows keeps windows that belong to the desktop below all
+  other programs, so holding Alt+` did nothing on a real PC. They go back to the desktop when lowered.
