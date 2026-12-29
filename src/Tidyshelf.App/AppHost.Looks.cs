@@ -5,6 +5,23 @@ namespace Tidyshelf.App;
 
 internal partial class AppHost
 {
+    private StartLauncher? _start;
+
+    public void ShowStart()
+    {
+        if (_start != null) { _start.Activate(); return; }
+        _start = new StartLauncher(Boxes.Settings, Boxes.Changed);
+        _start.Closed += (_, _) => _start = null;
+        _start.Show();
+    }
+
+    public void ApplyTaskbar() => Ui.Safe(() =>
+    {
+        if (TaskbarSupport.IsSupported(Environment.OSVersion.Version.Build, out _))
+            Taskbar.Apply(Boxes.Settings.Taskbar, Boxes.Settings.TaskbarColor);
+        else Taskbar.Restore();
+    });
+
     public void ApplyTheme(Theme theme) => Ui.Safe(() =>
     {
         StopLiveWallpaper();

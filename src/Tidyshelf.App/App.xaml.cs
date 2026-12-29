@@ -24,6 +24,13 @@ public partial class App : Application
             return;
         }
 
+        if (e.Args.Contains("--restore-taskbar"))
+        {
+            Looks.Taskbar.Restore();
+            Shutdown();
+            return;
+        }
+
         var command = e.Args.Contains("--new-box") ? "new-box" : "show";
         _instance = new SingleInstance();
         if (!_instance.IsFirst)

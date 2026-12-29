@@ -35,5 +35,6 @@ internal partial class AppHost
         Boxes.Replace(saved);
         RegisterHotkeys();
         ShowWidgets();
+        ApplyTaskbar();
     });
 }

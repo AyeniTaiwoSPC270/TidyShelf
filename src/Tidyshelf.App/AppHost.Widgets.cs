@@ -1,3 +1,4 @@
+using Tidyshelf.App.Looks;
 using Tidyshelf.App.Tray;
 using Tidyshelf.App.Widgets;
 using Tidyshelf.Core.Model;
@@ -17,6 +18,9 @@ internal partial class AppHost
         Widgets = CreateWidgets().ToList();
         ShowWidgets();
         StartLiveWallpaper();
+        // A crash may have left the taskbar styled: put it back before applying the setting.
+        Taskbar.Restore();
+        ApplyTaskbar();
         // The timer and reminders run whether or not their widgets are showing.
         _minute.Tick += (_, _) => CheckTimers();
         _minute.Start();
@@ -104,6 +108,7 @@ internal partial class AppHost
     {
         _minute.Stop();
         _live?.Dispose();
+        Taskbar.Restore();
         foreach (var window in _widgetWindows.Values) window.Close();
         _widgetWindows.Clear();
     }

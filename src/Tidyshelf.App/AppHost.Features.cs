@@ -9,6 +9,7 @@ internal partial class AppHost
     partial void AddFeatureMenu(Forms.ToolStripItemCollection items)
     {
         TrayIcon.Add(items, L.T("Search"), ShowSearch);
+        TrayIcon.Add(items, L.T("Start launcher"), ShowStart);
         TrayIcon.Add(items, L.T("New folder portal"), Boxes.CreatePortal);
         var shots = new Forms.ToolStripMenuItem(L.T("Screenshot"));
         foreach (var (name, kind) in ScreenshotKinds())
@@ -48,6 +49,8 @@ internal partial class AppHost
     {
         var key = Boxes.Settings.SearchKey;
         if (key.Length > 0 && !_hotkeys.Register(key, ShowSearch, null)) failed.Add(key);
+        var start = Boxes.Settings.StartMenuKey;
+        if (start.Length > 0 && !_hotkeys.Register(start, ShowStart, null)) failed.Add(start);
     }
 
     partial void RunFeature(string command)

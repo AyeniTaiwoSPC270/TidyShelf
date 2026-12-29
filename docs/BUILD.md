@@ -337,7 +337,7 @@ Same method as Stage 1. Logic goes in `Tidyshelf.Core` with tests; screens in `T
 - [x] Cursor sets (original artwork or licensed): back up `HKCU\Control Panel\Cursors`, apply, restore. Tests for backup and restore against a fake registry. PC check.
 
 ### Task 25: Taskbar styles (risky, off by default)
-- [ ] Transparent, blur and colour through undocumented window composition calls. Warn first, check the Windows build, restore on quit and after a crash. If unsupported, disable with a reason. PC check.
+- [x] Transparent, blur and colour through undocumented window composition calls. Warn first, check the Windows build, restore on quit and after a crash. If unsupported, disable with a reason. PC check.
 
 ### Task 26: Start menu styles (risky, off by default)
 - [ ] Our own launcher window in several styles (pinned, all apps, search, power), opened by hotkey or tray. It does **not** patch or replace the Windows Start menu. PC check.
