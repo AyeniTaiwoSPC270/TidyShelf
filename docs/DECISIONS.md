@@ -46,3 +46,12 @@ Choices made where `BUILD.md` was silent or could not be followed as written.
 - **The Desktop box** (unboxed items, while icons are hidden) shows only when it has something in it.
 - **AI bar** opens the AI window with your text filled in. Nothing is sent until you press Send there.
 - **Five themes** use the new wallpapers; Graphite is still two colours drawn by the app.
+
+## Sharpness and black corners (0.3.1)
+
+- **Blur behind boxes is off** unless switched on. On a real Windows 11 PC the undocumented blur call
+  first did nothing and later painted black behind the boxes. Plain see-through glass always works.
+- **Icons are fetched at twice their size** and scaled down. Small icons that Windows leaves alone in
+  the middle of a large picture are fetched at their normal size instead.
+- **A shortcut without a usable icon** (Store apps, mostly) shows the icon of what it opens.
+- **Label shadows** are a separate layer, because an effect on text blurs the letters.

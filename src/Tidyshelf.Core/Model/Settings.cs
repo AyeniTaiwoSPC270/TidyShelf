@@ -20,7 +20,11 @@ public class BoxStyle
     public TitleMode TabTitles { get; set; } = TitleMode.Always;
     public bool Border { get; set; } = true;
     public bool RoundedCorners { get; set; } = true;
-    public bool Glass { get; set; } = true;
+    /// <summary>
+    /// Off unless asked for: on some PCs Windows paints black instead of a blur. It was called
+    /// Glass, and on by default, up to 0.3.0; the new name leaves those saved values behind.
+    /// </summary>
+    public bool Blur { get; set; }
     public bool ShortcutArrows { get; set; } = true;
     public bool LabelShadows { get; set; } = true;
     public string Accent { get; set; } = "#FFFFFF";

@@ -147,8 +147,8 @@
   <data name="Never" xml:space="preserve"><value>Never</value></data>
   <data name="Show titles in tab mode" xml:space="preserve"><value>Show titles in tab mode</value></data>
   <data name="Details" xml:space="preserve"><value>Details</value></data>
-  <data name="Glass blur" xml:space="preserve"><value>Glass blur</value></data>
-  <data name="Blurs the wallpaper behind boxes. Turn it off if moving boxes feels slow." xml:space="preserve"><value>Blurs the wallpaper behind boxes. Turn it off if moving boxes feels slow.</value></data>
+  <data name="Blur behind boxes" xml:space="preserve"><value>Blur behind boxes</value></data>
+  <data name="Does not work on every PC. Turn it off if you see black corners." xml:space="preserve"><value>Does not work on every PC. Turn it off if you see black corners.</value></data>
   <data name="Rounded corners" xml:space="preserve"><value>Rounded corners</value></data>
   <data name="Bright edge" xml:space="preserve"><value>Bright edge</value></data>
   <data name="Arrows on shortcuts" xml:space="preserve"><value>Arrows on shortcuts</value></data>

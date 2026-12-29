@@ -42,7 +42,7 @@ internal partial class BoxWindow
         var portal = Portal();
         if (!portal.Available)
         {
-            _items.Children.Add(Label(L.T("This folder is not available."), 12));
+            _items.Children.Add(WithShadow(Label(L.T("This folder is not available."), 12)));
             return;
         }
         if (!ItemRef.PathComparer.Equals(portal.Current, portal.Root))

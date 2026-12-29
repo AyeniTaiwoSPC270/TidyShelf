@@ -17,6 +17,7 @@ internal class GlassWindow : Window
     public GlassWindow(string title, bool resizable = false, bool titleBar = true)
     {
         Title = title;
+        Sharpen(this);
         Foreground = Brushes.White;
         Background = new SolidColorBrush(Color.FromRgb(13, 17, 48));
         FontFamily = new FontFamily("Segoe UI Variable Text, Segoe UI");
@@ -49,6 +50,13 @@ internal class GlassWindow : Window
         };
         // A maximised window hangs a little over the screen's edges.
         StateChanged += (_, _) => root.Margin = new Thickness(WindowState == WindowState.Maximized ? 7 : 0);
+    }
+
+    /// <summary>Puts text and edges on whole pixels. Without it, small text looks soft on ordinary screens.</summary>
+    public static void Sharpen(Window window)
+    {
+        window.UseLayoutRounding = true;
+        TextOptions.SetTextFormattingMode(window, TextFormattingMode.Display);
     }
 
     /// <summary>Windows 11 only. Windows 10 answers with an error and keeps square corners.</summary>

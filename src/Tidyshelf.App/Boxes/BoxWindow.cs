@@ -42,6 +42,7 @@ internal partial class BoxWindow : Window
         ShowActivated = false;
         ShowInTaskbar = false;
         Title = "Tidyshelf box";
+        GlassWindow.Sharpen(this);
         MinWidth = 2 * CellWidth + 2 * Edge;
 
         _scroll.Content = _items;
@@ -148,7 +149,7 @@ internal partial class BoxWindow : Window
 
     private double Radius => Style_.RoundedCorners ? GlassBrushes.Radius : 0;
 
-    private void ApplyGlass() => GlassBrushes.Blur(this, Style_.Glass, Radius);
+    private void ApplyGlass() => GlassBrushes.Blur(this, Style_.Blur, Radius);
 
     private Brush Ink => Glass.NeedsDarkText(Style_) ? new SolidColorBrush(Color.FromRgb(16, 22, 61)) : Brushes.White;
 
@@ -159,8 +160,24 @@ internal partial class BoxWindow : Window
         FontSize = size,
         FontFamily = new FontFamily(Style_.TitleFont),
         TextTrimming = TextTrimming.CharacterEllipsis,
-        Effect = Style_.LabelShadows && !Glass.NeedsDarkText(Style_) ? new DropShadowEffect { BlurRadius = 3, ShadowDepth = 1, Opacity = 0.9 } : null,
     };
+
+    /// <summary>
+    /// A shadow on a layer of its own. An effect on the text itself would turn the letters into a
+    /// picture and blur them. Call it once the text is fully set up.
+    /// </summary>
+    private FrameworkElement WithShadow(TextBlock text)
+    {
+        if (!Style_.LabelShadows || Glass.NeedsDarkText(Style_)) return text;
+        var shadow = new TextBlock
+        {
+            Text = text.Text, FontSize = text.FontSize, FontFamily = text.FontFamily, FontWeight = text.FontWeight, Foreground = Brushes.Black,
+            TextWrapping = text.TextWrapping, TextAlignment = text.TextAlignment, TextTrimming = text.TextTrimming, MaxHeight = text.MaxHeight,
+            HorizontalAlignment = text.HorizontalAlignment, VerticalAlignment = text.VerticalAlignment, Margin = text.Margin,
+            Effect = new BlurEffect { Radius = 3 }, RenderTransform = new TranslateTransform(0, 1), Opacity = 0.9, IsHitTestVisible = false,
+        };
+        return new Grid { Children = { shadow, text } };
+    }
 
     private void RenderItems()
     {
@@ -177,7 +194,7 @@ internal partial class BoxWindow : Window
         line.HorizontalAlignment = HorizontalAlignment.Center;
         var promise = Label(L.T("Your files stay where they are."), 12);
         (promise.HorizontalAlignment, promise.Opacity, promise.Margin) = (HorizontalAlignment.Center, 0.8, new Thickness(0, 4, 0, 0));
-        return new StackPanel { Children = { line, promise }, Margin = new Thickness(0, 26, 0, 0) };
+        return new StackPanel { Children = { WithShadow(line), WithShadow(promise) }, Margin = new Thickness(0, 26, 0, 0) };
     }
 
     /// <summary>One icon with its name, which lights up under the pointer.</summary>
@@ -185,7 +202,6 @@ internal partial class BoxWindow : Window
     {
         var plain = Style_.Icons == IconStyle.Original;
         var image = new Image { Width = plain ? 48 : 32, Height = plain ? 48 : 32, Stretch = Stretch.Uniform };
-        RenderOptions.SetBitmapScalingMode(image, BitmapScalingMode.HighQuality);
         ShellIcons.Show(image, item, missing);
         var picture = new Grid { Width = 48, Height = 48, Children = { Decorate(image) } };
         if (Style_.ShortcutArrows && item.Kind is ItemKind.Shortcut or ItemKind.Link)
@@ -201,7 +217,7 @@ internal partial class BoxWindow : Window
         name.FontFamily = SystemFonts.IconFontFamily;
         var cell = new Border
         {
-            Child = new StackPanel { Children = { picture, name } }, Padding = new Thickness(3, 6, 3, 2), Margin = new Thickness(1),
+            Child = new StackPanel { Children = { picture, WithShadow(name) } }, Padding = new Thickness(3, 6, 3, 2), Margin = new Thickness(1),
             CornerRadius = new CornerRadius(12), Background = Brushes.Transparent, BorderThickness = new Thickness(1), BorderBrush = Brushes.Transparent,
             Opacity = missing ? 0.45 : 1, ToolTip = tip,
         };

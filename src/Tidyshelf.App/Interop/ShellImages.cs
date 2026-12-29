@@ -1,6 +1,7 @@
 using System.Runtime.InteropServices;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using Tidyshelf.Core.Desktop;
 
 namespace Tidyshelf.App.Interop;
 
@@ -30,21 +31,75 @@ internal static class ShellImages
     [DllImport("user32.dll")] private static extern IntPtr GetDC(IntPtr window);
     [DllImport("user32.dll")] private static extern int ReleaseDC(IntPtr window, IntPtr dc);
 
-    /// <summary>Null when Windows has nothing better than the ordinary icon. Call on an STA thread.</summary>
+    [DllImport("shell32.dll")]
+    private static extern int SHCreateItemFromIDList(IntPtr list, in Guid id, [MarshalAs(UnmanagedType.Interface)] out IShellItemImageFactory? item);
+
+    [ComImport, Guid("000214F9-0000-0000-C000-000000000046"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+    private interface IShellLink
+    {
+        void GetPath(IntPtr path, int length, IntPtr data, uint flags);
+        [PreserveSig] int GetIDList(out IntPtr list);
+        void SetIDList(IntPtr list);
+        void GetDescription(IntPtr text, int length);
+        void SetDescription(string text);
+        void GetWorkingDirectory(IntPtr path, int length);
+        void SetWorkingDirectory(string path);
+        void GetArguments(IntPtr text, int length);
+        void SetArguments(string text);
+        void GetHotkey(out short key);
+        void SetHotkey(short key);
+        void GetShowCmd(out int show);
+        void SetShowCmd(int show);
+        [PreserveSig] int GetIconLocation([Out, MarshalAs(UnmanagedType.LPWStr)] System.Text.StringBuilder path, int length, out int index);
+    }
+
+    /// <summary>
+    /// An icon for showing at this many pixels, or null when Windows has nothing better than the
+    /// ordinary one. It is fetched at twice the size, because scaling down looks smoother than
+    /// many programs' own small icons. Call on an STA thread.
+    /// </summary>
     public static BitmapSource? Get(string path, int pixels)
     {
-        if (SHCreateItemFromParsingName(path, IntPtr.Zero, typeof(IShellItemImageFactory).GUID, out var factory) != 0 || factory == null) return null;
-        try
-        {
-            if (factory.GetImage(new Size { W = pixels, H = pixels }, 0, out var handle) != 0 || handle == IntPtr.Zero) return null;
-            try { return Copy(handle); }
-            finally { DeleteObject(handle); }
-        }
+        var factory = path.EndsWith(".lnk", StringComparison.OrdinalIgnoreCase) ? TargetOf(path) : null;
+        if (factory == null && (SHCreateItemFromParsingName(path, IntPtr.Zero, typeof(IShellItemImageFactory).GUID, out factory) != 0 || factory == null)) return null;
+        try { return Fetch(factory, pixels * 2, mustFill: true) ?? Fetch(factory, pixels, mustFill: false); }
         finally { Marshal.ReleaseComObject(factory); }
     }
 
+    /// <summary>
+    /// What a shortcut opens, when the shortcut has no usable icon of its own. Store apps are like
+    /// that: asking the shortcut itself gives a blank page.
+    /// </summary>
+    private static IShellItemImageFactory? TargetOf(string path)
+    {
+        var link = Activator.CreateInstance(Type.GetTypeFromCLSID(new Guid("00021401-0000-0000-C000-000000000046"))!)!;
+        try
+        {
+            ((System.Runtime.InteropServices.ComTypes.IPersistFile)link).Load(path, 0);
+            var icon = new System.Text.StringBuilder(1024);
+            if (((IShellLink)link).GetIconLocation(icon, icon.Capacity, out _) == 0 && icon.Length > 0)
+            {
+                var file = Environment.ExpandEnvironmentVariables(icon.ToString());
+                if (!Path.IsPathRooted(file) || File.Exists(file)) return null;
+            }
+            if (((IShellLink)link).GetIDList(out var list) != 0 || list == IntPtr.Zero) return null;
+            try { return SHCreateItemFromIDList(list, typeof(IShellItemImageFactory).GUID, out var target) == 0 ? target : null; }
+            finally { Marshal.FreeCoTaskMem(list); }
+        }
+        // A shortcut that cannot be read still has the picture Windows gives it.
+        catch (Exception e) when (e is COMException or InvalidCastException or IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException) { return null; }
+        finally { Marshal.ReleaseComObject(link); }
+    }
+
+    private static BitmapSource? Fetch(IShellItemImageFactory factory, int pixels, bool mustFill)
+    {
+        if (factory.GetImage(new Size { W = pixels, H = pixels }, 0, out var handle) != 0 || handle == IntPtr.Zero) return null;
+        try { return Copy(handle, mustFill); }
+        finally { DeleteObject(handle); }
+    }
+
     /// <summary>WPF's own conversion throws the transparency away, so the pixels are copied here.</summary>
-    private static BitmapSource? Copy(IntPtr handle)
+    private static BitmapSource? Copy(IntPtr handle, bool mustFill)
     {
         if (GetObject(handle, Marshal.SizeOf<Bitmap>(), out var info) == 0 || info.Width <= 0 || info.Height == 0) return null;
         var (width, height) = (info.Width, Math.Abs(info.Height));
@@ -58,7 +113,9 @@ internal static class ShellImages
         if (Array.TrueForAll(bits, b => b == 0)) return null;
         var transparent = false;
         for (var i = 3; i < bits.Length && !transparent; i += 4) transparent = bits[i] != 0;
-        var image = BitmapSource.Create(width, height, 96, 96, transparent ? PixelFormats.Pbgra32 : PixelFormats.Bgr32, null, bits, width * 4);
+        if (transparent && mustFill && !IconPixels.Fills(bits, width, height)) return null;
+        var format = !transparent ? PixelFormats.Bgr32 : IconPixels.IsStraightAlpha(bits) ? PixelFormats.Bgra32 : PixelFormats.Pbgra32;
+        var image = BitmapSource.Create(width, height, 96, 96, format, null, bits, width * 4);
         image.Freeze();
         return image;
     }

@@ -15,11 +15,7 @@ public static class Glass
         _ => ("#10143A", 0.62),
     };
 
-    public static void Apply(BoxStyle style, GlassFinish finish)
-    {
-        (style.Color, style.Opacity) = Values(finish);
-        style.Glass = true;
-    }
+    public static void Apply(BoxStyle style, GlassFinish finish) => (style.Color, style.Opacity) = Values(finish);
 
     public static GlassFinish? FinishOf(BoxStyle style)
     {

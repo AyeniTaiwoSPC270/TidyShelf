@@ -103,7 +103,9 @@ internal sealed class StartLauncher : Window
     {
         var name = new TextBlock { Text = PathText.DisplayName(app.Path), TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center };
         var content = new StackPanel { Orientation = tile ? Orientation.Vertical : Orientation.Horizontal };
-        content.Children.Add(new Image { Source = ShellIcons.Get(app, false, false), Width = tile ? 32 : 22, Height = tile ? 32 : 22, Margin = new Thickness(0, 0, tile ? 0 : 10, 0) });
+        var image = new Image { Width = tile ? 32 : 22, Height = tile ? 32 : 22, Margin = new Thickness(0, 0, tile ? 0 : 10, 0) };
+        ShellIcons.Show(image, app, false);
+        content.Children.Add(image);
         content.Children.Add(name);
         if (tile) (name.HorizontalAlignment, name.Margin, name.FontSize) = (HorizontalAlignment.Center, new Thickness(0, 5, 0, 0), 12);
         var button = new Button { Content = content, Margin = new Thickness(2) };

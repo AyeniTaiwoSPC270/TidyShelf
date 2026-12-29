@@ -23,6 +23,7 @@ internal static class ShellIcons
     /// <summary>Shows the ordinary icon at once and swaps in the large one or a preview when it is ready.</summary>
     public static void Show(Image target, ItemRef item, bool missing)
     {
+        RenderOptions.SetBitmapScalingMode(target, BitmapScalingMode.HighQuality);
         if (missing) { target.Source = Get(item, false, true); return; }
         var special = item.Path == ItemRef.RecycleBin;
         var key = (item.Path.ToLowerInvariant(), special ? default : File.GetLastWriteTimeUtc(item.Path));
@@ -43,7 +44,7 @@ internal static class ShellIcons
         {
             ImageSource? image = null;
             try { image = ShellImages.Get(item.Path, pixels); }
-            catch (Exception e) when (e is System.Runtime.InteropServices.COMException or InvalidCastException or IOException or NotSupportedException or ArgumentException) { }
+            catch (Exception e) when (e is System.Runtime.InteropServices.COMException or InvalidCastException or IOException or UnauthorizedAccessException or NotSupportedException or ArgumentException) { }
             Large[key] = image;
             if (image != null) target.Dispatcher.BeginInvoke(() => target.Source = image);
         });

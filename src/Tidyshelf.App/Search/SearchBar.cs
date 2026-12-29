@@ -54,7 +54,8 @@ internal sealed class SearchBar : Window
 
     private static ListBoxItem Row(SearchHit hit)
     {
-        var image = new Image { Width = 28, Height = 28, Margin = new Thickness(0, 0, 12, 0), Source = Boxes.ShellIcons.Get(Core.Desktop.DesktopScanner.Describe(hit.Path), false, false) };
+        var image = new Image { Width = 28, Height = 28, Margin = new Thickness(0, 0, 12, 0) };
+        Boxes.ShellIcons.Show(image, Core.Desktop.DesktopScanner.Describe(hit.Path), false);
         var words = Ui.Stack(new TextBlock { Text = hit.Name, TextTrimming = TextTrimming.CharacterEllipsis },
             new TextBlock { Text = Path.GetDirectoryName(hit.Path), FontSize = 11.5, Opacity = 0.7, TextTrimming = TextTrimming.CharacterEllipsis });
         var row = new ListBoxItem { Tag = hit, Content = new DockPanel { Children = { image, words } }, Padding = new Thickness(10, 6, 10, 6) };

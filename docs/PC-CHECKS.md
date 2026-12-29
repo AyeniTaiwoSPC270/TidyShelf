@@ -100,9 +100,11 @@ On your PC, you can first run `Tidyshelf.App.exe --self-check` and send back `se
 
 ## Liquid glass (not seen on Windows)
 
-- [ ] Boxes and widgets show the wallpaper blurred through them.
+- [ ] 0.3.1: boxes and widgets are see-through with smooth corners and no black behind them. (0.3.0 failed this on a real Windows 11 PC: the corners were black with the Ember theme.)
+- [ ] 0.3.1: icons and labels in boxes look sharp, and Adobe Express, Dropbox and WhatsApp show their own icons.
+- [ ] With "Blur behind boxes" turned on, the wallpaper is blurred through them. (0.3.0 did not blur on a real Windows 11 PC.)
 - [ ] No square blurred corners around the rounded boxes, also at 125% or 150% display scale.
-- [ ] Dragging and resizing a box stays smooth. If it lags, turn off "Glass blur" in Boxes > Appearance.
+- [ ] Dragging and resizing a box stays smooth. If it lags, turn off "Blur behind boxes" in Boxes > Appearance.
 - [ ] Clear, Frost and Night are each readable on your wallpaper.
 - [ ] Menus, Settings and dialogs are dark and readable; arrows in drop-down lists show properly.
 

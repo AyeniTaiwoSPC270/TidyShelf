@@ -10,7 +10,7 @@ public class GlassTests
     {
         var style = new BoxStyle();
 
-        Assert.True(style.Glass);
+        Assert.False(style.Blur);
         Assert.Equal(GlassFinish.Night, Glass.FinishOf(style));
     }
 
@@ -20,13 +20,22 @@ public class GlassTests
     [InlineData(GlassFinish.Night, false)]
     public void Each_finish_is_recognised_and_only_frost_needs_dark_text(GlassFinish finish, bool darkText)
     {
-        var style = new BoxStyle { Glass = false };
+        var style = new BoxStyle();
 
         Glass.Apply(style, finish);
 
-        Assert.True(style.Glass);
+        Assert.False(style.Blur);
         Assert.Equal(finish, Glass.FinishOf(style));
         Assert.Equal(darkText, Glass.NeedsDarkText(style));
+    }
+
+    [Fact]
+    public void Blur_that_earlier_versions_turned_on_by_themselves_is_off_after_an_update()
+    {
+        var style = System.Text.Json.JsonSerializer.Deserialize<BoxStyle>("""{ "Glass": true, "Color": "#2A1512" }""", Tidyshelf.Core.Storage.Json.Options)!;
+
+        Assert.False(style.Blur);
+        Assert.Equal("#2A1512", style.Color);
     }
 
     [Fact]

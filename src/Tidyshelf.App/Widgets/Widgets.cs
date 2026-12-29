@@ -50,6 +50,7 @@ internal sealed class WidgetWindow : Window
         ResizeMode = ResizeMode.NoResize;
         (FontFamily, FontSize) = (new FontFamily("Segoe UI Variable Text, Segoe UI"), 14);
         ShowActivated = false;
+        GlassWindow.Sharpen(this);
         ShowInTaskbar = false;
         Title = "Tidyshelf " + widget.Id;
 
@@ -89,8 +90,8 @@ internal sealed class WidgetWindow : Window
         Content = root;
 
         DesktopHost.Attach(this);
-        SourceInitialized += (_, _) => GlassBrushes.Blur(this, manager.Settings.Style.Glass, GlassBrushes.Radius);
-        SizeChanged += (_, _) => GlassBrushes.Blur(this, manager.Settings.Style.Glass, GlassBrushes.Radius);
+        SourceInitialized += (_, _) => GlassBrushes.Blur(this, manager.Settings.Style.Blur, GlassBrushes.Radius);
+        SizeChanged += (_, _) => GlassBrushes.Blur(this, manager.Settings.Style.Blur, GlassBrushes.Radius);
         Closed += (_, _) => widget.Stop();
     }
 

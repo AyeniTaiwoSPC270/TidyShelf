@@ -58,7 +58,7 @@ internal partial class SettingsWindow
                 Ui.Choice(L.T("Show titles in tab mode"), [(L.T("Always"), TitleMode.Always), (L.T("When pointing at the box"), TitleMode.Hover), (L.T("Never"), TitleMode.Never)],
                     style.TabTitles, v => { style.TabTitles = v; Apply(); })),
             Ui.Section(L.T("Details"),
-                Ui.Switch(L.T("Glass blur"), style.Glass, v => { style.Glass = v; Apply(); }, L.T("Blurs the wallpaper behind boxes. Turn it off if moving boxes feels slow.")),
+                Ui.Switch(L.T("Blur behind boxes"), style.Blur, v => { style.Blur = v; Apply(); }, L.T("Does not work on every PC. Turn it off if you see black corners.")),
                 Ui.Switch(L.T("Rounded corners"), style.RoundedCorners, v => { style.RoundedCorners = v; Apply(); }),
                 Ui.Switch(L.T("Bright edge"), style.Border, v => { style.Border = v; Apply(); }),
                 Ui.Switch(L.T("Arrows on shortcuts"), style.ShortcutArrows, v => { style.ShortcutArrows = v; Apply(); }),

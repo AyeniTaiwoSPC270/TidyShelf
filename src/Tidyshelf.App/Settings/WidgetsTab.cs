@@ -19,7 +19,8 @@ internal partial class SettingsWindow
             _whenLeaving.Add(widget.Stop);
             var size = widget.DefaultSize;
             var small = new Viewbox { Child = Widgets.WidgetWindow.Surface(widget.View, size), Stretch = Stretch.Uniform, MaxWidth = 226, MaxHeight = 142, IsHitTestVisible = false, Focusable = false };
-            widget.View.IsEnabled = true;
+            // Shrunk text looks better when it is not fitted to whole pixels first.
+            TextOptions.SetTextFormattingMode(small, TextFormattingMode.Ideal);
             var scene = BoxPreview.Scene(small, 262, 164, Scenes[n++ % Scenes.Length]);
             System.Windows.Input.KeyboardNavigation.SetTabNavigation(scene, System.Windows.Input.KeyboardNavigationMode.None);
             var id = widget.Id;

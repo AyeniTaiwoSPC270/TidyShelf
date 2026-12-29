@@ -57,7 +57,9 @@ internal static class Shell
             dynamic shell = Activator.CreateInstance(type)!;
             return (string?)shell.CreateShortcut(item.Path).TargetPath;
         }
-        catch (COMException) { return null; }
+        // One shortcut that cannot be read must not stop the rest from being sorted.
+        catch (Exception e) when (e is COMException or NotImplementedException or InvalidCastException or IOException or UnauthorizedAccessException
+            or ArgumentException or Microsoft.CSharp.RuntimeBinder.RuntimeBinderException) { return null; }
     }
 
     /// <summary>Whether Explorer is set to open items with a single click.</summary>

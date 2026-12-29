@@ -7,11 +7,13 @@ namespace Tidyshelf.App;
 
 /// <summary>
 /// The liquid glass surface: a tint that is brighter towards the top left, a lit rim, and
-/// Windows' own blur behind it. Windows cannot bend light through a window, so there is no refraction.
+/// optionally Windows' own blur behind it. Windows cannot bend light through a window, so there is no refraction.
 /// </summary>
 internal static class GlassBrushes
 {
     public const double Radius = 22;
+
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Window, object> Blurred = [];
 
     public static Brush Fill(Color tint)
     {
@@ -51,6 +53,7 @@ internal static class GlassBrushes
         (window.WindowStyle, window.ResizeMode, window.ShowInTaskbar, window.Topmost) = (WindowStyle.None, ResizeMode.NoResize, false, true);
         (window.Foreground, window.FontFamily, window.FontSize) = (Brushes.White, new FontFamily("Segoe UI Variable Text, Segoe UI"), 14);
         window.Content = new System.Windows.Controls.Border { Background = Backdrop(), Padding = padding, Child = content };
+        GlassWindow.Sharpen(window);
         window.SourceInitialized += (_, _) => GlassWindow.Round(window);
     }
 
@@ -68,7 +71,9 @@ internal static class GlassBrushes
     public static void Blur(Window window, bool on, double radius)
     {
         var handle = new WindowInteropHelper(window).Handle;
-        if (handle == IntPtr.Zero) return;
+        // A window that never had a blur is left alone, so Windows draws it as plain see-through glass.
+        if (handle == IntPtr.Zero || (!on && !Blurred.Remove(window))) return;
+        if (on) Blurred.AddOrUpdate(window, window);
         Composition.Set(handle, on ? Composition.Accent.Blur : Composition.Accent.Disabled);
         var scale = PresentationSource.FromVisual(window)?.CompositionTarget?.TransformToDevice.M11 ?? 1;
         Composition.Round(handle, on ? radius * scale : 0, window.Width * scale, window.Height * scale);

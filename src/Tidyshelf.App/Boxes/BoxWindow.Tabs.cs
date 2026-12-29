@@ -46,11 +46,12 @@ internal partial class BoxWindow
         if (_manager.Settings.ShowNewCount && box.NewCount > 0) text.Text = L.F("{0}  (+{1})", box.Title, box.NewCount);
         var header = new Border
         {
-            Child = text, Padding = new Thickness(10, 3, 10, 4), CornerRadius = new CornerRadius(12),
+            Padding = new Thickness(10, 3, 10, 4), CornerRadius = new CornerRadius(12),
             Background = _boxes.Count > 1 && box == _active ? new SolidColorBrush(Color.FromArgb(60, 255, 255, 255)) : Brushes.Transparent,
         };
         text.VerticalAlignment = VerticalAlignment.Center;
         text.FontWeight = _boxes.Count == 1 || box == _active ? FontWeights.SemiBold : FontWeights.Normal;
+        header.Child = WithShadow(text);
         header.VerticalAlignment = VerticalAlignment.Center;
         if (_boxes.Count == 1) return header;
 
