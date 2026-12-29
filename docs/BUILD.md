@@ -340,7 +340,7 @@ Same method as Stage 1. Logic goes in `Tidyshelf.Core` with tests; screens in `T
 - [x] Transparent, blur and colour through undocumented window composition calls. Warn first, check the Windows build, restore on quit and after a crash. If unsupported, disable with a reason. PC check.
 
 ### Task 26: Start menu styles (risky, off by default)
-- [ ] Our own launcher window in several styles (pinned, all apps, search, power), opened by hotkey or tray. It does **not** patch or replace the Windows Start menu. PC check.
+- [x] Our own launcher window in several styles (pinned, all apps, search, power), opened by hotkey or tray. It does **not** patch or replace the Windows Start menu. PC check.
 
 ---
 
