@@ -44,4 +44,13 @@ public class Layout
     public Box? Find(string path) => Boxes.FirstOrDefault(b => b.Items.Any(i => i.Matches(path)));
 
     public void NextPage() => CurrentPage = Pages.Count == 0 ? 0 : (CurrentPage + 1) % Pages.Count;
+
+    public bool DeletePage(Guid id)
+    {
+        var index = Pages.FindIndex(p => p.Id == id);
+        if (index < 0 || Pages.Count == 1) return false;
+        Pages.RemoveAt(index);
+        if (CurrentPage > index || CurrentPage >= Pages.Count) CurrentPage--;
+        return true;
+    }
 }

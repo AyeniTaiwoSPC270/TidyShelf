@@ -252,8 +252,8 @@ Every task's test cycle is: write the test, run `dotnet test` and see it fail, i
 
 ### Task 10: Tab mode and pages (PC check)
 **Files:** Modify `BoxWindow`, `BoxManager`.
-- [ ] Drop one box's title onto another to share a `TabGroup`; switch tabs by click or hover; drag a tab out to split.
-- [ ] Add, rename, delete pages; deleting a page keeps files and asks first. Commit `feat: tabs and pages`.
+- [x] Drop one box's title onto another to share a `TabGroup`; switch tabs by click or hover; drag a tab out to split.
+- [x] Add, rename, delete pages; deleting a page keeps files and asks first. Commit `feat: tabs and pages`.
 
 ### Task 11: Tray, hotkeys, quick hide, startup (PC check)
 **Files:** Create `App/Tray/TrayIcon.cs`, `App/Interop/Hotkeys.cs`, `DesktopClicks.cs`; test `VisibilityTests.cs` on `Core/Desktop/Visibility.cs`.
