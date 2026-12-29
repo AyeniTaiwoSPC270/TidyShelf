@@ -48,6 +48,28 @@ internal partial class AppHost
         _ai.Activate();
     });
 
+    private Pet.PetWindow? _pet;
+
+    public void ShowPet() => Ui.Safe(() =>
+    {
+        _pet?.Close();
+        _pet = null;
+        if (!Boxes.Settings.PetEnabled) return;
+        _pet = new Pet.PetWindow(Boxes.Settings, action =>
+        {
+            switch (action)
+            {
+                case Core.Pet.PetAction.Search: ShowSearch(); break;
+                case Core.Pet.PetAction.NewNote:
+                    Boxes.State.Notes.Add(new Core.Model.StickyNote());
+                    SetWidget("notes", true);
+                    break;
+                default: Pomodoro.Start(); SetWidget("pomodoro", true); break;
+            }
+        });
+        _pet.Show();
+    });
+
     public void ApplyTheme(Theme theme) => Ui.Safe(() =>
     {
         StopLiveWallpaper();

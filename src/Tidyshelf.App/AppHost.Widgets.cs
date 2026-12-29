@@ -18,6 +18,7 @@ internal partial class AppHost
         Widgets = CreateWidgets().ToList();
         ShowWidgets();
         StartLiveWallpaper();
+        ShowPet();
         // A crash may have left the taskbar styled: put it back before applying the setting.
         Taskbar.Restore();
         ApplyTaskbar();
@@ -112,6 +113,7 @@ internal partial class AppHost
         _minute.Stop();
         _live?.Dispose();
         _private?.Close();
+        _pet?.Close();
         Taskbar.Restore();
         foreach (var window in _widgetWindows.Values) window.Close();
         _widgetWindows.Clear();

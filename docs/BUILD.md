@@ -360,7 +360,7 @@ Same method as Stage 1. Logic goes in `Tidyshelf.Core` with tests; screens in `T
 - [x] Chat, translate, write, summarise. Text is sent only when the user presses send. PC check.
 
 ### Task 30: Desktop pet
-- [ ] Original pet art; idle, walk, sleep, react; chat through `IAiClient`; actions limited to a fixed list (open search, new note, start Pomodoro) that the user confirms. Personality setting. "From your photo" needs an image-capable service the user configures; hide it otherwise, and say the photo is uploaded to that service. PC check.
+- [x] Original pet art; idle, walk, sleep, react; chat through `IAiClient`; actions limited to a fixed list (open search, new note, start Pomodoro) that the user confirms. Personality setting. "From your photo" needs an image-capable service the user configures; hide it otherwise, and say the photo is uploaded to that service. PC check.
 
 ### Task 31: Extras
 - [ ] Undo last sort (test: undo restores exact previous boxes).
