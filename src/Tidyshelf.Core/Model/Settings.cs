@@ -48,6 +48,7 @@ public class Settings
     public string SearchKey { get; set; } = "Ctrl+Alt+Space";
 
     public bool AvoidIcons { get; set; }
+    public List<string> SearchFolders { get; set; } = [];
     public bool SnapWhenMoving { get; set; } = true;
     public bool SizeToCells { get; set; }
     public bool ShiftOverrides { get; set; } = true;

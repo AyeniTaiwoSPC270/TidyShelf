@@ -12,7 +12,21 @@ internal partial class SettingsWindow
         StackPanel Key(string label, string value, Action<string> set) =>
             Ui.Field(label, value, v => { set(v.Trim()); Apply(); _host.RegisterHotkeys(); });
 
+        var folders = new StackPanel();
+        foreach (var folder in Options.SearchFolders.ToList())
+            folders.Children.Add(Ui.Row(Ui.Text(folder), Ui.Button(L.T("Remove"), () => { Options.SearchFolders.Remove(folder); Apply(); Reload(); })));
+
         return Ui.Stack(
+            Ui.Heading(L.T("Also search these folders")),
+            folders,
+            Ui.Button(L.T("Add folder"), () =>
+            {
+                var dialog = new Microsoft.Win32.OpenFolderDialog();
+                if (dialog.ShowDialog() != true) return;
+                Options.SearchFolders.Add(dialog.FolderName);
+                Apply();
+                Reload();
+            }),
             Ui.Heading(L.T("Keyboard shortcuts (empty turns one off)")),
             Key(L.T("Hold for quick access"), Options.HoldQuickAccessKey, v => Options.HoldQuickAccessKey = v),
             Key(L.T("Toggle quick access"), Options.ToggleQuickAccessKey, v => Options.ToggleQuickAccessKey = v),

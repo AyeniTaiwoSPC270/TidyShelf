@@ -288,8 +288,8 @@ Same method as Stage 1. Logic goes in `Tidyshelf.Core` with tests; screens in `T
 
 ### Task 15: Quick search
 - **Produces:** `IReadOnlyList<SearchHit> SearchIndex.Query(string text, int max = 20)` over boxed items, desktop and Start menu shortcuts, and user-chosen folders.
-- [ ] Tests: `Prefix_ranks_above_substring`, `Ignores_case`, `Empty_query_returns_nothing`, `Missing_files_excluded`.
-- [ ] Search bar on Ctrl+Alt+Space: arrows, Enter opens, Esc closes. PC check.
+- [x] Tests: `Prefix_ranks_above_substring`, `Ignores_case`, `Empty_query_returns_nothing`, `Missing_files_excluded`.
+- [x] Search bar on Ctrl+Alt+Space: arrows, Enter opens, Esc closes. PC check.
 
 ### Task 16: Folder portals
 - **Produces:** `PortalModel(string root)` with `Entries`, `Enter(path)`, `Up()`, never above `root`.
