@@ -239,6 +239,9 @@ internal partial class BoxWindow : Window
     private readonly List<(ItemRef Item, Border Cell)> _cells = [];
     private string? _selected;
 
+    /// <summary>The path of the marked item.</summary>
+    public string? Selected => _selected;
+
     private void Mark(ItemRef item, Border cell) =>
         (cell.Background, cell.BorderBrush) = _selected != null && item.Matches(_selected) ? (Chosen, LitRim) : (Brushes.Transparent, Brushes.Transparent);
 

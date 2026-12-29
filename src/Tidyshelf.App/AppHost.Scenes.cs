@@ -15,7 +15,9 @@ internal partial class AppHost
     private Scene Present()
     {
         var wallpapers = new Dictionary<string, string>();
-        Ui.Safe(() => wallpapers = DesktopWallpaper.Current());
+        try { wallpapers = DesktopWallpaper.Current(); }
+        // Then everything but the wallpaper is kept.
+        catch (COMException) { }
         return Scene.Capture(Boxes.State, wallpapers);
     }
 
@@ -54,9 +56,20 @@ internal partial class AppHost
     private void Put(Scene scene)
     {
         var state = Boxes.State;
-        BackUpWallpaper();
         scene.PutOn(state);
         LiquidPane.Use(state.Settings);
+        // One part that Windows refuses must not stop the others.
+        Ui.Safe(() => PutWallpaper(scene));
+
+        if (scene.Cursors == state.CursorSet) return;
+        if (scene.Cursors.Length > 0) ApplyCursors(scene.Cursors);
+        else RestoreCursors();
+    }
+
+    private void PutWallpaper(Scene scene)
+    {
+        var state = Boxes.State;
+        BackUpWallpaper();
 
         if (scene.Live is not { } live) StopLiveWallpaper();
         else if (Playing?.Path != live.Path)
@@ -76,10 +89,6 @@ internal partial class AppHost
             // Windows also lists screens that are no longer plugged in, and refuses those.
             catch (COMException) { }
         }
-
-        if (scene.Cursors == state.CursorSet) return;
-        if (scene.Cursors.Length > 0) ApplyCursors(scene.Cursors);
-        else RestoreCursors();
     }
 
     /// <param name="widgets">The widgets to begin with, or null to keep the present ones.</param>

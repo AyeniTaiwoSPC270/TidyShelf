@@ -283,11 +283,11 @@ internal static class SelfCheck
             await Expect("REAL wallpaper and pointer are back", () => Behind() == wallpaper && Pointer() == pointer, 3);
             report.AppendLine($"note: wallpaper before \"{wallpaper}\", now \"{Behind()}\"; pointer before \"{pointer}\", now \"{Pointer()}\"");
             await Step("REAL gaming mode", () => host.AddMode("Gaming", ["clock", "music"], lilac));
-            await Expect("REAL mode changed the look", () => Behind().Contains("Night Peaks") && host.IsEnabled("music"), 3);
+            await Expect("REAL mode changed the look", () => Behind().Contains("Night Peaks") && host.IsEnabled("music") && !host.IsEnabled("notes"), 3);
             await Task.Delay(1500);
             await Step("REAL picture of the mode", () => Picture("mode"));
             await Step("REAL first mode again", () => host.SwitchMode(host.Boxes.State.Modes[0].Id));
-            await Expect("REAL look is back", () => Behind() == wallpaper && Pointer() == pointer && !host.IsEnabled("music"), 3);
+            await Expect("REAL look is back", () => Behind() == wallpaper && Pointer() == pointer && host.IsEnabled("notes"), 3);
 
             await Music();
             await Step("REAL go back", () => host.SetMakeover(false));
@@ -320,11 +320,13 @@ internal static class SelfCheck
             }
             await Expect("REAL box is larger", () => box.Bounds.W > before.W + 30 && box.Bounds.H > before.H + 30, 2);
             report.AppendLine($"note: box was {before.W:0} x {before.H:0}, now {box.Bounds.W:0} x {box.Bounds.H:0}");
+            host.Boxes.Settings.ClickMode = ClickMode.Double;
             Mouse(before.X + 50, before.Y + 70, 0);
             await Task.Delay(300);
             Mouse(before.X + 50, before.Y + 70, 2);
             Mouse(before.X + 50, before.Y + 70, 4);
             await Task.Delay(700);
+            report.AppendLine($"note: after the click the box is active: {box.IsActive}, has the keyboard: {box.IsKeyboardFocused}, in front: {Native.ClassOf(Native.GetForegroundWindow())}, focus on {System.Windows.Input.Keyboard.FocusedElement?.GetType().Name ?? "nothing"}, chosen: {Path.GetFileName(box.Selected ?? "nothing")}");
             keybd_event(0x20, 0, 0, 0);
             keybd_event(0x20, 0, 2, 0);
             await Expect("REAL click and Space preview the file", () => app.Windows.OfType<Previews.PreviewWindow>().Any(w => w.Showing == "text"), 5);
