@@ -35,6 +35,19 @@ internal partial class AppHost
         _private.Activate();
     });
 
+    private Ai.AiWindow? _ai;
+
+    public void ShowAi() => Ui.Safe(() =>
+    {
+        if (_ai == null)
+        {
+            _ai = new Ai.AiWindow(Boxes.Settings, Boxes.Changed);
+            _ai.Closed += (_, _) => _ai = null;
+            _ai.Show();
+        }
+        _ai.Activate();
+    });
+
     public void ApplyTheme(Theme theme) => Ui.Safe(() =>
     {
         StopLiveWallpaper();
