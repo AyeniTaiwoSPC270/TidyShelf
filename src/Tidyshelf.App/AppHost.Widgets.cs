@@ -55,6 +55,8 @@ internal partial class AppHost
         yield return (L.T("Folder portal"), Boxes.CreatePortal);
         yield return (L.T("Screenshot"), () => TakeScreenshot(Screenshots.ShotKind.Region));
         yield return (L.T("Notes"), () => SetWidget("notes", true));
+        yield return (L.T("Private box"), ShowPrivateBox);
+        yield return (L.T("Wallpaper"), ShowSettings);
         yield return (L.T("Widgets"), ShowSettings);
         foreach (var tool in MoreTools) yield return tool;
     }
@@ -108,6 +110,7 @@ internal partial class AppHost
     {
         _minute.Stop();
         _live?.Dispose();
+        _private?.Close();
         Taskbar.Restore();
         foreach (var window in _widgetWindows.Values) window.Close();
         _widgetWindows.Clear();

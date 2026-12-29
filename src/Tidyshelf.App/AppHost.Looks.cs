@@ -22,6 +22,19 @@ internal partial class AppHost
         else Taskbar.Restore();
     });
 
+    private Vaults.VaultWindow? _private;
+
+    public void ShowPrivateBox() => Ui.Safe(() =>
+    {
+        if (_private == null)
+        {
+            _private = new Vaults.VaultWindow();
+            _private.Closed += (_, _) => _private = null;
+            _private.Show();
+        }
+        _private.Activate();
+    });
+
     public void ApplyTheme(Theme theme) => Ui.Safe(() =>
     {
         StopLiveWallpaper();

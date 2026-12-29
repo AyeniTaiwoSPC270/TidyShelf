@@ -10,6 +10,7 @@ internal partial class AppHost
     {
         TrayIcon.Add(items, L.T("Search"), ShowSearch);
         TrayIcon.Add(items, L.T("Start launcher"), ShowStart);
+        TrayIcon.Add(items, L.T("Private box"), ShowPrivateBox);
         TrayIcon.Add(items, L.T("New folder portal"), Boxes.CreatePortal);
         var shots = new Forms.ToolStripMenuItem(L.T("Screenshot"));
         foreach (var (name, kind) in ScreenshotKinds())

@@ -352,7 +352,7 @@ Same method as Stage 1. Logic goes in `Tidyshelf.Core` with tests; screens in `T
 - [x] Tests: round trip; wrong password fails; tampered file fails; recovery key works; `Original_is_deleted_only_after_verified_copy`; interrupted add loses nothing.
 
 ### Task 28: Private box screen
-- [ ] Confirm before moving a file in; warn that losing both password and recovery key loses the files; deleting the original does not securely erase the disk. Lock on idle, screen lock and quit. PC check.
+- [x] Confirm before moving a file in; warn that losing both password and recovery key loses the files; deleting the original does not securely erase the disk. Lock on idle, screen lock and quit. PC check.
 
 ### Task 29: AI chat and writing tools
 - **Produces:** `IAiClient.StreamAsync(IReadOnlyList<Message> m, CancellationToken ct)` for an OpenAI-compatible base URL, model and key set by the user.
