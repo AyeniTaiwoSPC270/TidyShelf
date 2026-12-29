@@ -20,7 +20,7 @@ internal partial class AppHost
         ShowWidgets();
         StartLiveWallpaper();
         // Left by the AI tools and the taskbar colours of earlier versions. Nothing uses them any more.
-        Ui.Safe(() => { foreach (var old in new[] { "ai.key", "image.key", "taskbar-styled" }) File.Delete(Path.Combine(App.DataFolder, old)); });
+        Ui.Safe(() => { foreach (var old in new[] { "ai.key", "image.key", "taskbar-styled" }.Select(name => Path.Combine(App.DataFolder, name)).Where(File.Exists)) File.Delete(old); });
         if (Boxes.Settings.Makeover) StartMakeover();
         // The taskbar can still be hidden from last time when the PC lost power.
         else Makeover.WindowsBar.Restore();
