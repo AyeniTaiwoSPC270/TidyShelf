@@ -25,9 +25,6 @@ internal sealed class StartLauncher : Window
         _settings = settings;
         _changed = changed;
         Title = "Tidyshelf Start";
-        WindowStyle = WindowStyle.ToolWindow;
-        ShowInTaskbar = false;
-        Topmost = true;
         Width = settings.StartStyle == StartStyle.Compact ? 320 : 560;
         Height = 620;
         var screen = Shell.Screens()[0];
@@ -37,10 +34,11 @@ internal sealed class StartLauncher : Window
         _all = AllApps();
 
         var power = Ui.Row(
-            Ui.Button(L.T("Sleep"), () => { Close(); System.Windows.Forms.Application.SetSuspendState(System.Windows.Forms.PowerState.Suspend, false, false); }),
-            Ui.Button(L.T("Restart"), () => Power("/r /t 0", L.T("Restart this PC now?"))),
-            Ui.Button(L.T("Shut down"), () => Power("/s /t 0", L.T("Shut down this PC now?"))),
+            Ui.IconButton(Icons.Pause, L.T("Sleep"), () => { Close(); System.Windows.Forms.Application.SetSuspendState(System.Windows.Forms.PowerState.Suspend, false, false); }),
+            Ui.IconButton(Icons.Reset, L.T("Restart"), () => Power("/r /t 0", L.T("Restart this PC now?"))),
+            Ui.IconButton(Icons.Power, L.T("Shut down"), () => Power("/s /t 0", L.T("Shut down this PC now?"))),
             Ui.Button(L.T("Sign out"), () => Power("/l", L.T("Sign out now?"))));
+        power.Margin = new Thickness(0, 12, 0, 0);
         var body = new StackPanel();
         if (settings.StartStyle != StartStyle.Compact)
         {
@@ -50,13 +48,14 @@ internal sealed class StartLauncher : Window
         body.Children.Add(Ui.Heading(L.T("All apps")));
         body.Children.Add(_apps);
 
-        var root = new DockPanel { Margin = new Thickness(10) };
+        var root = new DockPanel();
         DockPanel.SetDock(_search, Dock.Top);
         DockPanel.SetDock(power, Dock.Bottom);
         root.Children.Add(_search);
         root.Children.Add(power);
         root.Children.Add(new ScrollViewer { Content = body, VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
-        Content = root;
+        System.Windows.Automation.AutomationProperties.SetName(_search, L.T("Search apps"));
+        GlassBrushes.Panel(this, root, new Thickness(18, 16, 18, 14));
 
         _search.TextChanged += (_, _) => Fill();
         PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape) Close(); };
@@ -104,13 +103,13 @@ internal sealed class StartLauncher : Window
     {
         var name = new TextBlock { Text = PathText.DisplayName(app.Path), TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center };
         var content = new StackPanel { Orientation = tile ? Orientation.Vertical : Orientation.Horizontal };
-        content.Children.Add(new Image { Source = ShellIcons.Get(app, false, false), Width = tile ? 32 : 20, Height = tile ? 32 : 20, Margin = new Thickness(0, 0, 6, 0) });
+        content.Children.Add(new Image { Source = ShellIcons.Get(app, false, false), Width = tile ? 32 : 22, Height = tile ? 32 : 22, Margin = new Thickness(0, 0, tile ? 0 : 10, 0) });
         content.Children.Add(name);
-        var button = new Button
-        {
-            Content = content, Margin = new Thickness(2), Padding = new Thickness(6), BorderThickness = new Thickness(0),
-            Background = System.Windows.Media.Brushes.Transparent, HorizontalContentAlignment = HorizontalAlignment.Left,
-        };
+        if (tile) (name.HorizontalAlignment, name.Margin, name.FontSize) = (HorizontalAlignment.Center, new Thickness(0, 5, 0, 0), 12);
+        var button = new Button { Content = content, Margin = new Thickness(2) };
+        button.SetResourceReference(StyleProperty, "BareButton");
+        button.HorizontalContentAlignment = tile ? HorizontalAlignment.Center : HorizontalAlignment.Left;
+        button.ToolTip = PathText.DisplayName(app.Path);
         if (tile) button.Width = 96;
         button.Click += (_, _) => { Close(); Ui.Safe(() => Shell.Open(app.Path)); };
         button.MouseRightButtonUp += (_, _) =>

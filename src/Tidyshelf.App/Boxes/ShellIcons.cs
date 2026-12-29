@@ -1,3 +1,5 @@
+using System.Collections.Concurrent;
+using System.Windows.Controls;
 using System.Windows.Media;
 using Tidyshelf.App.Interop;
 using Tidyshelf.Core.Model;
@@ -6,14 +8,54 @@ namespace Tidyshelf.App.Boxes;
 
 internal static class ShellIcons
 {
-    private static readonly Dictionary<(string, bool, bool), ImageSource?> Cache = [];
+    private static readonly Dictionary<(string, bool), ImageSource?> Small = [];
+    private static readonly ConcurrentDictionary<(string Path, DateTime Written), ImageSource?> Large = [];
+    private static readonly BlockingCollection<Action> Work = [];
+    private static bool _started;
 
     public static ImageSource? Get(ItemRef item, bool arrow, bool missing)
     {
-        var key = (item.Path.ToLowerInvariant(), arrow, missing);
-        if (!Cache.TryGetValue(key, out var image)) Cache[key] = image = Shell.Icon(item, arrow);
+        var key = (item.Path.ToLowerInvariant(), missing);
+        if (!Small.TryGetValue(key, out var image)) Small[key] = image = Shell.Icon(item, arrow) ?? (item.Path == ItemRef.RecycleBin ? Bin() : null);
         return image;
     }
 
-    public static void Clear() => Cache.Clear();
+    /// <summary>Shows the ordinary icon at once and swaps in the large one or a preview when it is ready.</summary>
+    public static void Show(Image target, ItemRef item, bool missing)
+    {
+        if (missing) { target.Source = Get(item, false, true); return; }
+        var special = item.Path == ItemRef.RecycleBin;
+        var key = (item.Path.ToLowerInvariant(), special ? default : File.GetLastWriteTimeUtc(item.Path));
+        if (Large.TryGetValue(key, out var ready) && ready != null) { target.Source = ready; return; }
+        target.Source = Get(item, false, false);
+        if (Large.ContainsKey(key)) return;
+
+        if (!_started)
+        {
+            // Previews can take a while, so they are made away from the interface thread.
+            var thread = new Thread(() => { foreach (var job in Work.GetConsumingEnumerable()) job(); }) { IsBackground = true, Name = "Icons" };
+            thread.SetApartmentState(ApartmentState.STA);
+            thread.Start();
+            _started = true;
+        }
+        var pixels = (int)Math.Ceiling(48 * Shell.Scale);
+        Work.Add(() =>
+        {
+            ImageSource? image = null;
+            try { image = ShellImages.Get(item.Path, pixels); }
+            catch (Exception e) when (e is System.Runtime.InteropServices.COMException or InvalidCastException or IOException or NotSupportedException or ArgumentException) { }
+            Large[key] = image;
+            if (image != null) target.Dispatcher.BeginInvoke(() => target.Source = image);
+        });
+    }
+
+    private static DrawingImage Bin()
+    {
+        var pen = new Pen(Brushes.White, 1.6) { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round, LineJoin = PenLineJoin.Round };
+        var image = new DrawingImage(new GeometryDrawing(null, pen, Geometry.Parse(Icons.Trash)));
+        image.Freeze();
+        return image;
+    }
+
+    public static void Clear() => Small.Clear();
 }

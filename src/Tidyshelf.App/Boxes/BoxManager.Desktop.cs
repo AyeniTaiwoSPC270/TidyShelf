@@ -72,14 +72,51 @@ public partial class BoxManager
         ItemsChanged(rescanned: true);
     }
 
-    private static bool Exists(string path) => File.Exists(path) || Directory.Exists(path);
+    private static bool Exists(string path) => Shell.Exists(path);
 
     public void ItemsChanged(bool rescanned = false)
     {
         Missing = State.Layout.Boxes.SelectMany(b => b.Items).Select(i => i.Path).Where(p => !Exists(p)).ToHashSet(ItemRef.PathComparer);
         ShellIcons.Clear();
         if (DesktopBox is { } box) box.Items = _desktop.Where(i => State.Layout.Find(i.Path) == null).ToList();
-        Refresh();
+        // The Desktop box is only there while it has something in it.
+        if (_desktopShown != DesktopBox is { Items.Count: > 0 }) ShowPage();
+        else Refresh();
+    }
+
+    public int Unsorted => _desktop.Count(i => State.Layout.Find(i.Path) == null);
+
+    public bool IsTidy => DesktopTidy.CanUndo(State);
+
+    /// <summary>Sorts the desktop into Programs, Folders and Files. No file is moved.</summary>
+    public int Tidy()
+    {
+        Ui.Safe(() => _desktop = DesktopScanner.Scan(DesktopFolders).ToList());
+        // The empty box made by the first start of earlier versions has done its job.
+        foreach (var page in State.Layout.Pages)
+            page.Boxes.RemoveAll(b => b.Items.Count == 0 && b.PortalPath == null && b.Title == L.T("Drag files here"));
+        var placed = DesktopTidy.Apply(State, _desktop, AllTypes, Shell.ShortcutTarget,
+            new(L.T("Programs"), L.T("Folders"), L.T("Files")), Shell.Screens()[0], ResolutionKey);
+        State.KnownDesktopItems = _desktop.Select(i => i.Path).ToList();
+        Settings.BoxesEnabled = true;
+        AfterTidy();
+        return placed;
+    }
+
+    public void UndoTidy()
+    {
+        DesktopTidy.Undo(State);
+        AfterTidy();
+    }
+
+    private void AfterTidy()
+    {
+        _undo = null;
+        // Saved before the icons are hidden, so a crash cannot lose the way back.
+        SaveNow();
+        ApplyIconVisibility();
+        ItemsChanged();
+        ShowPage();
     }
 
     private Core.Extras.SortUndo? _undo;

@@ -2,7 +2,8 @@
 
 Tidyshelf is created by [Ayeni Taiwo](https://github.com/AyeniTaiwoSPC270).
 
-- **Theme wallpapers**: gradients drawn by the app from two colours. Original work, MIT.
+- **Wallpapers** in `assets/wallpapers`: original pictures made by `tools/make_wallpapers.py`. MIT.
+- **Icons in the app**: original line drawings in `Icons.cs`. MIT.
 - **Cursor sets** (Midnight, Sunflower): original shapes made by `tools/make_cursors.py`. MIT.
 - **Desktop pet art**: original shapes drawn by the app. MIT.
 - **Weather data**: [Open-Meteo](https://open-meteo.com), CC BY 4.0. The free service is for

@@ -15,7 +15,7 @@ public class BoxStyle
     public bool FadeWhenAway { get; set; }
     public double AwayOpacity { get; set; } = 0.4;
     public string TitleFont { get; set; } = "Segoe UI";
-    public double TitleSize { get; set; } = 13;
+    public double TitleSize { get; set; } = 15;
     public TitleMode Titles { get; set; } = TitleMode.Always;
     public TitleMode TabTitles { get; set; } = TitleMode.Always;
     public bool Border { get; set; } = true;

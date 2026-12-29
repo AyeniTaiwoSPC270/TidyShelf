@@ -13,6 +13,7 @@ public partial class BoxManager
 {
     private readonly Store _store;
     private readonly List<BoxWindow> _windows = [];
+    private bool _desktopShown;
     private readonly DispatcherTimer _save = new() { Interval = TimeSpan.FromMilliseconds(500) };
 
     public BoxManager(AppState state, Store store)
@@ -48,10 +49,12 @@ public partial class BoxManager
     {
         foreach (var window in _windows.ToList()) window.Close();
         _windows.Clear();
+        _desktopShown = false;
         if (!Settings.BoxesEnabled) return;
 
         var boxes = Page.Boxes.ToList();
-        if (DesktopBox is { } desktop) boxes.Add(desktop);
+        _desktopShown = DesktopBox is { Items.Count: > 0 };
+        if (_desktopShown) boxes.Add(DesktopBox!);
         foreach (var group in boxes.GroupBy(b => b.TabGroup ?? b.Id))
         {
             var visible = group.Where(b => Visibility.IsVisible(b, QuickHidden)).ToList();

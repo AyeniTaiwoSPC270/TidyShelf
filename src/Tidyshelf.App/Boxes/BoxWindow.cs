@@ -17,12 +17,13 @@ namespace Tidyshelf.App.Boxes;
 internal partial class BoxWindow : Window
 {
     private const string ItemFormat = "TidyshelfItem";
-    private const double CellWidth = 80, CellHeight = 86, TitleHeight = 30, Edge = 10;
+    private const double CellWidth = BoxMetrics.CellWidth, CellHeight = BoxMetrics.CellHeight, TitleHeight = BoxMetrics.TitleHeight, Edge = BoxMetrics.Edge;
 
     private readonly BoxManager _manager;
     private readonly List<Box> _boxes;
     private readonly Border _chrome = new() { Padding = new Thickness(Edge) };
-    private readonly DockPanel _title = new() { Height = TitleHeight, LastChildFill = true };
+    private readonly Grid _title = new() { Height = TitleHeight };
+    private readonly List<UIElement> _tools = [];
     private readonly WrapPanel _items = new() { ItemWidth = CellWidth, ItemHeight = CellHeight };
     private readonly ScrollViewer _scroll = new() { VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
     private readonly Thumb _grip = new() { Width = 14, Height = 14, Cursor = Cursors.SizeNWSE, Opacity = 0, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom };
@@ -41,7 +42,7 @@ internal partial class BoxWindow : Window
         ShowActivated = false;
         ShowInTaskbar = false;
         Title = "Tidyshelf box";
-        MinWidth = CellWidth + 2 * Edge + 8;
+        MinWidth = 2 * CellWidth + 2 * Edge;
 
         _scroll.Content = _items;
         DockPanel.SetDock(_title, Dock.Top);
@@ -95,8 +96,8 @@ internal partial class BoxWindow : Window
 
     public Rect SizeToItems(Rect r)
     {
-        var chromeW = 2 * Edge + SystemParameters.VerticalScrollBarWidth;
-        var chromeH = 2 * Edge + TitleHeight;
+        var chromeW = BoxMetrics.Width(0);
+        var chromeH = BoxMetrics.Height(0);
         var inner = Placement.SizeToCells(new Rect(r.X, r.Y, r.W - chromeW, r.H - chromeH), CellWidth, CellHeight);
         return inner with { W = inner.W + chromeW, H = inner.H + chromeH };
     }
@@ -141,6 +142,8 @@ internal partial class BoxWindow : Window
         var shown = mode == TitleMode.Always || (mode == TitleMode.Hover && !away);
         // A hidden title bar still takes the mouse, so the box can always be moved.
         _title.Opacity = shown || _active.RolledUp ? 1 : 0.01;
+        // The buttons keep out of the way until the pointer is on the box.
+        foreach (var tool in _tools) tool.Opacity = away ? 0 : 1;
     }
 
     private double Radius => Style_.RoundedCorners ? GlassBrushes.Radius : 0;
@@ -162,28 +165,58 @@ internal partial class BoxWindow : Window
     private void RenderItems()
     {
         _items.Children.Clear();
+        _scroll.Content = _items;
         if (_active.PortalPath != null) { RenderPortal(); return; }
+        if (_active.Items.Count == 0) { _scroll.Content = EmptyHint(); return; }
         foreach (var item in _active.Items) _items.Children.Add(Tile(item));
     }
+
+    private FrameworkElement EmptyHint()
+    {
+        var line = Label(L.T("Drag files here"), 14);
+        line.HorizontalAlignment = HorizontalAlignment.Center;
+        var promise = Label(L.T("Your files stay where they are."), 12);
+        (promise.HorizontalAlignment, promise.Opacity, promise.Margin) = (HorizontalAlignment.Center, 0.8, new Thickness(0, 4, 0, 0));
+        return new StackPanel { Children = { line, promise }, Margin = new Thickness(0, 26, 0, 0) };
+    }
+
+    /// <summary>One icon with its name, which lights up under the pointer.</summary>
+    private Border Cell(ItemRef item, bool missing, object tip)
+    {
+        var plain = Style_.Icons == IconStyle.Original;
+        var image = new Image { Width = plain ? 48 : 32, Height = plain ? 48 : 32, Stretch = Stretch.Uniform };
+        RenderOptions.SetBitmapScalingMode(image, BitmapScalingMode.HighQuality);
+        ShellIcons.Show(image, item, missing);
+        var picture = new Grid { Width = 48, Height = 48, Children = { Decorate(image) } };
+        if (Style_.ShortcutArrows && item.Kind is ItemKind.Shortcut or ItemKind.Link)
+            picture.Children.Add(new Border
+            {
+                Width = 15, Height = 15, CornerRadius = new CornerRadius(4), Background = Brushes.White,
+                HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Bottom,
+                Child = Icons.Get(Icons.Shortcut, 11, new SolidColorBrush(Color.FromRgb(36, 78, 190)), 3),
+            });
+
+        var name = Label(Shell.NameOf(item.Path), 12);
+        (name.TextWrapping, name.TextAlignment, name.MaxHeight, name.Margin) = (TextWrapping.Wrap, TextAlignment.Center, 33, new Thickness(0, 4, 0, 0));
+        name.FontFamily = SystemFonts.IconFontFamily;
+        var cell = new Border
+        {
+            Child = new StackPanel { Children = { picture, name } }, Padding = new Thickness(3, 6, 3, 2), Margin = new Thickness(1),
+            CornerRadius = new CornerRadius(12), Background = Brushes.Transparent, BorderThickness = new Thickness(1), BorderBrush = Brushes.Transparent,
+            Opacity = missing ? 0.45 : 1, ToolTip = tip,
+        };
+        cell.MouseEnter += (_, _) => { cell.Background = Lit; cell.BorderBrush = LitRim; };
+        cell.MouseLeave += (_, _) => { cell.Background = Brushes.Transparent; cell.BorderBrush = Brushes.Transparent; };
+        return cell;
+    }
+
+    private static readonly Brush Lit = new SolidColorBrush(Color.FromArgb(0x38, 160, 190, 255));
+    private static readonly Brush LitRim = new SolidColorBrush(Color.FromArgb(0x70, 255, 255, 255));
 
     private FrameworkElement Tile(ItemRef item)
     {
         var missing = _manager.Missing.Contains(item.Path);
-        var image = new Image
-        {
-            Width = 32, Height = 32, Stretch = Stretch.Uniform,
-            Source = ShellIcons.Get(item, Style_.ShortcutArrows, missing),
-        };
-        var name = Label(PathText.DisplayName(item.Path), 12);
-        name.TextWrapping = TextWrapping.Wrap;
-        name.TextAlignment = TextAlignment.Center;
-        name.MaxHeight = 34;
-        name.FontFamily = SystemFonts.IconFontFamily;
-
-        var tile = new StackPanel { Background = Brushes.Transparent, Opacity = missing ? 0.4 : 1 };
-        tile.Children.Add(Decorate(image));
-        tile.Children.Add(name);
-        tile.ToolTip = missing ? L.F("Missing: {0}", item.Path) : item.Path;
+        var tile = Cell(item, missing, missing ? L.F("Missing: {0}", item.Path) : item.Path == ItemRef.RecycleBin ? Shell.NameOf(item.Path) : item.Path);
 
         Point? down = null;
         tile.MouseLeftButtonDown += (_, e) =>
@@ -227,14 +260,14 @@ internal partial class BoxWindow : Window
             _manager.ItemsChanged();
         }
 
-        if (_manager.Settings.MenuStyle == MenuStyle.Classic && !_manager.Missing.Contains(item.Path))
+        if (_manager.Settings.MenuStyle == MenuStyle.Classic && item.Path != ItemRef.RecycleBin && !_manager.Missing.Contains(item.Path))
         {
             Ui.Safe(() => ShellMenu.Show(this, item.Path, L.T("Remove from box"), Remove));
             return;
         }
         var menu = new ContextMenu { PlacementTarget = tile };
         AddEntry(menu.Items, L.T("Open"), () => Open(item));
-        AddEntry(menu.Items, L.T("Open file location"), () => System.Diagnostics.Process.Start("explorer.exe", $"/select,\"{item.Path}\""));
+        if (item.Path != ItemRef.RecycleBin) AddEntry(menu.Items, L.T("Open file location"), () => System.Diagnostics.Process.Start("explorer.exe", $"/select,\"{item.Path}\""));
         AddEntry(menu.Items, L.T("Remove from box"), Remove);
         menu.IsOpen = true;
     }

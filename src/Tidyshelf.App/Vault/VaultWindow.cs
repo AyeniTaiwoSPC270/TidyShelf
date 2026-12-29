@@ -9,7 +9,7 @@ using Store = Tidyshelf.Core.Vaults.Vault;
 namespace Tidyshelf.App.Vaults;
 
 /// <summary>The private box. It locks when idle, when Windows locks, when closed and on quit.</summary>
-internal sealed class VaultWindow : Window
+internal sealed class VaultWindow : GlassWindow
 {
     [StructLayout(LayoutKind.Sequential)] private struct LastInput { public int Size; public uint Time; }
     [DllImport("user32.dll")] private static extern bool GetLastInputInfo(ref LastInput info);
@@ -17,13 +17,10 @@ internal sealed class VaultWindow : Window
     private readonly Store _vault = new(Path.Combine(App.DataFolder, "private"));
     private readonly DispatcherTimer _idle = new() { Interval = TimeSpan.FromSeconds(15) };
 
-    public VaultWindow()
+    public VaultWindow() : base(L.T("Private box"))
     {
-        Ui.Themed(this);
-        Title = L.T("Private box");
         Width = 560;
-        Height = 480;
-        WindowStartupLocation = WindowStartupLocation.CenterScreen;
+        Height = 520;
 
         _idle.Tick += (_, _) =>
         {
@@ -48,9 +45,9 @@ internal sealed class VaultWindow : Window
 
     private void Render()
     {
-        if (!_vault.Exists) Content = Setup();
-        else if (!_vault.IsUnlocked) Content = Locked();
-        else Content = Unlocked();
+        var page = !_vault.Exists ? Setup() : !_vault.IsUnlocked ? Locked() : Unlocked();
+        page.Margin = new Thickness(20, 4, 20, 18);
+        Body = page;
     }
 
     private static string? NewPassword()
@@ -63,10 +60,10 @@ internal sealed class VaultWindow : Window
         return null;
     }
 
-    private UIElement Setup() => Ui.Stack(
+    private FrameworkElement Setup() => Ui.Card(
         Ui.Text(L.T("The private box keeps files encrypted and protected by a password.")),
         Ui.Text(L.T("If you lose both the password and the recovery key, the files are lost. Nobody can recover them.")),
-        Ui.Button(L.T("Create private box"), () =>
+        Ui.Primary(L.T("Create private box"), () =>
         {
             if (NewPassword() is not { } password) return;
             var recovery = Store.Create(Path.Combine(App.DataFolder, "private"), password);
@@ -77,26 +74,27 @@ internal sealed class VaultWindow : Window
 
     private void ShowRecovery(string recovery)
     {
-        var window = new Window { Title = L.T("Recovery key"), Owner = this, SizeToContent = SizeToContent.WidthAndHeight, WindowStartupLocation = WindowStartupLocation.CenterOwner };
-        var key = new TextBox { Text = recovery, IsReadOnly = true, FontSize = 18, Width = 340 };
-        var saved = new CheckBox { Content = L.T("I have written the recovery key down"), Margin = new Thickness(0, 8, 0, 8) };
-        var done = new Button { Content = L.T("Done"), IsEnabled = false, Width = 90 };
-        saved.Click += (_, _) => done.IsEnabled = saved.IsChecked == true;
-        done.Click += (_, _) => window.Close();
-        window.Content = Ui.Stack(Ui.Text(L.T("This key opens the private box if you forget the password. It is shown only now.")), key, saved, done);
+        var window = new GlassWindow(L.T("Recovery key")) { Owner = this, Width = 440, SizeToContent = SizeToContent.Height, WindowStartupLocation = WindowStartupLocation.CenterOwner };
+        var key = new TextBox { Text = recovery, IsReadOnly = true, FontSize = 18, Margin = new Thickness(0, 8, 0, 8) };
+        var done = Ui.Primary(L.T("Done"), window.Close);
+        done.IsEnabled = false;
+        var page = Ui.Stack(Ui.Text(L.T("This key opens the private box if you forget the password. It is shown only now.")), key,
+            Ui.Check(L.T("I have written the recovery key down"), false, v => done.IsEnabled = v), done);
+        page.Margin = new Thickness(22, 4, 22, 20);
+        window.Body = page;
         window.ShowDialog();
     }
 
-    private UIElement Locked()
+    private FrameworkElement Locked()
     {
         var password = new PasswordBox { Width = 280, HorizontalAlignment = HorizontalAlignment.Left };
-        var unlock = Ui.Button(L.T("Unlock"), () =>
+        var unlock = Ui.Primary(L.T("Unlock"), () =>
         {
             if (_vault.Unlock(password.Password)) Render();
             else Ui.Error(L.T("Wrong password."));
         });
         unlock.IsDefault = true;
-        return Ui.Stack(Ui.Text(L.T("Password")), password, unlock,
+        return Ui.Card(Ui.Text(L.T("Password")), password, unlock,
             Ui.Button(L.T("Use the recovery key"), () =>
             {
                 if (Ui.Prompt(L.T("Recovery key")) is not { } key) return;
@@ -106,9 +104,9 @@ internal sealed class VaultWindow : Window
             }));
     }
 
-    private UIElement Unlocked()
+    private FrameworkElement Unlocked()
     {
-        var list = new ListBox { Height = 280, DisplayMemberPath = nameof(VaultEntry.Name), ItemsSource = _vault.Entries };
+        var list = new ListBox { Height = 300, DisplayMemberPath = nameof(VaultEntry.Name), ItemsSource = _vault.Entries };
         VaultEntry? Selected() => list.SelectedItem as VaultEntry;
 
         bool Export(VaultEntry entry)

@@ -48,6 +48,7 @@ internal sealed class WidgetWindow : Window
         AllowsTransparency = true;
         Background = Brushes.Transparent;
         ResizeMode = ResizeMode.NoResize;
+        (FontFamily, FontSize) = (new FontFamily("Segoe UI Variable Text, Segoe UI"), 14);
         ShowActivated = false;
         ShowInTaskbar = false;
         Title = "Tidyshelf " + widget.Id;
@@ -69,30 +70,21 @@ internal sealed class WidgetWindow : Window
             manager.Changed();
         }
 
-        var title = new TextBlock { Text = widget.Name, Foreground = Brushes.White, FontWeight = FontWeights.SemiBold, Background = Brushes.Transparent, Padding = new Thickness(0, 0, 0, 4) };
-        title.MouseLeftButtonDown += (_, e) => { if (e.LeftButton == MouseButtonState.Pressed) { DragMove(); Remember(); } };
-        var close = new TextBlock { Text = "✕", Foreground = Brushes.White, HorizontalAlignment = HorizontalAlignment.Right, Cursor = Cursors.Hand, Background = Brushes.Transparent };
-        close.MouseLeftButtonUp += (_, _) => { state.Enabled = false; manager.Changed(); widget.Stop(); Close(); };
-        var header = new Grid();
-        header.Children.Add(title);
-        header.Children.Add(close);
-
-        var body = new DockPanel();
-        DockPanel.SetDock(header, Dock.Top);
-        body.Children.Add(header);
-        body.Children.Add(widget.View);
+        var close = Ui.IconButton(Icons.Close, L.F("Close {0}", widget.Name), () => { state.Enabled = false; manager.Changed(); widget.Stop(); Close(); }, 22, 9);
+        (close.HorizontalAlignment, close.VerticalAlignment, close.Margin, close.Opacity) = (HorizontalAlignment.Right, VerticalAlignment.Top, new Thickness(0, 5, 5, 0), 0);
+        // Buttons, text boxes and scroll bars handle their own clicks; anywhere else moves the widget.
+        MouseEnter += (_, _) => close.Opacity = 1;
+        MouseLeave += (_, _) => close.Opacity = 0;
+        close.GotKeyboardFocus += (_, _) => close.Opacity = 1;
+        MouseLeftButtonDown += (_, e) => { if (e.LeftButton == MouseButtonState.Pressed) { DragMove(); Remember(); } };
 
         var grip = new Thumb { Width = 14, Height = 14, Opacity = 0, Cursor = Cursors.SizeNWSE, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom };
         grip.DragDelta += (_, e) => { Width = Math.Max(140, Width + e.HorizontalChange); Height = Math.Max(60, Height + e.VerticalChange); };
         grip.DragCompleted += (_, _) => Remember();
 
         var root = new Grid();
-        // Widgets stay night glass whatever the boxes use: their text and controls are drawn for it.
-        root.Children.Add(new Border
-        {
-            Child = body, Padding = new Thickness(14), CornerRadius = new CornerRadius(GlassBrushes.Radius),
-            Background = GlassBrushes.Fill(Color.FromArgb(175, 16, 20, 58)), BorderBrush = GlassBrushes.Rim(Colors.White), BorderThickness = new Thickness(1.5),
-        });
+        root.Children.Add(Surface(widget.View, null));
+        root.Children.Add(close);
         root.Children.Add(grip);
         Content = root;
 
@@ -101,6 +93,17 @@ internal sealed class WidgetWindow : Window
         SizeChanged += (_, _) => GlassBrushes.Blur(this, manager.Settings.Style.Glass, GlassBrushes.Radius);
         Closed += (_, _) => widget.Stop();
     }
+
+    /// <summary>
+    /// The glass under a widget. It stays night glass whatever the boxes use, because the widgets'
+    /// text and controls are drawn for it. A size is given only for a preview.
+    /// </summary>
+    public static Border Surface(UIElement view, Size? size) => new()
+    {
+        Child = view, Padding = new Thickness(18, 16, 18, 14), CornerRadius = new CornerRadius(GlassBrushes.Radius),
+        Background = GlassBrushes.Fill(Color.FromArgb(175, 16, 20, 58)), BorderBrush = GlassBrushes.Rim(Colors.White), BorderThickness = new Thickness(1.5),
+        Width = size?.Width ?? double.NaN, Height = size?.Height ?? double.NaN,
+    };
 
     private static List<Rect> Taken(BoxManager manager, string key, string self) =>
     [

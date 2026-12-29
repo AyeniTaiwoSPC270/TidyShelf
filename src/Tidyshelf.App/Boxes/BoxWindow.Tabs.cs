@@ -15,18 +15,29 @@ internal partial class BoxWindow
         _title.Children.Clear();
         _title.Background = Brushes.Transparent;
 
-        var roll = new TextBlock
-        {
-            Text = _active.RolledUp ? "▼" : "▲", Foreground = Ink, Cursor = Cursors.Hand,
-            VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0, 0, 0), Background = Brushes.Transparent,
-        };
-        roll.MouseLeftButtonDown += (_, e) => { e.Handled = true; ToggleRoll(); };
-        DockPanel.SetDock(roll, Dock.Right);
-        _title.Children.Add(roll);
+        _tools.Clear();
+        Tool(Icons.Menu, L.T("Box menu"), HorizontalAlignment.Left, ShowBoxMenu);
+        Tool(_active.RolledUp ? Icons.Down : Icons.Up, _active.RolledUp ? L.T("Roll out") : L.T("Roll up"), HorizontalAlignment.Right, ToggleRoll);
 
-        var headers = new StackPanel { Orientation = Orientation.Horizontal };
+        var headers = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(26, 0, 26, 0) };
         foreach (var box in _boxes) headers.Children.Add(Header(box));
         _title.Children.Add(headers);
+    }
+
+    private void Tool(string icon, string name, HorizontalAlignment side, Action click)
+    {
+        var tool = new Border
+        {
+            Child = Icons.Get(icon, 15, Ink), Width = 26, Height = 26, Background = Brushes.Transparent, CornerRadius = new CornerRadius(13),
+            Cursor = Cursors.Hand, HorizontalAlignment = side, VerticalAlignment = VerticalAlignment.Center, ToolTip = name, Opacity = IsMouseOver ? 1 : 0,
+        };
+        System.Windows.Automation.AutomationProperties.SetName(tool, name);
+        tool.MouseEnter += (_, _) => tool.Background = Lit;
+        tool.MouseLeave += (_, _) => tool.Background = Brushes.Transparent;
+        tool.MouseLeftButtonDown += (_, e) => e.Handled = true;
+        tool.MouseLeftButtonUp += (_, e) => { e.Handled = true; click(); };
+        _tools.Add(tool);
+        _title.Children.Add(tool);
     }
 
     private FrameworkElement Header(Box box)
@@ -35,10 +46,12 @@ internal partial class BoxWindow
         if (_manager.Settings.ShowNewCount && box.NewCount > 0) text.Text = L.F("{0}  (+{1})", box.Title, box.NewCount);
         var header = new Border
         {
-            Child = text, Padding = new Thickness(8, 2, 8, 2), CornerRadius = new CornerRadius(12),
+            Child = text, Padding = new Thickness(10, 3, 10, 4), CornerRadius = new CornerRadius(12),
             Background = _boxes.Count > 1 && box == _active ? new SolidColorBrush(Color.FromArgb(60, 255, 255, 255)) : Brushes.Transparent,
         };
         text.VerticalAlignment = VerticalAlignment.Center;
+        text.FontWeight = _boxes.Count == 1 || box == _active ? FontWeights.SemiBold : FontWeights.Normal;
+        header.VerticalAlignment = VerticalAlignment.Center;
         if (_boxes.Count == 1) return header;
 
         Point? down = null;

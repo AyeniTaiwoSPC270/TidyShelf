@@ -6,6 +6,7 @@ public static class ItemTypes
 {
     public const string Applications = "Applications";
     public const string Folders = "Folders";
+    public const string Executables = "Executable files";
     public const string WebLinks = "Web links";
 
     public static IReadOnlyList<ItemType> BuiltIn { get; } =
@@ -17,7 +18,7 @@ public static class ItemTypes
         new("Videos", [".mp4", ".mkv", ".avi", ".mov", ".wmv", ".webm", ".m4v", ".flv"]),
         new("Music", [".mp3", ".wav", ".flac", ".aac", ".ogg", ".m4a", ".wma"]),
         new("Compressed files", [".zip", ".rar", ".7z", ".tar", ".gz", ".bz2", ".xz", ".iso"]),
-        new("Executable files", [".exe", ".msi", ".bat", ".cmd", ".ps1", ".com", ".scr"]),
+        new(Executables, [".exe", ".msi", ".bat", ".cmd", ".ps1", ".com", ".scr"]),
         new(WebLinks, [".url"]),
     ];
 }

@@ -70,6 +70,18 @@ internal static partial class NativeShell
     [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
     public static extern IntPtr SHGetFileInfo(string path, uint attributes, ref ShFileInfo info, int size, uint flags);
 
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    public struct ShStockIconInfo
+    {
+        public uint Size;
+        public IntPtr Icon;
+        public int SysIndex, IconIndex;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 260)] public string Path;
+    }
+
+    [DllImport("shell32.dll")]
+    public static extern int SHGetStockIconInfo(uint id, uint flags, ref ShStockIconInfo info);
+
     [DllImport("shell32.dll")]
     public static extern void SHGetSettings(out int flags, uint mask);
 

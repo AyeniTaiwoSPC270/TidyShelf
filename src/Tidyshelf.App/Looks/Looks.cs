@@ -15,6 +15,7 @@ internal sealed class WallpaperSetter : IWallpaperSetter
     /// <summary>Draws a theme's own gradient wallpaper to a file.</summary>
     public static string Render(Theme theme)
     {
+        if (theme.Picture is { } picture) return BuiltIn.PathOf(picture);
         var colours = theme.Wallpaper.Split(':');
         var screen = System.Windows.Forms.Screen.PrimaryScreen!.Bounds;
         var folder = Path.Combine(App.DataFolder, "wallpapers");

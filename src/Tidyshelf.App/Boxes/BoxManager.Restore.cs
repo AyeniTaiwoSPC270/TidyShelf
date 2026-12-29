@@ -14,6 +14,7 @@ public partial class BoxManager
         saved.Settings.StartWithWindows = State.Settings.StartWithWindows;
         State.Settings = saved.Settings;
         State.DesktopBox = saved.DesktopBox;
+        State.Tidied = saved.Tidied;
         State.Widgets = saved.Widgets;
         State.Notes = saved.Notes;
         State.ClockZones = saved.ClockZones;

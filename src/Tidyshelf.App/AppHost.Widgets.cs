@@ -48,21 +48,25 @@ internal partial class AppHost
         }
     }
 
-    /// <summary>Buttons for the quick tools bar. Later features add their own here.</summary>
-    private IEnumerable<(string, Action)> QuickTools()
-    {
-        yield return (L.T("Search"), ShowSearch);
-        yield return (L.T("New box"), () => Run("new-box"));
-        yield return (L.T("Folder portal"), Boxes.CreatePortal);
-        yield return (L.T("Screenshot"), () => TakeScreenshot(Screenshots.ShotKind.Region));
-        yield return (L.T("Notes"), () => SetWidget("notes", true));
-        yield return (L.T("Private box"), ShowPrivateBox);
-        yield return (L.T("Wallpaper"), ShowSettings);
-        yield return (L.T("Widgets"), ShowSettings);
-        foreach (var tool in MoreTools) yield return tool;
-    }
+    private IEnumerable<(string Icon, string Name, Action Run)> QuickTools() =>
+    [
+        (Icons.Search, L.T("Search"), ShowSearch),
+        (Icons.NewBox, L.T("New box"), () => Run("new-box")),
+        (Icons.NewFolder, L.T("Folder portal"), Boxes.CreatePortal),
+        (Icons.Crop, L.T("Screenshot"), () => TakeScreenshot(Screenshots.ShotKind.Region)),
+        (Icons.Note, L.T("Notes"), () => SetWidget("notes", true)),
+        (Icons.Lock, L.T("Private box"), ShowPrivateBox),
+        (Icons.Picture, L.T("Wallpapers"), () => ShowSettings(Icons.Picture)),
+        (Icons.Eye, L.T("Hide or show everything"), () => Boxes.SetQuickHidden(!Boxes.QuickHidden)),
+    ];
 
-    public List<(string, Action)> MoreTools { get; } = [];
+    /// <summary>A second set for the Widgets page, because a view can only be in one window.</summary>
+    public IEnumerable<Widget> PreviewWidgets() => CreateWidgets().Select(widget =>
+    {
+        if (widget.Id != "notes" || Boxes.State.Notes.Count > 0) return widget;
+        var sample = new AppState { Notes = [new StickyNote { Text = L.T("Write something to remember here.") }, new StickyNote { Color = "#CFE4FF" }] };
+        return new NotesWidget(sample, () => { });
+    });
 
     private IEnumerable<Widget> CreateWidgets()
     {
@@ -71,7 +75,7 @@ internal partial class AppHost
         yield return new ScheduleWidget(Boxes.State, Boxes.Changed);
         yield return new PomodoroWidget(Pomodoro);
         yield return new WeatherWidget(Boxes.State, Boxes.Changed);
-        yield return new AiBarWidget(ShowAi);
+        yield return new AiBarWidget((mode, text) => ShowAi(mode, text));
         yield return new QuickToolsWidget(QuickTools);
     }
 

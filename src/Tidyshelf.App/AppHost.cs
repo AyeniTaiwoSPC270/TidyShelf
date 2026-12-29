@@ -54,13 +54,9 @@ internal partial class AppHost
         if (loaded.Source == LoadSource.Fresh) Welcome();
     }
 
-    /// <summary>A first start would otherwise show nothing but a tray icon.</summary>
+    /// <summary>Home offers to tidy the desktop. This says where to find Tidyshelf once that window is closed.</summary>
     private void Welcome()
     {
-        var box = Boxes.CreateAtDefaultPlace();
-        box.Title = L.T("Drag files here");
-        Boxes.Changed();
-        Boxes.ShowPage();
         _tray.Notify(L.T("Tidyshelf is running. Right-click its tray icon for settings and more."));
     }
 
@@ -89,19 +85,7 @@ internal partial class AppHost
             _tray.Notify(L.F("These shortcuts are invalid or used by another program: {0}", string.Join(", ", failed)));
     }
 
-    private HomeWindow? _home;
-
-    public void ShowHome()
-    {
-        if (_home == null)
-        {
-            _home = new HomeWindow(this);
-            _home.Closed += (_, _) => _home = null;
-        }
-        _home.Show();
-        _home.WindowState = WindowState.Normal;
-        _home.Activate();
-    }
+    public void ShowHome() => ShowSettings(Icons.Home);
 
     public void Run(string command)
     {

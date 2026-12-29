@@ -45,6 +45,15 @@ internal static class GlassBrushes
         return new DrawingBrush(group);
     }
 
+    /// <summary>Turns a plain window into a borderless glass panel, for things that pop up and go away.</summary>
+    public static void Panel(Window window, UIElement content, Thickness padding)
+    {
+        (window.WindowStyle, window.ResizeMode, window.ShowInTaskbar, window.Topmost) = (WindowStyle.None, ResizeMode.NoResize, false, true);
+        (window.Foreground, window.FontFamily, window.FontSize) = (Brushes.White, new FontFamily("Segoe UI Variable Text, Segoe UI"), 14);
+        window.Content = new System.Windows.Controls.Border { Background = Backdrop(), Padding = padding, Child = content };
+        window.SourceInitialized += (_, _) => GlassWindow.Round(window);
+    }
+
     public static Brush Rim(Color accent) => new LinearGradientBrush(
     [
         new GradientStop(Color.FromArgb(200, accent.R, accent.G, accent.B), 0),

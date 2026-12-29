@@ -36,3 +36,13 @@ Choices made where `BUILD.md` was silent or could not be followed as written.
 - `Tidyshelf.App.exe --self-check` opens every screen on temporary data and writes `self-check.txt`.
   It finds screens that crash; it does not check looks or behaviour.
 - A widget switched on for the first time is placed where it covers no box or other widget.
+
+## The 0.3.0 redesign
+
+- **One window.** Home and Settings became one window with sections down the side.
+- **First start** no longer makes an empty box. Home offers "Tidy my desktop" instead.
+- **Tidy hides the real icons**, or every icon would show twice. Windows hides the Recycle Bin with
+  them, so a Recycle Bin entry goes in the Programs box. Quitting brings the real icons back.
+- **The Desktop box** (unboxed items, while icons are hidden) shows only when it has something in it.
+- **AI bar** opens the AI window with your text filled in. Nothing is sent until you press Send there.
+- **Five themes** use the new wallpapers; Graphite is still two colours drawn by the app.

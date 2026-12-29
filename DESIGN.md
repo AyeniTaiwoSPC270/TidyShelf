@@ -1,6 +1,6 @@
 # Tidyshelf design
 
-Status: **D Liquid Glass is chosen and applied** (A to C were turned down). Not yet seen on Windows.
+Status: **D Liquid Glass is chosen and applied** (A to C were turned down). Version 0.3.0 not yet seen on Windows.
 
 ## Where this comes from
 The app's current dark boxes, and Windows 11 conventions. No comparison websites: they were
@@ -41,6 +41,11 @@ The app cannot copy it exactly: Windows gives a window background blur, not ligh
 and per-window blur behaves differently between Windows versions. To be tried on a PC.
 
 ### What the app does
-Tint with a brighter top-left, a lit 1.5 px rim, corners of 22, Windows blur behind (window cut to
-the rounded shape), Fluent dark controls, Settings as one side list. Widgets are always Night.
-The moving highlight and light bending from the web preview are not in the app.
+- **Surface**: a tint with a brighter top-left, a lit rim, corners of 22, Windows blur behind boxes and
+  widgets. Windows paint a deep blue backdrop with pools of colour. Widgets are always Night.
+- **Main window**: an icon rail for sections, pills for the pages in a section, dark glass cards.
+  A name and one plain line on the left, its control on the right. On or off is always a switch.
+- **Choices you can see**: styles, titles, themes and widgets are picked from small live pictures.
+- **Boxes**: 48 px icons in 84 by 98 cells, centred title, tools shown only while pointed at.
+- **Icons**: our own line set, 24 px grid, 1.8 px round strokes (`Icons.cs`).
+- The moving highlight and light bending from the web preview are not in the app.

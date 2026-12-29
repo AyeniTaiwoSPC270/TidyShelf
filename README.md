@@ -15,9 +15,9 @@
 
 </div>
 
-> **Early version.** The logic has automated tests, but the app has **not yet been checked on a real
-> Windows PC**. The pictures here were taken running it under Wine on Linux, so icons and fonts look
-> different on Windows. [Help test it](CONTRIBUTING.md).
+> **Early version.** The logic has automated tests, but the app has only been **briefly tried on
+> one Windows 11 PC** (it installs, opens and shows a working box). The pictures here were taken running
+> it under Wine on Linux, so icons and fonts look different on Windows. [Help test it](CONTRIBUTING.md).
 
 ## What it is for
 A desktop fills up with files and shortcuts until nothing can be found. Tidyshelf groups them into
@@ -26,13 +26,15 @@ tidy glass boxes that sit on your desktop. Your files are never moved or deleted
 No ads. No account. No telemetry.
 
 ## Features
+- **Tidy my desktop**: one click sorts your icons into Programs, Folders and Files, and one click undoes it
 - **Boxes** you drag files into, rename, resize, roll up and join as tabs
 - **Pages** of boxes, and **folder portals** that show a folder live
 - **Sorting rules**, saved layouts and snapshots
 - **Quick hide**: double-click the desktop to clear it
 - **Search** for apps and files
-- **Widgets**: clock, calendar and reminders, notes, timer, weather
-- **Wallpapers**, themes, icon styles and taskbar looks
+- **Widgets**: clock, schedule and reminders, sticky notes, focus timer, weather, quick tools, AI bar
+- **Wallpapers**: 12 original ones, plus your own pictures and videos
+- Themes, icon styles and taskbar looks
 - **Liquid glass** look with Clear, Frost and Night finishes
 - **Private box** that encrypts files with a password
 - Optional AI helper and desktop pet, which use **your own** API key
@@ -48,12 +50,13 @@ The app is **not signed**, so Windows may say "Windows protected your PC".
 Choose *More info* > *Run anyway* only if you got the file from a source you trust.
 
 ## How to use it
-<img src="docs/images/main-window.png" alt="The Tidyshelf main window" width="460">
+<img src="docs/images/main-window.png" alt="The Tidyshelf main window" width="720">
 
-1. Open **Tidyshelf**. You get the main window and your first box.
-2. **Drag files** from your desktop into the box.
-3. Press **New box** for another. Right-click a box to rename, delete or tab it.
-4. Drag a box by its title to move it. The arrow rolls it up.
+1. Open **Tidyshelf**. The main window opens.
+2. Press **Tidy**. Your icons are sorted into Programs, Folders and Files. While Tidyshelf runs, new ones are
+   sorted too and the originals are hidden behind the boxes. No file is moved. **Undo tidy** puts it all back.
+3. Or press **New box** and **drag files** in yourself. Right-click a box to rename, delete or tab it.
+4. Drag a box by its title to move it. Point at it to see its menu and the arrow that rolls it up.
 5. Close the main window when you are done. Tidyshelf keeps running by the clock.
 
 | Shortcut | Does |
@@ -64,9 +67,11 @@ Choose *More info* > *Run anyway* only if you got the file from a source you tru
 | `Ctrl` + `Alt` + `Right` | Next page |
 | `Ctrl` + `Alt` + `Space` | Search |
 
-Everything else is in **Settings**:
+Everything else is in the same window, down the left side:
 
-<img src="docs/images/settings.png" alt="The settings window" width="720">
+<img src="docs/images/wallpapers.png" alt="The wallpaper gallery" width="720">
+
+<img src="docs/images/widgets.png" alt="The widgets page, with a live preview of each widget" width="720">
 
 ## Uninstall
 Windows Settings > Apps > Tidyshelf > Uninstall. Your boxes, notes and private box stay in

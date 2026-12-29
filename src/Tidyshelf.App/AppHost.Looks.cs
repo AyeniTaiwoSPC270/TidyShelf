@@ -37,7 +37,9 @@ internal partial class AppHost
 
     private Ai.AiWindow? _ai;
 
-    public void ShowAi() => Ui.Safe(() =>
+    public void ShowAi() => ShowAi(null, null);
+
+    public void ShowAi(Core.Ai.AiMode? mode, string? text) => Ui.Safe(() =>
     {
         if (_ai == null)
         {
@@ -45,6 +47,7 @@ internal partial class AppHost
             _ai.Closed += (_, _) => _ai = null;
             _ai.Show();
         }
+        _ai.Prepare(mode, text);
         _ai.Activate();
     });
 

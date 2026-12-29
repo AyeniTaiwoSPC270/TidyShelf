@@ -13,20 +13,37 @@ internal static class Shell
 {
     public static ImageSource? Icon(ItemRef item, bool shortcutArrow)
     {
+        if (item.Path == ItemRef.RecycleBin) return Stock(31);
         const uint icon = 0x100, linkOverlay = 0x8000, useAttributes = 0x10;
         var exists = File.Exists(item.Path) || Directory.Exists(item.Path);
         var flags = icon | (shortcutArrow && item.Kind is ItemKind.Shortcut or ItemKind.Link ? linkOverlay : 0) | (exists ? 0 : useAttributes);
         var info = new NativeShell.ShFileInfo();
         NativeShell.SHGetFileInfo(item.Path, item.Kind == ItemKind.Folder ? 0x10u : 0x80u, ref info, Marshal.SizeOf<NativeShell.ShFileInfo>(), flags);
-        if (info.Icon == IntPtr.Zero) return null;
+        return Take(info.Icon);
+    }
+
+    private static ImageSource? Stock(uint id)
+    {
+        var info = new NativeShell.ShStockIconInfo { Size = (uint)Marshal.SizeOf<NativeShell.ShStockIconInfo>() };
+        return NativeShell.SHGetStockIconInfo(id, 0x100, ref info) == 0 ? Take(info.Icon) : null;
+    }
+
+    private static ImageSource? Take(IntPtr icon)
+    {
+        if (icon == IntPtr.Zero) return null;
         try
         {
-            var image = Imaging.CreateBitmapSourceFromHIcon(info.Icon, Int32Rect.Empty, BitmapSizeOptions.FromEmptyOptions());
+            var image = Imaging.CreateBitmapSourceFromHIcon(icon, Int32Rect.Empty, BitmapSizeOptions.FromEmptyOptions());
             image.Freeze();
             return image;
         }
-        finally { NativeShell.DestroyIcon(info.Icon); }
+        finally { NativeShell.DestroyIcon(icon); }
     }
+
+    /// <summary>The Recycle Bin is not a file, so it has a name of its own.</summary>
+    public static string NameOf(string path) => path == ItemRef.RecycleBin ? L.T("Recycle Bin") : PathText.DisplayName(path);
+
+    public static bool Exists(string path) => path == ItemRef.RecycleBin || File.Exists(path) || Directory.Exists(path);
 
     public static void Open(string path) => Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
 

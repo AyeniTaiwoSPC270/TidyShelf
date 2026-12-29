@@ -47,7 +47,7 @@ internal partial class BoxWindow
         }
         if (!ItemRef.PathComparer.Equals(portal.Current, portal.Root))
         {
-            var up = new TextBlock { Text = "⬆ " + L.T("Back"), Foreground = Ink, Cursor = Cursors.Hand, Margin = new Thickness(6) };
+            var up = new TextBlock { Text = "‹ " + L.T("Back"), Foreground = Ink, FontSize = 14, Cursor = Cursors.Hand, Margin = new Thickness(12), Background = System.Windows.Media.Brushes.Transparent };
             up.MouseLeftButtonUp += (_, _) => { portal.Up(); Watch(); RenderItems(); };
             _items.Children.Add(up);
         }
@@ -56,15 +56,7 @@ internal partial class BoxWindow
 
     private FrameworkElement PortalTile(ItemRef entry)
     {
-        var image = new Image { Width = 32, Height = 32, Source = ShellIcons.Get(entry, Style_.ShortcutArrows, false) };
-        var name = Label(PathText.DisplayName(entry.Path), 12);
-        name.TextWrapping = TextWrapping.Wrap;
-        name.TextAlignment = TextAlignment.Center;
-        name.MaxHeight = 34;
-        var tile = new StackPanel { Background = System.Windows.Media.Brushes.Transparent };
-        tile.Children.Add(Decorate(image));
-        tile.Children.Add(name);
-        tile.ToolTip = Preview(entry);
+        var tile = Cell(entry, false, Preview(entry));
 
         void Activate()
         {

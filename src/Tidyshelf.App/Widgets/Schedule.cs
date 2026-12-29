@@ -1,36 +1,64 @@
+using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Threading;
+using System.Windows.Controls.Primitives;
+using System.Windows.Media;
 using Tidyshelf.Core.Model;
 using Tidyshelf.Core.Widgets;
 
 namespace Tidyshelf.App.Widgets;
 
+/// <summary>A week at a time, with the reminders of the chosen day and a list of things to do.</summary>
 internal sealed class ScheduleWidget(AppState state, Action changed) : Widget("schedule", L.T("Schedule"))
 {
-    public override Size DefaultSize => new(320, 520);
+    public override Size DefaultSize => new(330, 400);
 
     public override void Start() => Render(DateTime.Today);
+
+    private static bool Happens(Event e, DateTime day) => Recurrence.Next(e, day.AddTicks(-1))?.Date == day;
 
     private void Render(DateTime day)
     {
         var panel = new StackPanel();
-        var calendar = new Calendar { SelectedDate = day, DisplayDate = day };
-        calendar.SelectedDatesChanged += (_, _) => { if (calendar.SelectedDate is { } d) Dispatcher.CurrentDispatcher.BeginInvoke(() => Render(d)); };
-        panel.Children.Add(calendar);
+        var month = Ui.Button(day.ToString("Y"), () => Render(DateTime.Today));
+        month.SetResourceReference(FrameworkElement.StyleProperty, "BareButton");
+        (month.FontWeight, month.FontSize, month.ToolTip, month.Margin, month.HorizontalAlignment) = (FontWeights.SemiBold, 15, L.T("Back to today"), new Thickness(0), HorizontalAlignment.Center);
+        var before = Ui.IconButton(Icons.Left, L.T("Week before"), () => Render(day.AddDays(-7)), 28, 14, bare: true);
+        var after = Ui.IconButton(Icons.Right, L.T("Week after"), () => Render(day.AddDays(7)), 28, 14, bare: true);
+        DockPanel.SetDock(before, Dock.Left);
+        DockPanel.SetDock(after, Dock.Right);
+        panel.Children.Add(new DockPanel { Children = { before, after, month } });
 
-        foreach (var e in state.Events.OrderBy(e => e.Start.TimeOfDay))
+        var format = CultureInfo.CurrentCulture.DateTimeFormat;
+        var first = day.AddDays(-(((int)day.DayOfWeek - (int)format.FirstDayOfWeek + 7) % 7));
+        var week = new UniformGrid { Columns = 7, Margin = new Thickness(0, 6, 0, 8) };
+        for (var i = 0; i < 7; i++)
         {
-            var next = Recurrence.Next(e, day.AddTicks(-1));
-            if (next?.Date != day) continue;
-            panel.Children.Add(Ui.Row(Ui.Text($"{next:t}  {e.Title}"), Ui.Button("✕", () => { state.Events.Remove(e); changed(); Render(day); })));
+            var date = first.AddDays(i);
+            var busy = state.Events.Any(e => Happens(e, date));
+            var cell = Ui.Button("", () => Render(date));
+            cell.SetResourceReference(FrameworkElement.StyleProperty, date == day ? "PrimaryButton" : "BareButton");
+            cell.Content = Ui.Stack(
+                new TextBlock { Text = format.GetShortestDayName(date.DayOfWeek), FontSize = 11, Opacity = 0.8, HorizontalAlignment = HorizontalAlignment.Center },
+                new TextBlock { Text = date.Day.ToString(), FontWeight = date == DateTime.Today ? FontWeights.Bold : FontWeights.Normal, HorizontalAlignment = HorizontalAlignment.Center },
+                new System.Windows.Shapes.Ellipse { Width = 5, Height = 5, Fill = busy ? Brushes.White : Brushes.Transparent, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 2, 0, 0) });
+            (cell.Padding, cell.Margin, cell.HorizontalAlignment) = (new Thickness(0, 5, 0, 5), new Thickness(1), HorizontalAlignment.Stretch);
+            System.Windows.Automation.AutomationProperties.SetName(cell, date.ToString("D"));
+            week.Children.Add(cell);
         }
+        panel.Children.Add(week);
 
-        var title = new TextBox { Width = 150 };
-        var time = new TextBox { Width = 50, Text = "09:00" };
-        var repeat = new ComboBox { ItemsSource = new[] { L.T("Once"), L.T("Daily"), L.T("Weekly"), L.T("Monthly") }, SelectedIndex = 0 };
-        panel.Children.Add(Ui.Row(title, time));
-        panel.Children.Add(Ui.Row(repeat, Ui.Button(L.T("Add reminder"), () =>
+        var today = state.Events.Where(e => Happens(e, day)).OrderBy(e => e.Start.TimeOfDay).ToList();
+        foreach (var e in today)
+            panel.Children.Add(Line(new TextBlock { Text = $"{e.Start:t}  {e.Title}", TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center },
+                L.F("Remove {0}", e.Title), () => { state.Events.Remove(e); changed(); Render(day); }));
+        if (today.Count == 0) panel.Children.Add(Ui.Hint(L.T("No reminders on this day.")));
+
+        var title = new TextBox { Width = 130, ToolTip = L.T("What to remind you of") };
+        var time = new TextBox { Width = 58, Text = "09:00", ToolTip = L.T("Time") };
+        var repeat = new ComboBox { Width = 92, ItemsSource = new[] { L.T("Once"), L.T("Daily"), L.T("Weekly"), L.T("Monthly") }, SelectedIndex = 0, ToolTip = L.T("Repeat") };
+        foreach (var box in new Control[] { title, time, repeat }) System.Windows.Automation.AutomationProperties.SetName(box, (string)box.ToolTip);
+        panel.Children.Add(Ui.Wrap(title, time, repeat, Ui.Button(L.T("Add reminder"), () =>
         {
             if (title.Text.Trim().Length == 0 || !TimeSpan.TryParse(time.Text, out var at) || at < TimeSpan.Zero || at.TotalDays >= 1)
             {
@@ -42,46 +70,30 @@ internal sealed class ScheduleWidget(AppState state, Action changed) : Widget("s
             Render(day);
         })));
 
-        panel.Children.Add(Ui.Heading(L.T("To do")));
+        var heading = Ui.Heading(L.T("To do"));
+        heading.Margin = new Thickness(0, 10, 0, 2);
+        panel.Children.Add(heading);
         foreach (var todo in state.Todos.ToList())
-        {
-            var check = Ui.Check(todo.Text, todo.Done, v => { todo.Done = v; changed(); });
-            check.Foreground = System.Windows.Media.Brushes.White;
-            panel.Children.Add(Ui.Row(check,
-                Ui.Button("✕", () => { state.Todos.Remove(todo); changed(); Render(day); })));
-        }
-        var text = new TextBox { Width = 170 };
-        panel.Children.Add(Ui.Row(text, Ui.Button(L.T("Add"), () =>
+            panel.Children.Add(Line(Ui.Check(todo.Text, todo.Done, v => { todo.Done = v; changed(); }),
+                L.F("Remove {0}", todo.Text), () => { state.Todos.Remove(todo); changed(); Render(day); }));
+        var text = new TextBox { Width = 200, ToolTip = L.T("Something to do") };
+        System.Windows.Automation.AutomationProperties.SetName(text, L.T("Something to do"));
+        void AddTodo()
         {
             if (text.Text.Trim().Length == 0) return;
             state.Todos.Add(new Todo { Text = text.Text.Trim() });
             changed();
             Render(day);
-        })));
-        View.Content = new ScrollViewer { Content = panel, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Foreground = System.Windows.Media.Brushes.White };
+        }
+        text.KeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Enter) AddTodo(); };
+        panel.Children.Add(Ui.Row(text, Ui.IconButton(Icons.Plus, L.T("Add"), AddTodo, 32, 14)));
+        View.Content = new ScrollViewer { Content = panel, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Foreground = Brushes.White };
     }
-}
 
-internal sealed class PomodoroWidget(PomodoroTimer timer) : Widget("pomodoro", L.T("Pomodoro"))
-{
-    private DispatcherTimer? _refresh;
-
-    public override Size DefaultSize => new(240, 150);
-
-    public override void Start()
+    private static DockPanel Line(UIElement content, string removeName, Action remove)
     {
-        var phase = new TextBlock();
-        var left = new TextBlock { FontSize = 32 };
-        View.Content = new StackPanel
-        {
-            Children = { phase, left, Ui.Row(Ui.Button(L.T("Start"), timer.Start), Ui.Button(L.T("Pause"), timer.Pause), Ui.Button(L.T("Reset"), timer.Reset)) },
-        };
-        _refresh = Every(TimeSpan.FromMilliseconds(250), () =>
-        {
-            phase.Text = timer.Phase == PomodoroPhase.Focus ? L.T("Focus") : L.T("Break");
-            left.Text = timer.Remaining.ToString(@"mm\:ss");
-        });
+        var cross = Ui.IconButton(Icons.Close, removeName, remove, 24, 10, bare: true);
+        DockPanel.SetDock(cross, Dock.Right);
+        return new DockPanel { Children = { cross, content } };
     }
-
-    public override void Stop() => _refresh?.Stop();
 }

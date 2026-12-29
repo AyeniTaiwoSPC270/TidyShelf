@@ -16,6 +16,9 @@ public class AppState
     /// <summary>Position and options of the automatic "Desktop" box. Its items are not saved meaningfully.</summary>
     public Box? DesktopBox { get; set; }
 
+    /// <summary>What "Tidy my desktop" added, so it can be undone, even after a restart.</summary>
+    public Desktop.TidyUndo? Tidied { get; set; }
+
     public Dictionary<string, WidgetState> Widgets { get; set; } = [];
     public List<StickyNote> Notes { get; set; } = [];
 

@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media.Imaging;
+using System.Windows.Media;
 using Microsoft.Win32;
 using Tidyshelf.App.Wallpapers;
 using Tidyshelf.Core.Wallpapers;
@@ -10,6 +10,7 @@ namespace Tidyshelf.App.SettingsUi;
 
 internal partial class SettingsWindow
 {
+    private const string WallpaperFiles = "|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.mp4;*.wmv;*.m4v;*.mov";
     private string _wallpaperSearch = "";
     private string? _wallpaperCategory;
     private WallpaperSort _wallpaperSort;
@@ -18,8 +19,9 @@ internal partial class SettingsWindow
     private UIElement WallpaperTab()
     {
         var state = _host.Boxes.State;
-        var category = new TextBox { Width = 140, Text = L.T("Mine") };
-        var list = new StackPanel();
+        var builtIn = BuiltIn.Entries();
+        var all = builtIn.Concat(state.Wallpapers).ToList();
+        var gallery = new WrapPanel();
         IReadOnlyList<string> monitors = [];
         string? unavailable = null;
         try { monitors = DesktopWallpaper.Monitors(); }
@@ -27,84 +29,104 @@ internal partial class SettingsWindow
 
         void Fill()
         {
-            list.Children.Clear();
-            foreach (var entry in WallpaperLibrary.Find(state.Wallpapers, _wallpaperSearch, _wallpaperCategory, _wallpaperSort).Take(100))
-            {
-                var picture = new Image { Width = 120, Height = 68, Stretch = System.Windows.Media.Stretch.UniformToFill };
-                if (!entry.IsLive && File.Exists(entry.Path)) picture.Source = Small(entry.Path);
-                var text = Ui.Text($"{entry.Name}\n{entry.Category}{(entry.IsLive ? " · " + L.T("live") : "")}");
-                text.Width = 220;
-                list.Children.Add(Ui.Row(picture, text,
-                    Ui.Button(L.T("Apply"), () => _host.ApplyWallpaper(entry, _wallpaperMonitor >= 0 && _wallpaperMonitor < monitors.Count ? monitors[_wallpaperMonitor] : null)),
-                    Ui.Button(L.T("Remove"), () => { state.Wallpapers.Remove(entry); _host.Boxes.Changed(); Fill(); })));
-            }
+            gallery.Children.Clear();
+            foreach (var entry in WallpaperLibrary.Find(all, _wallpaperSearch, _wallpaperCategory, _wallpaperSort).Take(100))
+                gallery.Children.Add(WallpaperCard(entry, !builtIn.Contains(entry), monitors));
+            if (gallery.Children.Count == 0) gallery.Children.Add(Ui.Text(L.T("Nothing here. Add pictures or videos of your own.")));
         }
 
         void Add(string path)
         {
-            WallpaperLibrary.Add(state.Wallpapers, path, category.Text.Trim(), DateTime.UtcNow);
+            WallpaperLibrary.Add(state.Wallpapers, path, L.T("Mine"), DateTime.UtcNow);
             _host.Boxes.Changed();
             Reload();
         }
 
-        var search = new TextBox { Width = 220, Text = _wallpaperSearch };
+        var search = new TextBox { Width = 200, Text = _wallpaperSearch, ToolTip = L.T("Search") };
+        System.Windows.Automation.AutomationProperties.SetName(search, L.T("Search wallpapers"));
         search.TextChanged += (_, _) => { _wallpaperSearch = search.Text; Fill(); };
-        var categories = new List<(string, string?)> { (L.T("All categories"), null) };
-        categories.AddRange(state.Wallpapers.Select(e => e.Category).Distinct().Order().Select(c => (c, (string?)c)));
+
+        var categories = new WrapPanel();
+        foreach (var (name, value) in all.Select(e => (e.Category, (string?)e.Category)).Distinct().Prepend((L.T("All"), null)))
+        {
+            var pill = new RadioButton { GroupName = "wallpapers", Content = name, IsChecked = value == _wallpaperCategory };
+            pill.SetResourceReference(StyleProperty, "TabItemPill");
+            pill.Checked += (_, _) => { _wallpaperCategory = value; Fill(); };
+            categories.Children.Add(pill);
+        }
+        var top = new DockPanel { Margin = new Thickness(0, 0, 0, 14) };
+        var find = Ui.Row(Icons.Get(Icons.Search, 18), search);
+        find.Margin = new Thickness(0);
+        DockPanel.SetDock(find, Dock.Right);
+        top.Children.Add(find);
+        top.Children.Add(categories);
+
         var targets = new List<(string, int)> { (L.T("All monitors"), -1) };
         targets.AddRange(monitors.Select((_, i) => (L.F("Monitor {0}", i + 1), i)));
 
-        var focusX = 0.5;
-        var focusY = 0.5;
-        var loop = true;
-
-        var panel = Ui.Stack(
-            Ui.Text(unavailable ?? ""),
-            Ui.Heading(L.T("My wallpapers")),
-            Ui.Row(Ui.Text(L.T("Category for new ones")), category),
-            Ui.Row(
-                Ui.Button(L.T("Add files"), () =>
+        Fill();
+        var panel = Ui.Stack(top, gallery, Ui.Section(L.T("Your own"),
+            Ui.Wrap(
+                Ui.Primary(L.T("Add files"), () =>
                 {
-                    var dialog = new OpenFileDialog { Multiselect = true, Filter = L.T("Pictures and videos") + "|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.mp4;*.wmv;*.m4v;*.mov" };
-                    if (dialog.ShowDialog() == true) foreach (var file in dialog.FileNames) Add(file);
+                    var dialog = new OpenFileDialog { Multiselect = true, Filter = L.T("Pictures and videos") + WallpaperFiles };
+                    if (dialog.ShowDialog(this) == true) foreach (var file in dialog.FileNames) Add(file);
                 }),
-                Ui.Button(L.T("Add folder"), () => { var dialog = new OpenFolderDialog(); if (dialog.ShowDialog() == true) Add(dialog.FolderName); }),
-                Ui.Button(L.T("Restore previous wallpaper"), _host.RestoreWallpaper),
-                Ui.Button(L.T("Stop live wallpaper"), _host.StopLiveWallpaper)),
-            Ui.Row(Ui.Text(L.T("Search")), search),
-            Ui.Choice(L.T("Category"), categories, _wallpaperCategory, v => { _wallpaperCategory = v; Fill(); }),
+                Ui.Button(L.T("Add folder"), () => { var dialog = new OpenFolderDialog(); if (dialog.ShowDialog(this) == true) Add(dialog.FolderName); }),
+                Ui.Button(L.T("Restore previous wallpaper"), _host.RestoreWallpaper)),
             Ui.Choice(L.T("Sort by"), [(L.T("Name"), WallpaperSort.Name), (L.T("Newest"), WallpaperSort.Newest)], _wallpaperSort, v => { _wallpaperSort = v; Fill(); }),
             Ui.Choice(L.T("Apply pictures to"), targets, _wallpaperMonitor, v => _wallpaperMonitor = v),
-            list,
-            Ui.Heading(L.T("Create your own")),
-            Ui.Text(L.T("Pick a picture, video or GIF and which part of it to keep in view.")),
-            Ui.Slider(L.T("Left to right"), focusX, 0, 1, v => focusX = v),
-            Ui.Slider(L.T("Top to bottom"), focusY, 0, 1, v => focusY = v),
-            Ui.Check(L.T("Loop videos"), loop, v => loop = v),
-            Ui.Button(L.T("Choose file and create"), () =>
-            {
-                var dialog = new OpenFileDialog { Filter = L.T("Pictures and videos") + "|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.mp4;*.wmv;*.m4v;*.mov" };
-                if (dialog.ShowDialog() != true) return;
-                _host.CreateWallpaper(dialog.FileName, focusX, focusY, loop);
-                Reload();
-            }),
-            Ui.Text(L.T("Live wallpapers play on the main monitor and pause for full-screen apps, the lock screen and battery saver.")));
-        Fill();
+            Ui.Hint(L.T("Live wallpapers play on the main monitor and pause for full-screen apps, the lock screen and battery saver."))));
+        if (unavailable != null) panel.Children.Add(Ui.Hint(unavailable));
         return panel;
     }
 
-    private static BitmapImage? Small(string path)
+    private FrameworkElement WallpaperCard(WallpaperEntry entry, bool mine, IReadOnlyList<string> monitors)
     {
-        try
+        var picture = new Border { Width = 262, Height = 148, CornerRadius = new CornerRadius(14), Background = GlassBrushes.Backdrop() };
+        if (!entry.IsLive)
+            // Large pictures are read away from the interface thread.
+            _ = Task.Run(() => BuiltIn.Small(entry.Path)).ContinueWith(t =>
+            {
+                if (t.Result is { } small) picture.Background = new ImageBrush(small) { Stretch = Stretch.UniformToFill };
+            }, TaskScheduler.FromCurrentSynchronizationContext());
+        else picture.Child = Icons.Get(Icons.Play, 34);
+
+        var name = new TextBlock { Text = entry.Name, TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center };
+        var apply = Ui.Button(L.T("Use"), () =>
+            _host.ApplyWallpaper(entry, _wallpaperMonitor >= 0 && _wallpaperMonitor < monitors.Count ? monitors[_wallpaperMonitor] : null));
+        System.Windows.Automation.AutomationProperties.SetName(apply, L.F("Use {0}", entry.Name));
+        var tools = new StackPanel { Orientation = Orientation.Horizontal };
+        if (mine) tools.Children.Add(Ui.IconButton(Icons.Trash, L.F("Remove {0} from this list", entry.Name), () =>
         {
-            var bitmap = new BitmapImage();
-            bitmap.BeginInit();
-            bitmap.CacheOption = BitmapCacheOption.OnLoad;
-            bitmap.DecodePixelWidth = 240;
-            bitmap.UriSource = new Uri(path);
-            bitmap.EndInit();
-            return bitmap;
-        }
-        catch (Exception e) when (e is IOException or NotSupportedException or UnauthorizedAccessException) { return null; }
+            _host.Boxes.State.Wallpapers.Remove(entry);
+            _host.Boxes.Changed();
+            Reload();
+        }, bare: true));
+        tools.Children.Add(apply);
+        var line = new DockPanel { Margin = new Thickness(4, 4, 0, 0) };
+        DockPanel.SetDock(tools, Dock.Right);
+        line.Children.Add(tools);
+        line.Children.Add(name);
+        var card = Ui.Stack(picture, line);
+        (card.Width, card.Margin) = (262, new Thickness(0, 0, 14, 14));
+        return card;
+    }
+
+    private UIElement WallpaperMaker()
+    {
+        var (x, y, loop) = (0.5, 0.5, true);
+        return Ui.Section(L.T("Make a wallpaper from a picture, video or GIF"),
+            Ui.Text(L.T("Choose which part to keep when the picture does not fit your screen.")),
+            Ui.Slider(L.T("Left to right"), x, 0, 1, v => x = v),
+            Ui.Slider(L.T("Top to bottom"), y, 0, 1, v => y = v),
+            Ui.Switch(L.T("Loop videos"), loop, v => loop = v),
+            Ui.Primary(L.T("Choose file and create"), () =>
+            {
+                var dialog = new OpenFileDialog { Filter = L.T("Pictures and videos") + WallpaperFiles };
+                if (dialog.ShowDialog(this) != true) return;
+                _host.CreateWallpaper(dialog.FileName, x, y, loop);
+                Show(Icons.Picture);
+            }));
     }
 }

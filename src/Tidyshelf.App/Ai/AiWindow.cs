@@ -7,7 +7,7 @@ using Tidyshelf.Core.Model;
 namespace Tidyshelf.App.Ai;
 
 /// <summary>Chat and writing tools. Text leaves the PC only when Send is pressed.</summary>
-internal sealed class AiWindow : Window
+internal sealed class AiWindow : GlassWindow
 {
     public static readonly HttpClient Http = new() { Timeout = TimeSpan.FromMinutes(2) };
 
@@ -15,30 +15,49 @@ internal sealed class AiWindow : Window
         new OpenAiClient(Http, new AiConfig(settings.AiBaseUrl, settings.AiModel), () => KeyStore.Read("ai"));
 
     private readonly Settings _settings;
-    private readonly TextBox _output = new() { IsReadOnly = true, TextWrapping = TextWrapping.Wrap, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Height = 300 };
-    private readonly TextBox _input = new() { AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, Height = 100, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
+    private readonly TextBox _output = new() { IsReadOnly = true, TextWrapping = TextWrapping.Wrap, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Padding = new Thickness(6) };
+    private readonly TextBox _input = new() { AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, Height = 92, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Margin = new Thickness(0, 12, 0, 0) };
+    private readonly Dictionary<AiMode, RadioButton> _modes = [];
     private readonly List<Message> _chat = [];
     private CancellationTokenSource? _sending;
     private AiMode _mode;
 
-    public AiWindow(Settings settings, Action changed)
+    public AiWindow(Settings settings, Action changed) : base(L.T("AI tools"), resizable: true)
     {
-        Ui.Themed(this);
         _settings = settings;
-        Title = L.T("AI tools");
-        Width = 560;
-        SizeToContent = SizeToContent.Height;
-        WindowStartupLocation = WindowStartupLocation.CenterScreen;
+        (Width, Height, MinWidth, MinHeight) = (620, 620, 460, 440);
 
-        var send = Ui.Button(L.T("Send"), () => _ = Send());
-        Content = Ui.Stack(
-            Ui.Choice(L.T("Tool"), [(L.T("Chat"), AiMode.Chat), (L.T("Translate"), AiMode.Translate), (L.T("Writing help"), AiMode.Write), (L.T("Summarise"), AiMode.Summarise)],
-                _mode, v => _mode = v),
-            Ui.Field(L.T("Translate into"), settings.TranslateTo, v => { settings.TranslateTo = v; changed(); }),
-            _output, _input,
-            Ui.Row(send, Ui.Button(L.T("Stop"), () => _sending?.Cancel()), Ui.Button(L.T("Clear"), () => { _chat.Clear(); _output.Clear(); })),
-            Ui.Text(L.F("Pressing Send sends your text to {0}.", settings.AiBaseUrl)));
+        var language = Ui.Field(L.T("Translate into"), settings.TranslateTo, v => { settings.TranslateTo = v; changed(); });
+        var tabs = new WrapPanel { Margin = new Thickness(0, 0, 0, 8) };
+        foreach (var (name, mode) in new[] { (L.T("Chat"), AiMode.Chat), (L.T("Translate"), AiMode.Translate), (L.T("Writing help"), AiMode.Write), (L.T("Summarise"), AiMode.Summarise) })
+        {
+            var tab = new RadioButton { GroupName = "ai", Content = name };
+            tab.SetResourceReference(StyleProperty, "TabItemPill");
+            tab.Checked += (_, _) => { _mode = mode; language.Visibility = mode == AiMode.Translate ? Visibility.Visible : Visibility.Collapsed; };
+            _modes[mode] = tab;
+            tabs.Children.Add(tab);
+        }
+        _modes[AiMode.Chat].IsChecked = true;
+        System.Windows.Automation.AutomationProperties.SetName(_output, L.T("Answers"));
+        System.Windows.Automation.AutomationProperties.SetName(_input, L.T("Your text"));
+
+        var top = Ui.Stack(tabs, language);
+        var bottom = Ui.Stack(_input,
+            Ui.Wrap(Ui.Primary(L.T("Send"), () => _ = Send()), Ui.Button(L.T("Stop"), () => _sending?.Cancel()), Ui.Button(L.T("Clear"), () => { _chat.Clear(); _output.Clear(); })),
+            Ui.Hint(L.F("Pressing Send sends your text to {0}.", settings.AiBaseUrl)));
+        DockPanel.SetDock(top, Dock.Top);
+        DockPanel.SetDock(bottom, Dock.Bottom);
+        Body = new DockPanel { Margin = new Thickness(20, 4, 20, 14), Children = { top, bottom, _output } };
         Closed += (_, _) => _sending?.Cancel();
+    }
+
+    /// <summary>Fills in what was chosen elsewhere. It is not sent until Send is pressed.</summary>
+    public void Prepare(AiMode? mode, string? text)
+    {
+        if (mode is { } m) _modes[m].IsChecked = true;
+        if (!string.IsNullOrEmpty(text)) _input.Text = text;
+        _input.Focus();
+        _input.CaretIndex = _input.Text.Length;
     }
 
     private async Task Send()

@@ -26,7 +26,7 @@ internal partial class AppHost
     public void ShowSearch()
     {
         if (_search != null) { _search.Activate(); return; }
-        var desktop = Boxes.State.Layout.Boxes.SelectMany(b => b.Items).Select(i => i.Path);
+        var desktop = Boxes.State.Layout.Boxes.SelectMany(b => b.Items).Select(i => i.Path).Where(p => p != Core.Model.ItemRef.RecycleBin);
         _search = new Search.SearchBar(() => desktop, Boxes.Settings.SearchFolders);
         _search.Closed += (_, _) => _search = null;
         _search.Show();

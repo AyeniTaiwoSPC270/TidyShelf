@@ -8,7 +8,10 @@ internal partial class AppHost
 {
     private SettingsWindow? _settings;
 
-    public void ShowSettings()
+    public void ShowSettings() => ShowSettings(Icons.Box);
+
+    /// <param name="section">The icon of the section to open.</param>
+    public void ShowSettings(string section)
     {
         if (_settings == null)
         {
@@ -16,6 +19,8 @@ internal partial class AppHost
             _settings.Closed += (_, _) => _settings = null;
             _settings.Show();
         }
+        if (_settings.WindowState == System.Windows.WindowState.Minimized) _settings.WindowState = System.Windows.WindowState.Normal;
+        _settings.Show(section);
         _settings.Activate();
     }
 }

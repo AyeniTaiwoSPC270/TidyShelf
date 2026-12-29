@@ -1,18 +1,20 @@
 # PC checks
 
-**Nothing here has been performed.** The app was built and tested on Linux, where its Windows
-screens cannot run. Tick a box only after you have seen it work on your PC.
+**Almost nothing here has been performed.** The app was built and tested on Linux, where its Windows
+screens cannot run. Version 0.2.0 was tried once on a Windows 11 PC: it installed, opened, showed its
+tray icon, and a box appeared and worked. Version 0.3.0 changed every screen and has not been tried on
+Windows. Tick a box only after you have seen it work on your PC.
 
-Settings are reached from the tray icon (right-click > Settings).
+Everything is in the main window: open Tidyshelf, or double-click the tray icon.
 
 ## Getting back to normal
 | If this is wrong | Do this |
 |---|---|
 | Desktop icons stay hidden | `Tidyshelf.App.exe --restore-icons` |
 | Taskbar stays restyled | `Tidyshelf.App.exe --restore-taskbar`, or restart Explorer |
-| Cursors | Settings > Themes and icons > Restore my cursors, or Windows Settings > Mouse > Additional mouse settings > Pointers > Scheme: "Windows Default" |
-| Wallpaper | Settings > Wallpapers > Restore previous wallpaper |
-| Start with Windows | tray menu, or delete `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` value `Tidyshelf` |
+| Cursors | Style > Mouse > Restore my cursors, or Windows Settings > Mouse > Additional mouse settings > Pointers > Scheme: "Windows Default" |
+| Wallpaper | Wallpapers > Gallery > Restore previous wallpaper |
+| Start with Windows | the switch on Home, or delete `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` value `Tidyshelf` |
 | Desktop right-click entry | `reg delete HKCU\Software\Classes\Directory\Background\shell\Tidyshelf /f` |
 
 Before testing cursors you can also save a copy of them yourself:
@@ -44,7 +46,7 @@ Quit Tidyshelf, then run `Tidyshelf.App.exe --desktop-test`.
 - [ ] Task 11: tray menu; hold Alt+` and toggle Alt+T; a taken shortcut gives a notice
 - [ ] Task 11: double-click empty desktop hides and shows; excluded boxes stay
 - [ ] Task 11: drawing on empty desktop offers "Create box here"
-- [ ] Task 11: desktop right-click "New Tidyshelf box" (turn it on in Quick actions)
+- [ ] Task 11: desktop right-click "New Tidyshelf box" (turn it on in Boxes > Shortcuts)
 - [ ] Task 11: Start with Windows works after signing in again
 - [ ] Task 11: restart Explorer: boxes return and icon hiding is applied again
 - [ ] Task 12: every appearance option changes the boxes at once
@@ -83,7 +85,7 @@ Quit Tidyshelf, then run `Tidyshelf.App.exe --desktop-test`.
 ## Task 33: release
 - [ ] Every box above has been checked
 - [ ] Idle for 10 minutes: CPU near 0% and memory noted in Task Manager (not measured in this build)
-- [ ] GitHub Actions workflow is green (it has never run: there is no GitHub repository yet)
+- [x] GitHub Actions workflow is green
 - [ ] Publish the release only after you decide to
 
 ## What was tried without Windows
@@ -100,7 +102,7 @@ On your PC, you can first run `Tidyshelf.App.exe --self-check` and send back `se
 
 - [ ] Boxes and widgets show the wallpaper blurred through them.
 - [ ] No square blurred corners around the rounded boxes, also at 125% or 150% display scale.
-- [ ] Dragging and resizing a box stays smooth. If it lags, turn off "Glass effect" in Settings > Appearance.
+- [ ] Dragging and resizing a box stays smooth. If it lags, turn off "Glass blur" in Boxes > Appearance.
 - [ ] Clear, Frost and Night are each readable on your wallpaper.
 - [ ] Menus, Settings and dialogs are dark and readable; arrows in drop-down lists show properly.
 
@@ -111,3 +113,16 @@ A layout saved by an earlier build keeps its old colours: press a finish button 
 - [ ] `Tidyshelf-Setup.exe` installs, and the logo shows on the shortcuts, tray and Apps list.
 - [ ] The main window opens from the shortcut and from the tray.
 - [ ] Uninstalling while the app runs closes it, restores desktop icons and taskbar, and keeps your data.
+
+## New in 0.3.0 (tried only under Wine)
+
+- [ ] Home > Tidy: three boxes appear, every desktop icon is in one of them, and the real icons are hidden
+- [ ] The Recycle Bin in Programs shows its icon and opens
+- [ ] Undo tidy: the boxes go, the real icons come back, and no file was moved
+- [ ] After Tidy, Quit brings the real icons back; opening Tidyshelf again brings the boxes back
+- [ ] A new file saved to the desktop lands in Files by itself
+- [ ] Icons in boxes are sharp, and pictures show a small preview
+- [ ] The main window has round corners on Windows 11, snaps, resizes, and fits the screen when maximised
+- [ ] Wallpapers: "Use" changes the wallpaper, and "Restore previous wallpaper" brings yours back
+- [ ] The X on a widget appears when you point at it; dragging an empty part moves it
+- [ ] Menus from the tray icon are dark and readable
