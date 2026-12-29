@@ -1,0 +1,52 @@
+using Tidyshelf.Core.Wallpapers;
+
+namespace Tidyshelf.Core.Tests;
+
+public sealed class WallpaperTests : IDisposable
+{
+    private readonly TempFolder _temp = new();
+    private readonly List<WallpaperEntry> _library = [];
+
+    public void Dispose() => _temp.Dispose();
+
+    [Fact]
+    public void Adding_a_folder_takes_pictures_and_videos_once()
+    {
+        _temp.File("b.jpg");
+        _temp.File("a.MP4");
+        _temp.File("notes.txt");
+        Assert.Equal(2, WallpaperLibrary.Add(_library, _temp.Path, "Nature", DateTime.UtcNow));
+        Assert.Equal(0, WallpaperLibrary.Add(_library, _temp.Path, "Nature", DateTime.UtcNow));
+        Assert.True(Assert.Single(_library, e => e.Path.EndsWith("a.MP4")).IsLive);
+    }
+
+    [Fact]
+    public void Search_filters_by_name_and_category_and_sorts()
+    {
+        _library.Add(new() { Path = @"C:\w\beach.jpg", Category = "Sea", Added = new DateTime(2026, 1, 1) });
+        _library.Add(new() { Path = @"C:\w\alps.jpg", Category = "Hills", Added = new DateTime(2026, 2, 1) });
+        Assert.Equal(["alps", "beach"], WallpaperLibrary.Find(_library, "", null, WallpaperSort.Name).Select(e => e.Name));
+        Assert.Equal(["alps", "beach"], WallpaperLibrary.Find(_library, "", null, WallpaperSort.Newest).Select(e => e.Name));
+        Assert.Equal("beach", Assert.Single(WallpaperLibrary.Find(_library, "EAC", null, WallpaperSort.Name)).Name);
+        Assert.Equal("alps", Assert.Single(WallpaperLibrary.Find(_library, "", "Hills", WallpaperSort.Name)).Name);
+    }
+
+    [Theory]
+    [InlineData(false, false, false, true)]
+    [InlineData(true, false, false, false)]
+    [InlineData(false, true, false, false)]
+    [InlineData(false, false, true, false)]
+    public void Playback_pauses_on_fullscreen_lock_and_battery_saver(bool saver, bool fullscreen, bool locked, bool plays) =>
+        Assert.Equal(plays, PlaybackPolicy.ShouldPlay(new PowerState(OnBattery: saver, BatterySaver: saver), fullscreen, locked));
+
+    [Fact]
+    public void Crop_keeps_the_screen_shape_and_stays_inside_the_picture()
+    {
+        var centred = Cropping.For(4000, 2000, 1920, 1080, 0.5, 0.5);
+        Assert.Equal(2000d * 16 / 9, centred.W, 6);
+        Assert.Equal(2000d, centred.H, 6);
+        Assert.Equal((4000 - centred.W) / 2, centred.X, 6);
+        var tall = Cropping.For(1000, 2000, 1920, 1080, 0.5, 1);
+        Assert.Equal((0d, 1000d, 2000 - tall.H), (tall.X, tall.W, tall.Y));
+    }
+}
