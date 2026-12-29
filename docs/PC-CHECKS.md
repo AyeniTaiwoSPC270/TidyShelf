@@ -1,18 +1,87 @@
 # PC checks
 
-Nothing here has been performed. The build was made on Linux, where the Windows screens
-cannot run. Tick a box only after you have seen it work on your PC.
+**Nothing here has been performed.** The app was built and tested on Linux, where its Windows
+screens cannot run. Tick a box only after you have seen it work on your PC.
+
+Settings are reached from the tray icon (right-click > Settings).
+
+## Getting back to normal
+| If this is wrong | Do this |
+|---|---|
+| Desktop icons stay hidden | `Tidyshelf.App.exe --restore-icons` |
+| Taskbar stays restyled | `Tidyshelf.App.exe --restore-taskbar`, or restart Explorer |
+| Cursors | Settings > Themes and icons > Restore my cursors, or Windows Settings > Mouse > Additional mouse settings > Pointers > Scheme: "Windows Default" |
+| Wallpaper | Settings > Wallpapers > Restore previous wallpaper |
+| Start with Windows | tray menu, or delete `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` value `Tidyshelf` |
+| Desktop right-click entry | `reg delete HKCU\Software\Classes\Directory\Background\shell\Tidyshelf /f` |
+
+Before testing cursors you can also save a copy of them yourself:
+`reg export "HKCU\Control Panel\Cursors" cursors-backup.reg`
+
+Test file features (portals, private box) only on files you made for the test, in a temporary folder.
 
 ## Task 2: boxes on the desktop (gate: do this first)
-Run `Tidyshelf.App.exe --desktop-test`.
+Quit Tidyshelf, then run `Tidyshelf.App.exe --desktop-test`.
 - [ ] The test box stays visible after Win+D
 - [ ] Other windows cover it
-- [ ] A file dragged from the desktop onto it is listed (the file is not moved)
+- [ ] A file dragged from the desktop onto it is listed, and the file is not moved
 - [ ] It returns after restarting Explorer (Task Manager > Windows Explorer > Restart)
 - [ ] "Hide or show desktop icons" hides the icons and brings them back
 - [ ] "Quit test" leaves the desktop icons visible
 
-If any of these fails, stop and report it: the box windows depend on them.
+**If any of these fails, stop and report it:** boxes and widgets are all built on this.
 
-**Restore command** if icons ever stay hidden: right-click the desktop > View > "Show desktop
-icons" twice, or restart Explorer.
+## Stage 1: boxes
+- [ ] Task 9: create, rename, move, resize, roll up and out (one and all), delete a box
+- [ ] Task 9: drag desktop files in; the originals stay on the desktop
+- [ ] Task 9: open by single and double click, and "follow Windows"
+- [ ] Task 9: both right-click menu styles; submenus such as "Send to" work in Classic
+- [ ] Task 9: delete a boxed test file: it shows greyed and can be removed from the box
+- [ ] Task 9: change resolution or unplug a monitor: every box and widget stays reachable
+- [ ] Task 9: moving snaps to other boxes; holding Shift does not
+- [ ] Task 10: drop a title on a title to make tabs; switch by click and hover; drag a tab out
+- [ ] Task 10: add, rename, delete pages; Ctrl+Alt+Right changes page
+- [ ] Task 11: tray menu; hold Alt+` and toggle Alt+T; a taken shortcut gives a notice
+- [ ] Task 11: double-click empty desktop hides and shows; excluded boxes stay
+- [ ] Task 11: drawing on empty desktop offers "Create box here"
+- [ ] Task 11: desktop right-click "New Tidyshelf box" (turn it on in Quick actions)
+- [ ] Task 11: Start with Windows works after signing in again
+- [ ] Task 11: restart Explorer: boxes return and icon hiding is applied again
+- [ ] Task 12: every appearance option changes the boxes at once
+- [ ] Task 13: rules sort new and existing icons; custom type; new-icon notice and count
+- [ ] Task 13: remember positions per resolution, reset, avoid icons, size to whole icons
+- [ ] Task 13: with "Hide desktop icons while running", unboxed items are in the Desktop box; icons return on Quit and after ending the process and starting again
+- [ ] Task 14: create, preview, restore, rename, delete snapshots; automatic ones appear
+- [ ] Task 14: damage `state.json` on a copy of your data: the backup loads and you are told
+
+## Stage 2: search, tools, widgets
+- [ ] Task 15: Ctrl+Alt+Space, arrows, Enter, Esc; chosen folders are searched
+- [ ] Task 16: folder portal: browse, preview, drag in and out (copy and move), delete goes to the Recycle Bin after confirming
+- [ ] Task 17: region, window, full screen and scrolling screenshots, on scaled and second monitors
+- [ ] Task 18: clock with extra time zones; sticky note text is there after restarting
+- [ ] Task 19: calendar, to-dos, a reminder a minute ahead, a reminder missed during sleep fires once, Pomodoro
+- [ ] Task 20: weather for your city, and with the network off; quick tools buttons
+- [ ] Task 20: read Open-Meteo's current terms (the page could not be opened during the build)
+
+## Stage 3: look and feel
+- [ ] Task 21: add files and a folder, search, categories, sort, apply per monitor, restore
+- [ ] Task 22: video and GIF play behind the icons; pause for full screen, lock, battery saver
+- [ ] Task 22: note your Windows version and whether the live layer works; check CPU use
+- [ ] Task 22: "Create your own" keeps the chosen part and loops
+- [ ] Task 23: each theme applies; Undo theme brings back colours and wallpaper
+- [ ] Task 24: icon styles in boxes; both cursor sets apply and restore
+- [ ] Task 25: taskbar styles, or a clear "not supported" reason (expected on Windows 11 22H2 and later); restored on Quit and after ending the process
+- [ ] Task 26: Start launcher styles, pinning, search; power buttons ask first
+
+## Stage 4: privacy, AI, extras
+- [ ] Task 28: create the private box, note the recovery key, add a test file, save a copy, move it out; wrong password refused; locks on Win+L, after 5 idle minutes and on Quit
+- [ ] Task 29: with your key: chat, translate, write, summarise; wrong key and offline give clear messages
+- [ ] Task 30: pet idles, walks, sleeps, reacts; actions ask first; "from photo" is hidden until an image service is set
+- [ ] Task 31: undo last sort; portable mode; export then import; suggest boxes
+- [ ] Task 32: screens show English text everywhere
+
+## Task 33: release
+- [ ] Every box above has been checked
+- [ ] Idle for 10 minutes: CPU near 0% and memory noted in Task Manager (not measured in this build)
+- [ ] GitHub Actions workflow is green (it has never run: there is no GitHub repository yet)
+- [ ] Publish the release only after you decide to

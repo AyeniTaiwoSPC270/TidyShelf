@@ -10,3 +10,21 @@ Choices made where `BUILD.md` was silent or could not be followed as written.
 - **Licence holder.** "Tidyshelf contributors"; change it to your name if you prefer.
 - **Task 2 gate.** The gate needs a real Windows desktop, so it is *unverified*, not passed
   and not failed. Later tasks were built on top of it. Run the Task 2 checks first.
+- **Screens built in code.** Apart from the Task 2 test window, windows are C# rather than the
+  XAML files named in the plan.
+- **Namespaces.** Layout maths is `Tidyshelf.Core.Geometry` (a `Layout` class already exists).
+- **Excluding icons from quick hide.** Real desktop icons can only be hidden all together, so
+  exclusion works per box: put the icon in an excluded box.
+- **Desktop right-click entry** is off until you turn it on, because it writes to the registry.
+- **Themes** change box colours and wallpaper only, not Windows' own light or dark setting.
+- **Icon styles** apply to icons in boxes; desktop icons are not rewritten.
+- **Cursor sets** replace the arrow, hand and text cursors only.
+- **Glass effect and taskbar styles** use an undocumented Windows call. Taskbar styles are
+  disabled on Windows 11 22H2 and later.
+- **Live wallpaper** plays on the main monitor only.
+- **Screenshots** are copied to the clipboard and saved to Pictures\Tidyshelf.
+- **Snapshot preview** is a drawing of box positions, not a screen capture.
+- **Layout export** leaves out options other than box style, plus notes, reminders and keys.
+- **Text files.** Interface text is wrapped in `L.T`; the English wording is the key. The
+  diagnostic `--desktop-test` window is left in plain English.
+- **Version tag** `v0.1.0` was put on the Task 14 commit, locally. Nothing has been pushed.
