@@ -1,5 +1,8 @@
 # Changes
 
+## 0.7.1
+- Fixed an error box ("Could not find a part of the path") on the very first start.
+
 ## 0.7.0
 The first public release.
 

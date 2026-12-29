@@ -1,6 +1,8 @@
 Tidyshelf puts your messy desktop into tidy glass boxes. Free, open source, no ads, no account, no telemetry.
 
-This is the **first public release**, and an early one. Please [report what goes wrong](https://github.com/AyeniTaiwoSPC270/TidyShelf/issues).
+**New in 0.7.1:** no more error box the very first time you open it.
+
+This is an early release. Please [report what goes wrong](https://github.com/AyeniTaiwoSPC270/TidyShelf/issues).
 
 ## What you get
 - **Boxes** that sort your desktop icons in one click. Your files are never moved.
