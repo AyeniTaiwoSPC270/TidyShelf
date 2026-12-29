@@ -49,6 +49,7 @@ internal partial class AppHost
         };
         SystemEvents.DisplaySettingsChanged += OnDisplayChanged;
         RegisterHotkeys();
+        StartSnapshots();
         StartFeatures();
     }
 

@@ -277,8 +277,8 @@ Every task's test cycle is: write the test, run `dotnet test` and see it fail, i
 
 ### Task 14: Settings: snapshots, and release (PC check)
 **Files:** Create `SnapshotTab.xaml`, `App/Snapshots/Thumbnail.cs`.
-- [ ] Create, restore, rename, delete, preview thumbnail; auto snapshot on settings or desktop change.
-- [ ] README with install and uninstall steps and the unsigned-app warning; tag `v0.1.0`; workflow attaches the zip to a GitHub release. Commit `feat: snapshot tab and release`.
+- [x] Create, restore, rename, delete, preview thumbnail; auto snapshot on settings or desktop change.
+- [x] README with install and uninstall steps and the unsigned-app warning; tag `v0.1.0`; workflow attaches the zip to a GitHub release. Commit `feat: snapshot tab and release`.
 
 ---
 

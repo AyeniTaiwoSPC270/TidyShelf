@@ -1,0 +1,23 @@
+using Tidyshelf.Core.Model;
+
+namespace Tidyshelf.App.Boxes;
+
+public partial class BoxManager
+{
+    /// <summary>Takes over a restored layout, rules and options.</summary>
+    public void Replace(AppState saved)
+    {
+        State.Layout = saved.Layout;
+        State.Rules = saved.Rules;
+        State.CustomTypes = saved.CustomTypes;
+        State.Settings = saved.Settings;
+        State.DesktopBox = saved.DesktopBox;
+        OnReplaced(saved);
+        SaveNow();
+        ApplyIconVisibility();
+        ItemsChanged();
+        ShowPage();
+    }
+
+    partial void OnReplaced(AppState saved);
+}
