@@ -1,0 +1,16 @@
+<Window x:Class="Tidyshelf.App.Boxes.TestWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Tidyshelf desktop test" Width="360" Height="260" Left="120" Top="120"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="NoResize">
+    <Border Background="#C0202830" CornerRadius="8" Padding="12" MouseLeftButtonDown="OnDrag">
+        <StackPanel>
+            <TextBlock Foreground="White" FontSize="16" Text="Desktop test box"/>
+            <TextBlock Foreground="White" TextWrapping="Wrap" Margin="0,8"
+                       Text="Try: Win+D, cover me with a window, drag a desktop file here, restart Explorer."/>
+            <Button Content="Hide or show desktop icons" Click="OnToggleIcons" Margin="0,4"/>
+            <Button Content="Quit test (icons come back)" Click="OnQuit" Margin="0,4"/>
+            <TextBlock x:Name="Status" Foreground="White" TextWrapping="Wrap" Margin="0,8"/>
+        </StackPanel>
+    </Border>
+</Window>
