@@ -158,6 +158,7 @@ internal partial class BoxWindow : Window
     private void RenderItems()
     {
         _items.Children.Clear();
+        if (_active.PortalPath != null) { RenderPortal(); return; }
         foreach (var item in _active.Items) _items.Children.Add(Tile(item));
     }
 
@@ -263,6 +264,7 @@ internal partial class BoxWindow : Window
             menu.Items.Add(new Separator());
         }
         AddEntry(menu.Items, L.T("New box"), () => _manager.CreateAtDefaultPlace());
+        AddEntry(menu.Items, L.T("New folder portal"), _manager.CreatePortal);
         AddEntry(menu.Items, L.T("Roll up all"), () => _manager.SetAllRolledUp(true));
         AddEntry(menu.Items, L.T("Roll out all"), () => _manager.SetAllRolledUp(false));
         menu.IsOpen = true;
@@ -280,6 +282,7 @@ internal partial class BoxWindow : Window
 
     private void OnDragOver(object sender, DragEventArgs e)
     {
+        if (_active.PortalPath != null) { OnPortalDrag(e); return; }
         var accepts = e.Data.GetDataPresent(ItemFormat) || e.Data.GetDataPresent(DataFormats.FileDrop);
         // Never answer "Move": the source would then delete the original file.
         e.Effects = !accepts || _active == _manager.DesktopBox ? DragDropEffects.None
@@ -289,6 +292,7 @@ internal partial class BoxWindow : Window
 
     private void OnDrop(object sender, DragEventArgs e)
     {
+        if (_active.PortalPath != null) { OnPortalDrop(e); return; }
         OnDragOver(sender, e);
         if (e.Effects == DragDropEffects.None) return;
         var paths = e.Data.GetData(ItemFormat) is string one ? [one] : e.Data.GetData(DataFormats.FileDrop) as string[] ?? [];

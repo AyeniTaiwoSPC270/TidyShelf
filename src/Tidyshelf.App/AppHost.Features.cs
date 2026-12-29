@@ -8,6 +8,7 @@ internal partial class AppHost
     partial void AddFeatureMenu(Forms.ToolStripItemCollection items)
     {
         TrayIcon.Add(items, L.T("Search"), ShowSearch);
+        TrayIcon.Add(items, L.T("New folder portal"), Boxes.CreatePortal);
         TrayIcon.Add(items, L.T("Settings"), ShowSettings);
     }
 

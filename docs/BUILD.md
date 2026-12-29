@@ -293,8 +293,8 @@ Same method as Stage 1. Logic goes in `Tidyshelf.Core` with tests; screens in `T
 
 ### Task 16: Folder portals
 - **Produces:** `PortalModel(string root)` with `Entries`, `Enter(path)`, `Up()`, never above `root`.
-- [ ] Tests: `Cannot_go_above_root`, `Folders_sort_first`, `Removed_root_reports_unavailable`.
-- [ ] A box type showing a live folder: preview, drag in and out using Windows' own copy/move behaviour, delete to Recycle Bin only, after confirmation. PC check.
+- [x] Tests: `Cannot_go_above_root`, `Folders_sort_first`, `Removed_root_reports_unavailable`.
+- [x] A box type showing a live folder: preview, drag in and out using Windows' own copy/move behaviour, delete to Recycle Bin only, after confirmation. PC check.
 
 ### Task 17: Screenshots
 - **Produces:** `int Stitcher.FindOverlap(Frame previous, Frame next)` returning overlapping rows.

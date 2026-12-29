@@ -85,6 +85,17 @@ public partial class BoxManager
         return Create(L.T("New box"), Placement.Avoid(wanted, _windows.Select(w => w.Bounds).ToList(), screen));
     }
 
+    public void CreatePortal()
+    {
+        var dialog = new Microsoft.Win32.OpenFolderDialog();
+        if (dialog.ShowDialog() != true) return;
+        var box = CreateAtDefaultPlace();
+        box.PortalPath = dialog.FolderName;
+        box.Title = Path.GetFileName(Path.TrimEndingDirectorySeparator(dialog.FolderName)) is { Length: > 0 } name ? name : dialog.FolderName;
+        Changed();
+        ShowPage();
+    }
+
     public void Delete(Box box)
     {
         foreach (var page in State.Layout.Pages) page.Boxes.Remove(box);

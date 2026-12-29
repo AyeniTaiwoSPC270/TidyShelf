@@ -9,6 +9,9 @@ public class Box
     public bool ExcludeFromQuickHide { get; set; }
     public bool ExcludeFromQuickAccess { get; set; }
     public Guid? TabGroup { get; set; }
+
+    /// <summary>When set, the box shows this folder live instead of its own item list.</summary>
+    public string? PortalPath { get; set; }
     public int NewCount { get; set; }
     public Dictionary<string, Rect> BoundsByResolution { get; set; } = [];
 }
