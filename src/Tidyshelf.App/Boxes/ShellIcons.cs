@@ -25,8 +25,8 @@ internal static class ShellIcons
     {
         RenderOptions.SetBitmapScalingMode(target, BitmapScalingMode.HighQuality);
         if (missing) { target.Source = Get(item, false, true); return; }
-        var special = item.Path == ItemRef.RecycleBin;
-        var key = (item.Path.ToLowerInvariant(), special ? default : File.GetLastWriteTimeUtc(item.Path));
+        // Apps and the Recycle Bin have an address, not a file name, and Windows refuses to look up its date.
+        var key = (item.Path.ToLowerInvariant(), item.Path != ItemRef.RecycleBin && Shell.Exists(item.Path) ? File.GetLastWriteTimeUtc(item.Path) : default);
         if (Large.TryGetValue(key, out var ready) && ready != null) { target.Source = ready; return; }
         // An entry of the apps folder is not a file, so it only has the large picture.
         if (!item.Path.StartsWith(Core.Desktop.AppEntry.Folder, StringComparison.OrdinalIgnoreCase)) target.Source = Get(item, false, false);

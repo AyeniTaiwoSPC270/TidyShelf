@@ -80,16 +80,13 @@ internal sealed class WidgetWindow : Window
         close.GotKeyboardFocus += (_, _) => close.Opacity = 1;
         MouseLeftButtonDown += (_, e) => { if (e.LeftButton == MouseButtonState.Pressed) { DragMove(); Remember(); } };
 
-        var grip = new Thumb { Width = 14, Height = 14, Opacity = 0, Cursor = Cursors.SizeNWSE, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(room) };
-        grip.DragDelta += (_, e) => { Width = Math.Max(140 + 2 * room, Width + e.HorizontalChange); Height = Math.Max(60 + 2 * room, Height + e.VerticalChange); };
-        grip.DragCompleted += (_, _) => Remember();
-
         var root = new Grid();
         var glass = Surface(widget.View, null);
         glass.Margin = new Thickness(room);
         root.Children.Add(glass);
+        ResizeFrame.Add(root, new Size(140, 60), () => new Rect(Left + room, Top + room, Width - 2 * room, Height - 2 * room), () => false,
+            r => (Left, Top, Width, Height) = (r.X - room, r.Y - room, r.W + 2 * room, r.H + 2 * room), Remember);
         root.Children.Add(close);
-        root.Children.Add(grip);
         Content = root;
 
         LiquidPane.LetShadowThrough(this);

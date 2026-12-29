@@ -75,7 +75,9 @@ internal partial class SettingsWindow
         var playing = _host.Playing;
         var liveCard = Ui.Card(Ui.Line(playing == null ? L.T("Live wallpaper") : L.F("Playing: {0}", playing.Name), playing == null ? addLive
                 : Ui.Row(addLive, Ui.Button(L.T("Stop"), () => { _host.StopLiveWallpaper(); Reload(); })),
-            L.T("Choose a video or GIF and it plays behind your icons, without sound.")));
+            L.T("Choose a video or GIF and it plays behind your icons, without sound.")),
+            Ui.Switch(L.T("Pause while Windows saves battery"), _host.Boxes.Settings.PauseToSaveBattery, on => { _host.Boxes.Settings.PauseToSaveBattery = on; _host.Boxes.Changed(); },
+                L.T("A moving wallpaper uses some battery.")));
 
         void AddLive(string path)
         {
@@ -96,7 +98,7 @@ internal partial class SettingsWindow
                 Ui.Button(L.T("Restore previous wallpaper"), _host.RestoreWallpaper)),
             Ui.Choice(L.T("Sort by"), [(L.T("Name"), WallpaperSort.Name), (L.T("Newest"), WallpaperSort.Newest)], _wallpaperSort, v => { _wallpaperSort = v; Fill(); }),
             Ui.Choice(L.T("Apply pictures to"), targets, _wallpaperMonitor, v => _wallpaperMonitor = v),
-            Ui.Hint(L.T("Live wallpapers play on the main monitor and pause for full-screen apps, the lock screen and battery saver."))));
+            Ui.Hint(L.T("Live wallpapers play on the main monitor and pause for full-screen apps and the lock screen."))));
         (panel.AllowDrop, panel.Background) = (true, Brushes.Transparent);
         panel.Drop += (_, e) =>
         {

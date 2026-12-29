@@ -47,7 +47,7 @@ internal partial class AppHost
         if (Boxes.State.LiveWallpaper is not { } entry || !File.Exists(entry.Path)) return;
         Ui.Safe(() =>
         {
-            _live = LiveWallpaper.Start(entry, reason =>
+            _live = LiveWallpaper.Start(entry, () => Boxes.Settings.PauseToSaveBattery, reason =>
             {
                 // A video that cannot play would leave a black screen over the normal wallpaper.
                 StopLiveWallpaper();

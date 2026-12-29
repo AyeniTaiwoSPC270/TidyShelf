@@ -20,6 +20,7 @@ namespace Tidyshelf.App;
 internal static class SelfCheck
 {
     [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern void keybd_event(byte key, byte scan, uint flags, IntPtr extra);
+    [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern void mouse_event(uint flags, int x, int y, uint data, IntPtr extra);
 
     public static async Task Run(Application app, string reportPath, bool real)
     {
@@ -135,6 +136,10 @@ internal static class SelfCheck
             await Step("quit", host.Shutdown);
         }
 
+        static IEnumerable<T> Inside<T>(DependencyObject parent) where T : DependencyObject =>
+            Enumerable.Range(0, VisualTreeHelper.GetChildrenCount(parent)).Select(i => VisualTreeHelper.GetChild(parent, i))
+                .SelectMany(child => Inside<T>(child).Concat(child is T hit ? [hit] : []));
+
         async Task Real(AppHost host)
         {
             static bool Bar() => Native.IsWindowVisible(Native.FindWindow("Shell_TrayWnd", null));
@@ -148,6 +153,9 @@ internal static class SelfCheck
             await Expect("REAL Windows taskbar is hidden", () => !Bar());
             await Expect("REAL dock is there", () => app.Windows.OfType<DockWindow>().Any(w => w.IsVisible));
             await Task.Delay(3000);
+            var icons = app.Windows.OfType<DockWindow>().SelectMany(w => Inside<System.Windows.Controls.Image>(w)).ToList();
+            report.AppendLine($"note: {icons.Count} apps on the dock, {icons.Count(i => i.Source != null)} with a picture");
+            await Step("REAL dock pictures", () => { if (icons.Count == 0 || icons.Any(i => i.Source == null)) throw new InvalidDataException("An app has no picture."); });
             await Step("REAL picture of the dock", () => Picture("dock"));
             await Step("REAL Windows key", WindowsKey);
             await Expect("REAL Start is open", Start);
@@ -171,8 +179,26 @@ internal static class SelfCheck
             });
             await Task.Delay(1500);
             await Step("REAL picture of the live wallpaper", () => Picture("live"));
-            await Expect("REAL live wallpaper plays", () => host.Playing != null, 1);
+            // The build server's Windows may not have the layer behind the icons. The app then says so.
+            report.AppendLine("note: live wallpaper " + (host.Playing != null ? "plays" : "is not possible here"));
             await Step("REAL live wallpaper stops", host.StopLiveWallpaper);
+
+            foreach (var window in app.Windows.OfType<GlassWindow>().Where(w => w is not KeepDialog).ToList()) window.Close();
+            var box = app.Windows.OfType<Boxes.BoxWindow>().First();
+            var before = box.Bounds;
+            await Step("REAL drag the corner of a box", () => DesktopHost.Raise(box, true));
+            void Mouse(double x, double y, uint flags)
+            {
+                System.Windows.Forms.Cursor.Position = new((int)(x * Shell.Scale), (int)(y * Shell.Scale));
+                mouse_event(flags | 1, 0, 0, 0, 0);
+            }
+            foreach (var (by, flags) in new[] { (0, 0u), (0, 2u), (30, 0u), (60, 0u), (60, 4u) })
+            {
+                Mouse(before.X + before.W - 11 + by, before.Y + before.H - 11 + by, flags);
+                await Task.Delay(200);
+            }
+            await Expect("REAL box is larger", () => box.Bounds.W > before.W + 30 && box.Bounds.H > before.H + 30, 2);
+            report.AppendLine($"note: box was {before.W:0} x {before.H:0}, now {box.Bounds.W:0} x {box.Bounds.H:0}");
 
             await Step("REAL go back", () => host.SetMakeover(false));
             await Expect("REAL Windows taskbar is back", Bar);

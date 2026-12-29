@@ -6,7 +6,27 @@ public record PowerState(bool OnBattery, bool BatterySaver);
 
 public static class PlaybackPolicy
 {
-    public static bool ShouldPlay(PowerState p, bool fullscreenApp, bool locked) => !p.BatterySaver && !fullscreenApp && !locked;
+    public static bool ShouldPlay(PowerState p, bool fullscreenApp, bool locked, bool saveBattery) => !(saveBattery && p.BatterySaver) && !fullscreenApp && !locked;
+}
+
+/// <summary>Notices a video that should play but stands still, as happens after sleep or a failed loop.</summary>
+public sealed class StallWatch
+{
+    private TimeSpan? _last;
+    private int _still;
+
+    /// <summary>Call it every few seconds. True when the video needs a new start.</summary>
+    public bool Stuck(TimeSpan position)
+    {
+        if (position != _last)
+        {
+            (_last, _still) = (position, 0);
+            return false;
+        }
+        return ++_still % 3 == 0;
+    }
+
+    public void Reset() => (_last, _still) = (null, 0);
 }
 
 public static class Cropping

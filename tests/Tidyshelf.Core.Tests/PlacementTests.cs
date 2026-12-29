@@ -51,4 +51,16 @@ public class PlacementTests
     [Fact]
     public void ResolutionKey_differs_between_1080p_and_768p() =>
         Assert.NotEqual(Placement.ResolutionKey([Screen]), Placement.ResolutionKey([new Rect(0, 0, 1366, 768)]));
+
+    [Theory]
+    [InlineData(Side.Right | Side.Bottom, 40, 30, 100, 100, 340, 230)]
+    [InlineData(Side.Right, 40, 30, 100, 100, 340, 200)]
+    // The opposite edge stays where it is.
+    [InlineData(Side.Left | Side.Top, 40, 30, 140, 130, 260, 170)]
+    [InlineData(Side.Left, 40, 30, 140, 100, 260, 200)]
+    // Never smaller than allowed, and then the box does not slide along.
+    [InlineData(Side.Left | Side.Top, 900, 900, 220, 220, 180, 80)]
+    [InlineData(Side.Right | Side.Bottom, -900, -900, 100, 100, 180, 80)]
+    public void Resizing_moves_only_the_dragged_sides(Side side, double dx, double dy, double x, double y, double w, double h) =>
+        Assert.Equal(new Rect(x, y, w, h), Placement.Resize(new Rect(100, 100, 300, 200), side, dx, dy, 180, 80));
 }

@@ -25,12 +25,16 @@ internal sealed class LiveWallpaper : IDisposable
 
     private readonly Window _window;
     private readonly DispatcherTimer _check = new() { Interval = TimeSpan.FromSeconds(2) };
+    private readonly StallWatch _stall = new();
+    private readonly WallpaperEntry _entry;
+    private readonly Func<bool> _saveBattery;
     private MediaElement? _video;
     private DispatcherTimer? _gif;
     private bool _locked;
 
-    private LiveWallpaper(IntPtr host, WallpaperEntry entry, Action<string> failed)
+    private LiveWallpaper(IntPtr host, WallpaperEntry entry, Func<bool> saveBattery, Action<string> failed)
     {
+        (_entry, _saveBattery) = (entry, saveBattery);
         var screen = System.Windows.Forms.Screen.PrimaryScreen!.Bounds;
         var scale = Shell.Scale;
         var virtualScreen = System.Windows.Forms.SystemInformation.VirtualScreen;
@@ -53,10 +57,10 @@ internal sealed class LiveWallpaper : IDisposable
     }
 
     /// <returns>Null when this version of Windows offers no layer behind the icons.</returns>
-    public static LiveWallpaper? Start(WallpaperEntry entry, Action<string> failed)
+    public static LiveWallpaper? Start(WallpaperEntry entry, Func<bool> saveBattery, Action<string> failed)
     {
         var host = FindLayer();
-        return host == IntPtr.Zero ? null : new LiveWallpaper(host, entry, failed);
+        return host == IntPtr.Zero ? null : new LiveWallpaper(host, entry, saveBattery, failed);
     }
 
     private static IntPtr FindLayer()
@@ -90,13 +94,17 @@ internal sealed class LiveWallpaper : IDisposable
         };
         _video.MediaEnded += (_, _) =>
         {
-            if (!entry.Loop) return;
-            _video.Position = TimeSpan.FromMilliseconds(1);
-            _video.Play();
+            if (entry.Loop) Again();
         };
         _video.MediaFailed += (_, e) => _window.Dispatcher.BeginInvoke(() => failed(e.ErrorException.Message));
         _video.Play();
         return new Grid { ClipToBounds = true, Children = { _video } };
+    }
+
+    private void Again()
+    {
+        _video!.Stop();
+        _video.Play();
     }
 
     private static HorizontalAlignment Align(double focus) =>
@@ -162,9 +170,17 @@ internal sealed class LiveWallpaper : IDisposable
     private void Check()
     {
         GetSystemPowerStatus(out var status);
-        var play = PlaybackPolicy.ShouldPlay(new PowerState(status.AcLine == 0, status.SaverFlag == 1), FullscreenApp(), _locked);
-        if (play) { _video?.Play(); _gif?.Start(); }
-        else { _video?.Pause(); _gif?.Stop(); }
+        var play = PlaybackPolicy.ShouldPlay(new PowerState(status.AcLine == 0, status.SaverFlag == 1), FullscreenApp(), _locked, _saveBattery());
+        if (!play)
+        {
+            _video?.Pause();
+            _gif?.Stop();
+            _stall.Reset();
+            return;
+        }
+        _gif?.Start();
+        _video?.Play();
+        if (_video != null && _entry.Loop && _stall.Stuck(_video.Position)) Again();
     }
 
     private static bool FullscreenApp()

@@ -314,6 +314,8 @@
   <data name="Playing: {0}" xml:space="preserve"><value>Playing: {0}</value></data>
   <data name="Stop" xml:space="preserve"><value>Stop</value></data>
   <data name="Choose a video or GIF and it plays behind your icons, without sound." xml:space="preserve"><value>Choose a video or GIF and it plays behind your icons, without sound.</value></data>
+  <data name="Pause while Windows saves battery" xml:space="preserve"><value>Pause while Windows saves battery</value></data>
+  <data name="A moving wallpaper uses some battery." xml:space="preserve"><value>A moving wallpaper uses some battery.</value></data>
   <data name="Your own" xml:space="preserve"><value>Your own</value></data>
   <data name="Add files" xml:space="preserve"><value>Add files</value></data>
   <data name="Pictures and videos" xml:space="preserve"><value>Pictures and videos</value></data>
@@ -321,7 +323,7 @@
   <data name="Sort by" xml:space="preserve"><value>Sort by</value></data>
   <data name="Newest" xml:space="preserve"><value>Newest</value></data>
   <data name="Apply pictures to" xml:space="preserve"><value>Apply pictures to</value></data>
-  <data name="Live wallpapers play on the main monitor and pause for full-screen apps, the lock screen and battery saver." xml:space="preserve"><value>Live wallpapers play on the main monitor and pause for full-screen apps, the lock screen and battery saver.</value></data>
+  <data name="Live wallpapers play on the main monitor and pause for full-screen apps and the lock screen." xml:space="preserve"><value>Live wallpapers play on the main monitor and pause for full-screen apps and the lock screen.</value></data>
   <data name="Use" xml:space="preserve"><value>Use</value></data>
   <data name="Use {0}" xml:space="preserve"><value>Use {0}</value></data>
   <data name="Remove {0} from this list" xml:space="preserve"><value>Remove {0} from this list</value></data>

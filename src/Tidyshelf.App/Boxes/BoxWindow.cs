@@ -27,7 +27,6 @@ internal partial class BoxWindow : Window
     private readonly List<UIElement> _tools = [];
     private readonly WrapPanel _items = new() { ItemWidth = CellWidth, ItemHeight = CellHeight };
     private readonly ScrollViewer _scroll = new() { VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
-    private readonly Thumb _grip = new() { Width = 14, Height = 14, Cursor = Cursors.SizeNWSE, Opacity = 0, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(LiquidPane.Shadow) };
     private Box _active;
     private bool _whiteText = true;
 
@@ -56,7 +55,8 @@ internal partial class BoxWindow : Window
         var root = new Grid();
         _glass.Child = _chrome;
         root.Children.Add(_glass);
-        root.Children.Add(_grip);
+        ResizeFrame.Add(root, new Size(2 * CellWidth + 2 * Edge, TitleHeight + CellHeight + 2 * Edge), () => _active.RolledUp ? Bounds with { H = _manager.BoundsFor(_active).H } : Bounds,
+            () => _active.RolledUp, Apply, () => Commit(resized: true));
         Content = root;
 
         Apply(manager.BoundsFor(boxes[0]));
@@ -65,12 +65,6 @@ internal partial class BoxWindow : Window
         // The title, or any empty part of the box. Items handle their own right-click first.
         _title.MouseRightButtonUp += (_, e) => { ShowBoxMenu(); e.Handled = true; };
         _chrome.MouseRightButtonUp += (_, e) => { ShowBoxMenu(); e.Handled = true; };
-        _grip.DragDelta += (_, e) =>
-        {
-            Width = Math.Max(MinWidth, Width + e.HorizontalChange);
-            if (!_active.RolledUp) Height = Math.Max(TitleHeight + CellHeight + 2 * LiquidPane.Shadow, Height + e.VerticalChange);
-        };
-        _grip.DragCompleted += (_, _) => Commit(resized: true);
         MouseEnter += (_, _) => Fade(away: false);
         MouseLeave += (_, _) => Fade(away: true);
 

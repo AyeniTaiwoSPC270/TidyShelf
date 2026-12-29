@@ -2,8 +2,19 @@ using Tidyshelf.Core.Model;
 
 namespace Tidyshelf.Core.Geometry;
 
+[Flags]
+public enum Side { Left = 1, Top = 2, Right = 4, Bottom = 8 }
+
 public static class Placement
 {
+    /// <summary>Drags one or two sides of a box. The other sides stay where they are.</summary>
+    public static Rect Resize(Rect start, Side side, double dx, double dy, double minW, double minH)
+    {
+        var w = Math.Max(minW, start.W + (side.HasFlag(Side.Right) ? dx : side.HasFlag(Side.Left) ? -dx : 0));
+        var h = Math.Max(minH, start.H + (side.HasFlag(Side.Bottom) ? dy : side.HasFlag(Side.Top) ? -dy : 0));
+        return new(side.HasFlag(Side.Left) ? start.X + start.W - w : start.X, side.HasFlag(Side.Top) ? start.Y + start.H - h : start.Y, w, h);
+    }
+
     public static bool Overlaps(Rect a, Rect b) =>
         a.X < b.X + b.W && b.X < a.X + a.W && a.Y < b.Y + b.H && b.Y < a.Y + a.H;
 

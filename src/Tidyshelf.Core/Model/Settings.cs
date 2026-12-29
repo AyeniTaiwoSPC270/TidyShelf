@@ -57,6 +57,9 @@ public class Settings
     public List<string> Pinned { get; set; } = [];
     public bool PinsFilled { get; set; }
 
+    /// <summary>Pauses a live wallpaper while the battery saver of Windows is on.</summary>
+    public bool PauseToSaveBattery { get; set; }
+
     public bool AvoidIcons { get; set; }
     public List<string> SearchFolders { get; set; } = [];
     public bool SnapWhenMoving { get; set; } = true;

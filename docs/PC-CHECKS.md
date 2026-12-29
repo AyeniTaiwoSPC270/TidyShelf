@@ -134,6 +134,7 @@ A colour you mixed yourself in an earlier build is kept: press a finish button t
 Under Wine these worked: pins, marks, opening, minimising, dragging, search, the Windows key, the countdown, the
 restore command and the crash guard. Wine has no real taskbar to hide and no layer for live wallpapers.
 
+- 0.5.0 crashed here on a real PC. 0.5.1 fixes that, and the build runs it on Windows Server.
 - [ ] Turn it on: the Windows taskbar goes away and stays away, and other windows get its space
 - [ ] Without an answer, everything goes back after 45 seconds
 - [ ] The Windows key alone opens Tidyshelf's Start and not the Windows one; Windows + E still works
@@ -149,6 +150,7 @@ restore command and the crash guard. Wine has no real taskbar to hide and no lay
 - [ ] Boxes near the bottom of the screen are not under the dock
 
 ## Live wallpapers (0.5.0)
+- [ ] A video keeps moving for 10 minutes, with battery saver on, and again after sleep (0.5.1)
 - [ ] Add live wallpaper with an MP4 and a GIF: each plays at once, behind the icons
 - [ ] It still plays with desktop icons hidden (Windows 11 24H2 had trouble with this) and after a restart
 - [ ] Your own videos show a small picture in the gallery

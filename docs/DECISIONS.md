@@ -91,3 +91,14 @@ Choices made where `BUILD.md` was silent or could not be followed as written.
 - Not there: flashing or badges for new messages, previews of open windows, and a dock on a second screen.
 - **Live wallpapers** have a button of their own, and adding one plays it at once. A video that cannot play is
   not kept, so it cannot leave a black screen or complain at every start.
+
+## First run on a real PC (0.5.1)
+
+- **The dock of 0.5.0 crashed on every real PC.** It asked Windows for the file date of an app address
+  (`shell:AppsFolder\…`). Windows refuses that; Wine, where it was tested, does not. The build now also runs the
+  app itself on real Windows (`--self-check --real`): dock on, Windows key, dragging a box, dock off.
+- **Live wallpapers keep playing while the battery saver is on.** They used to pause without saying so, which
+  looked like a fault. Pausing is now a switch on the Wallpapers page, off by default.
+- **A video that stands still for some seconds is started again**, for example after sleep.
+- **Boxes and widgets resize by every edge and corner.** The old handle was invisible and lay mostly outside the
+  round corner. A small mark now shows in the corner under the pointer.

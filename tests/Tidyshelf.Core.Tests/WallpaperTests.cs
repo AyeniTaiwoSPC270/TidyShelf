@@ -1,3 +1,4 @@
+using Tidyshelf.Core.Model;
 using Tidyshelf.Core.Wallpapers;
 
 namespace Tidyshelf.Core.Tests;
@@ -52,7 +53,26 @@ public sealed class WallpaperTests : IDisposable
     [InlineData(false, true, false, false)]
     [InlineData(false, false, true, false)]
     public void Playback_pauses_on_fullscreen_lock_and_battery_saver(bool saver, bool fullscreen, bool locked, bool plays) =>
-        Assert.Equal(plays, PlaybackPolicy.ShouldPlay(new PowerState(OnBattery: saver, BatterySaver: saver), fullscreen, locked));
+        Assert.Equal(plays, PlaybackPolicy.ShouldPlay(new PowerState(OnBattery: saver, BatterySaver: saver), fullscreen, locked, saveBattery: true));
+
+    [Fact]
+    public void Battery_saver_only_pauses_playback_when_asked_to() =>
+        Assert.True(PlaybackPolicy.ShouldPlay(new PowerState(OnBattery: true, BatterySaver: true), false, false, new Settings().PauseToSaveBattery));
+
+    [Fact]
+    public void A_video_that_stands_still_is_started_again()
+    {
+        var watch = new StallWatch();
+        bool At(double seconds) => watch.Stuck(TimeSpan.FromSeconds(seconds));
+        Assert.Equal([false, false, false], new[] { At(1), At(3), At(5) });
+        Assert.Equal([false, false, true], new[] { At(5), At(5), At(5) });
+        // It gets time to start before the next try.
+        Assert.Equal([false, false, true], new[] { At(5), At(5), At(5) });
+        Assert.False(At(0.5));
+        At(0.5); At(0.5);
+        watch.Reset();
+        Assert.False(At(0.5));
+    }
 
     [Fact]
     public void Crop_keeps_the_screen_shape_and_stays_inside_the_picture()

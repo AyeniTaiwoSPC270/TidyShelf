@@ -58,7 +58,7 @@ Choose *More info* > *Run anyway* only if you got the file from a source you tru
 2. Press **Tidy**. Your icons are sorted into Programs, Folders and Files. While Tidyshelf runs, new ones are
    sorted too and the originals are hidden behind the boxes. No file is moved. **Undo tidy** puts it all back.
 3. Or press **New box** and **drag files** in yourself. Right-click a box to rename, delete or tab it.
-4. Drag a box by its title to move it. Point at it to see its menu and the arrow that rolls it up.
+4. Drag a box by its title to move it, and by any edge or corner to resize it. Point at it to see its menu and the arrow that rolls it up.
 5. Close the main window when you are done. Tidyshelf keeps running by the clock.
 
 ### The new Start menu and dock
@@ -73,7 +73,7 @@ the Windows taskbar comes back by itself. The Windows taskbar is only hidden, an
 
 ### Live wallpapers
 **Wallpapers** > **Add live wallpaper**, then choose a video (MP4, MOV, WMV, AVI, MKV) or a GIF. You can also drop
-one on that page. It plays without sound on the main screen and pauses for full-screen apps and battery saver.
+one on that page. It plays without sound on the main screen and pauses for full-screen apps.
 
 ### Shortcuts
 | Shortcut | Does |
