@@ -141,4 +141,39 @@ public sealed class VaultTests : IDisposable
         New();
         Assert.Throws<IOException>(() => Vault.Create(_folder, "again"));
     }
+
+    [Fact]
+    public void A_damaged_file_list_falls_back_to_the_previous_one_and_nothing_is_overwritten()
+    {
+        var (vault, _) = New();
+        vault.AddFile(Source(10));
+        vault.AddFile(_temp.File("second.txt"));
+        var index = Path.Combine(_folder, "index.bin");
+        File.WriteAllText(index, "damaged");
+
+        var reopened = new Vault(_folder);
+        Assert.True(reopened.Unlock("pass word"));
+        Assert.Equal("secret.bin", Assert.Single(reopened.Entries).Name);
+        Assert.True(File.Exists(Path.Combine(_folder, "index.damaged")));
+    }
+
+    [Fact]
+    public void With_no_readable_file_list_the_box_stays_locked()
+    {
+        var (vault, _) = New();
+        vault.AddFile(Source(10));
+        File.WriteAllText(Path.Combine(_folder, "index.bin"), "damaged");
+        File.WriteAllText(Path.Combine(_folder, "index.bin.backup"), "damaged");
+        var reopened = new Vault(_folder);
+        Assert.Throws<InvalidDataException>(() => reopened.Unlock("pass word"));
+        Assert.False(reopened.IsUnlocked);
+    }
+
+    [Fact]
+    public void A_damaged_header_is_reported_as_damaged_data()
+    {
+        New();
+        File.WriteAllText(Path.Combine(_folder, "vault.json"), "{ half");
+        Assert.Throws<InvalidDataException>(() => new Vault(_folder).Unlock("pass word"));
+    }
 }

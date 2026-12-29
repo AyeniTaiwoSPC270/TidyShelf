@@ -59,7 +59,7 @@ internal partial class AppHost
     partial void AddFeatureMenu(Forms.ToolStripItemCollection items);
     partial void RunFeature(string command);
 
-    private void OnDisplayChanged(object? sender, EventArgs e) => Application.Current.Dispatcher.BeginInvoke(Boxes.ShowPage);
+    private void OnDisplayChanged(object? sender, EventArgs e) => Application.Current.Dispatcher.BeginInvoke(() => { Boxes.ShowPage(); ShowWidgets(); });
 
     public void RegisterHotkeys()
     {

@@ -122,7 +122,8 @@ public partial class BoxManager
 
     public void ApplyIconVisibility()
     {
-        if (Settings.HideDesktopIcons || QuickHidden) HideIcons();
+        // With boxes switched off there would be no Desktop box, so the icons must stay.
+        if ((Settings.HideDesktopIcons && Settings.BoxesEnabled) || QuickHidden) HideIcons();
         else if (File.Exists(IconMarker)) RestoreIcons();
         if (DesktopBox is { } box) box.Items = _desktop.Where(i => State.Layout.Find(i.Path) == null).ToList();
     }

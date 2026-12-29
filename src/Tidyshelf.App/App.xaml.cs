@@ -31,6 +31,14 @@ public partial class App : Application
             return;
         }
 
+        // The desktop test runs on its own, even while the app is already running.
+        if (e.Args.Contains("--desktop-test"))
+        {
+            DesktopHost.Start();
+            new TestWindow().Show();
+            return;
+        }
+
         var command = e.Args.Contains("--new-box") ? "new-box" : "show";
         _instance = new SingleInstance();
         if (!_instance.IsFirst)
@@ -41,12 +49,6 @@ public partial class App : Application
         }
 
         DesktopHost.Start();
-        if (e.Args.Contains("--desktop-test"))
-        {
-            new TestWindow().Show();
-            return;
-        }
-
         _host = new AppHost(new Store(DataFolder));
         _instance.Listen(received => Dispatcher.BeginInvoke(() => _host.Run(received)));
 

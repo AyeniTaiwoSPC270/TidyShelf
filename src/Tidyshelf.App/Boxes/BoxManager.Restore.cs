@@ -10,6 +10,8 @@ public partial class BoxManager
         State.Layout = saved.Layout;
         State.Rules = saved.Rules;
         State.CustomTypes = saved.CustomTypes;
+        // Startup registration lives in Windows, not in the snapshot.
+        saved.Settings.StartWithWindows = State.Settings.StartWithWindows;
         State.Settings = saved.Settings;
         State.DesktopBox = saved.DesktopBox;
         State.Widgets = saved.Widgets;

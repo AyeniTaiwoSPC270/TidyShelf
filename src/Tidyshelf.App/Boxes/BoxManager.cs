@@ -114,6 +114,7 @@ public partial class BoxManager
     public void SetEnabled(bool v)
     {
         Settings.BoxesEnabled = v;
+        ApplyIconVisibility();
         Changed();
         ShowPage();
     }

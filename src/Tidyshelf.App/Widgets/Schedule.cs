@@ -44,8 +44,12 @@ internal sealed class ScheduleWidget(AppState state, Action changed) : Widget("s
 
         panel.Children.Add(Ui.Heading(L.T("To do")));
         foreach (var todo in state.Todos.ToList())
-            panel.Children.Add(Ui.Row(Ui.Check(todo.Text, todo.Done, v => { todo.Done = v; changed(); }),
+        {
+            var check = Ui.Check(todo.Text, todo.Done, v => { todo.Done = v; changed(); });
+            check.Foreground = System.Windows.Media.Brushes.White;
+            panel.Children.Add(Ui.Row(check,
                 Ui.Button("✕", () => { state.Todos.Remove(todo); changed(); Render(day); })));
+        }
         var text = new TextBox { Width = 170 };
         panel.Children.Add(Ui.Row(text, Ui.Button(L.T("Add"), () =>
         {

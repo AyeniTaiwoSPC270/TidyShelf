@@ -204,8 +204,10 @@
   <data name="A pet made from your photo (needs an image service)" xml:space="preserve"><value>A pet made from your photo (needs an image service)</value></data>
   <data name="Image service address" xml:space="preserve"><value>Image service address</value></data>
   <data name="Image model name" xml:space="preserve"><value>Image model name</value></data>
+  <data name="An image service key is saved." xml:space="preserve"><value>An image service key is saved.</value></data>
+  <data name="No image service key saved." xml:space="preserve"><value>No image service key saved.</value></data>
   <data name="Make my pet from a photo" xml:space="preserve"><value>Make my pet from a photo</value></data>
-  <data name="The photo is uploaded to {0}. The AI key from the AI tab is sent with it." xml:space="preserve"><value>The photo is uploaded to {0}. The AI key from the AI tab is sent with it.</value></data>
+  <data name="The photo is uploaded to {0}, with the image service key below." xml:space="preserve"><value>The photo is uploaded to {0}, with the image service key below.</value></data>
   <data name="Use the original pet" xml:space="preserve"><value>Use the original pet</value></data>
   <data name="Photos" xml:space="preserve"><value>Photos</value></data>
   <data name="Upload this photo to {0}?" xml:space="preserve"><value>Upload this photo to {0}?</value></data>
@@ -359,6 +361,7 @@
   <data name="The copy does not match the original." xml:space="preserve"><value>The copy does not match the original.</value></data>
   <data name="A file with that name already exists." xml:space="preserve"><value>A file with that name already exists.</value></data>
   <data name="The private box header is damaged." xml:space="preserve"><value>The private box header is damaged.</value></data>
+  <data name="The private box file list is damaged. The encrypted files are still in its folder." xml:space="preserve"><value>The private box file list is damaged. The encrypted files are still in its folder.</value></data>
   <data name="Damaged data." xml:space="preserve"><value>Damaged data.</value></data>
   <data name="Damaged file." xml:space="preserve"><value>Damaged file.</value></data>
   <data name="The file is cut short." xml:space="preserve"><value>The file is cut short.</value></data>

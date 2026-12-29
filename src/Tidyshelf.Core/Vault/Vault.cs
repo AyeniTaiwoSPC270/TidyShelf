@@ -143,9 +143,16 @@ public sealed class Vault(string folder)
         File.Delete(FilePath(id));
     }
 
-    private Header ReadHeader() =>
-        JsonSerializer.Deserialize<Header>(File.ReadAllText(HeaderPath), Json.Options)
-        ?? throw new InvalidDataException("The private box header is damaged.");
+    private Header ReadHeader()
+    {
+        try
+        {
+            if (JsonSerializer.Deserialize<Header>(File.ReadAllText(HeaderPath), Json.Options) is { Password: not null, Recovery: not null } header)
+                return header;
+        }
+        catch (JsonException) { }
+        throw new InvalidDataException("The private box header is damaged.");
+    }
 
     private bool Open(Func<Header, Wrapped> pick, string secret)
     {
@@ -153,9 +160,24 @@ public sealed class Vault(string folder)
         byte[] key;
         try { key = Open(Derive(secret, wrapped.Salt, wrapped.Iterations), wrapped.Blob, Magic); }
         catch (CryptographicException) { return false; }
-        _key = key;
-        _entries = JsonSerializer.Deserialize<List<VaultEntry>>(Open(key, File.ReadAllBytes(IndexPath), Magic), Json.Options) ?? [];
+        // Read the list before unlocking, so a damaged one can never be replaced by an empty one.
+        var entries = ReadIndex(key, IndexPath);
+        if (entries == null)
+        {
+            entries = ReadIndex(key, IndexPath + ".backup")
+                      ?? throw new InvalidDataException("The private box file list is damaged. The encrypted files are still in its folder.");
+            File.Copy(IndexPath, Path.Combine(folder, "index.damaged"), true);
+            File.Copy(IndexPath + ".backup", IndexPath, true);
+        }
+        (_key, _entries) = (key, entries);
         return true;
+    }
+
+    private static List<VaultEntry>? ReadIndex(byte[] key, string path)
+    {
+        if (!File.Exists(path)) return null;
+        try { return JsonSerializer.Deserialize<List<VaultEntry>>(Open(key, File.ReadAllBytes(path), Magic), Json.Options); }
+        catch (Exception e) when (e is CryptographicException or JsonException) { return null; }
     }
 
     private void SaveIndex(List<VaultEntry> entries)
