@@ -226,8 +226,8 @@ Every task's test cycle is: write the test, run `dotnet test` and see it fail, i
 ### Task 6: Desktop watching and returning shortcuts
 **Files:** Create `Core/Desktop/DesktopScanner.cs`, `Reconciler.cs`; test `ReconcilerTests.cs`.
 **Produces:** `IEnumerable<ItemRef> DesktopScanner.Scan(params string[] folders)` (user and public desktop, skips hidden and `desktop.ini`); `ReconcileResult Reconciler.Reconcile(Layout, IReadOnlyList<ItemRef> current)` with `IReadOnlyList<ItemRef> New` and `IReadOnlySet<string> Missing`.
-- [ ] Tests: `Missing_item_stays_in_box_and_is_reported`; `Reappearing_shortcut_with_same_name_is_not_new` (returns to its box); `Unboxed_item_is_reported_new`.
-- [ ] Implement; app side uses `FileSystemWatcher` with a 1 s debounce. Commit `feat: desktop reconcile`.
+- [x] Tests: `Missing_item_stays_in_box_and_is_reported`; `Reappearing_shortcut_with_same_name_is_not_new` (returns to its box); `Unboxed_item_is_reported_new`.
+- [x] Implement; app side uses `FileSystemWatcher` with a 1 s debounce. Commit `feat: desktop reconcile`.
 
 ### Task 7: Layout maths
 **Files:** Create `Core/Layout/Placement.cs`; test `PlacementTests.cs`.
