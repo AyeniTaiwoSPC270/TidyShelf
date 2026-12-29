@@ -349,7 +349,7 @@ Same method as Stage 1. Logic goes in `Tidyshelf.Core` with tests; screens in `T
 ### Task 27: Private box encryption
 - **Produces:** `Vault.Create(folder, password) -> recoveryKey`, `Unlock(password)`, `UnlockWithRecovery(key)`, `AddFile(path)`, `Export(id, destination)`, `ChangePassword`.
 - Random data key; AES-256-GCM in chunks; data key wrapped separately by password (PBKDF2-SHA256, 600000 iterations) and recovery key. File names encrypted.
-- [ ] Tests: round trip; wrong password fails; tampered file fails; recovery key works; `Original_is_deleted_only_after_verified_copy`; interrupted add loses nothing.
+- [x] Tests: round trip; wrong password fails; tampered file fails; recovery key works; `Original_is_deleted_only_after_verified_copy`; interrupted add loses nothing.
 
 ### Task 28: Private box screen
 - [ ] Confirm before moving a file in; warn that losing both password and recovery key loses the files; deleting the original does not securely erase the disk. Lock on idle, screen lock and quit. PC check.
