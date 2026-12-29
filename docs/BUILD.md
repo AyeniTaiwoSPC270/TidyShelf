@@ -239,8 +239,8 @@ Every task's test cycle is: write the test, run `dotnet test` and see it fail, i
 **Files:** Create `Core/Snapshots/SnapshotService.cs`; test `SnapshotTests.cs`.
 **Consumes:** `AppState`.
 **Produces:** `record Snapshot(Guid Id, string Name, DateTime Taken, SnapshotType Type)`; `class SnapshotService(string folder) { Snapshot Create(AppState s, string name, SnapshotType type); IReadOnlyList<Snapshot> List(); AppState Restore(Guid id); void Rename(Guid id, string name); void Delete(Guid id); }`; `enum SnapshotType { Manual, Auto }`.
-- [ ] Tests: `Restore_returns_saved_boxes`; `List_newest_first`; `Auto_snapshots_capped_at_30_manual_never_pruned`; `Identical_auto_snapshot_is_skipped`.
-- [ ] Implement; commit `feat: snapshots`.
+- [x] Tests: `Restore_returns_saved_boxes`; `List_newest_first`; `Auto_snapshots_capped_at_30_manual_never_pruned`; `Identical_auto_snapshot_is_skipped`.
+- [x] Implement; commit `feat: snapshots`.
 
 ### Task 9: Box windows (PC check)
 **Files:** Create `App/Boxes/BoxWindow.xaml(.cs)`, `BoxManager.cs`, `ShellIcons.cs`.
