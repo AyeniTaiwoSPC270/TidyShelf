@@ -17,8 +17,13 @@ internal partial class SettingsWindow : Window
         Width = 820;
         Height = 640;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
-        Content = _tabs;
+        // Painted on a panel: the Windows 11 theme may replace a window's own background.
+        Content = new Border { Background = GlassBrushes.Backdrop(), Padding = new Thickness(10), Child = _tabs };
+        var buttons = new Style(typeof(Button), (Style)Application.Current.FindResource("GlassButton"));
+        Resources.Add(typeof(Button), buttons);
         Ui.Themed(this);
+        _tabs.Background = System.Windows.Media.Brushes.Transparent;
+        _tabs.BorderThickness = new Thickness(0);
 
         AddPages();
         foreach (var page in _pages)
@@ -42,7 +47,18 @@ internal partial class SettingsWindow : Window
     private void Reload()
     {
         if (_tabs.SelectedItem is TabItem { Tag: Func<UIElement> build } tab)
-            tab.Content = new ScrollViewer { Content = build(), VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
+            tab.Content = new ScrollViewer { Content = Card((string)tab.Header, build()), VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
+    }
+
+    private static Border Card(string title, UIElement page)
+    {
+        var body = new StackPanel();
+        body.Children.Add(new TextBlock { Text = title, FontSize = 22, FontWeight = FontWeights.SemiBold, Margin = new Thickness(10, 0, 0, 2) });
+        body.Children.Add(page);
+        var card = new Border { Child = body, Padding = new Thickness(14), Margin = new Thickness(10, 0, 4, 0), CornerRadius = new CornerRadius(20), BorderThickness = new Thickness(1.2) };
+        card.SetResourceReference(Border.BackgroundProperty, "GlassFill");
+        card.SetResourceReference(Border.BorderBrushProperty, "GlassRim");
+        return card;
     }
 
     private void Apply(bool recreate = false)

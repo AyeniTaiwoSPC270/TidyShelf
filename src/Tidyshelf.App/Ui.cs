@@ -33,7 +33,7 @@ internal static class Ui
 
     public static Button Button(string text, Action click)
     {
-        var button = new Button { Content = text, Padding = new Thickness(10, 3, 10, 3), Margin = new Thickness(0, 2, 0, 2), HorizontalAlignment = HorizontalAlignment.Left };
+        var button = new Button { Content = text, Padding = new Thickness(16, 7, 16, 7), Margin = new Thickness(0, 3, 0, 3), HorizontalAlignment = HorizontalAlignment.Left };
         button.Click += (_, _) => Safe(click);
         return button;
     }

@@ -27,6 +27,24 @@ internal static class GlassBrushes
         ], new Point(0, 0), new Point(1, 1));
     }
 
+    /// <summary>Deep blue with soft pools of colour, so the glass on top of it has something to show.</summary>
+    public static Brush Backdrop()
+    {
+        var group = new DrawingGroup();
+        var area = new RectangleGeometry(new Rect(0, 0, 1, 1));
+        group.Children.Add(new GeometryDrawing(new SolidColorBrush(Color.FromRgb(13, 17, 48)), null, area));
+        foreach (var (color, x, y, size) in new[] { ("#4B63E8", 0.05, 0.0, 0.75), ("#1FA6C4", 1.0, 0.15, 0.55), ("#8A45C9", 0.25, 1.05, 0.65), ("#E8735A", 1.0, 1.0, 0.55) })
+        {
+            var solid = (Color)ColorConverter.ConvertFromString(color);
+            var pool = new RadialGradientBrush(Color.FromArgb(150, solid.R, solid.G, solid.B), Color.FromArgb(0, solid.R, solid.G, solid.B))
+            {
+                Center = new Point(x, y), GradientOrigin = new Point(x, y), RadiusX = size, RadiusY = size,
+            };
+            group.Children.Add(new GeometryDrawing(pool, null, area));
+        }
+        return new DrawingBrush(group);
+    }
+
     public static Brush Rim(Color accent) => new LinearGradientBrush(
     [
         new GradientStop(Color.FromArgb(200, accent.R, accent.G, accent.B), 0),

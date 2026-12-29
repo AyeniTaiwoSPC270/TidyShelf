@@ -8,6 +8,47 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="pack://application:,,,/PresentationFramework.Fluent;component/Themes/Fluent.Dark.xaml" />
             </ResourceDictionary.MergedDictionaries>
+
+            <!-- Liquid glass buttons. Keyed, so only screens that ask for them change. -->
+            <LinearGradientBrush x:Key="GlassFill" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#38FFFFFF" Offset="0" />
+                <GradientStop Color="#10FFFFFF" Offset="0.5" />
+                <GradientStop Color="#22FFFFFF" Offset="1" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="GlassRim" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#B0FFFFFF" Offset="0" />
+                <GradientStop Color="#20FFFFFF" Offset="0.5" />
+                <GradientStop Color="#60FFFFFF" Offset="1" />
+            </LinearGradientBrush>
+            <Style x:Key="GlassButton" TargetType="Button">
+                <Setter Property="Foreground" Value="White" />
+                <Setter Property="Background" Value="{StaticResource GlassFill}" />
+                <Setter Property="BorderBrush" Value="{StaticResource GlassRim}" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Padding" Value="16,10" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="Tag" Value="22" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid x:Name="Body" RenderTransformOrigin="0.5,0.5">
+                                <Border x:Name="Face" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1.2" CornerRadius="20" />
+                                <Border x:Name="Shine" Background="#1CFFFFFF" CornerRadius="20" Opacity="0" />
+                                <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" />
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Shine" Property="Opacity" Value="1" /></Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Face" Property="BorderBrush" Value="#8FD3FF" /></Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Body" Property="RenderTransform">
+                                        <Setter.Value><ScaleTransform ScaleX="0.97" ScaleY="0.97" /></Setter.Value>
+                                    </Setter>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

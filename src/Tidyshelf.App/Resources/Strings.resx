@@ -90,10 +90,17 @@
   <data name='Delete the box "{0}"? The files in it are not touched.' xml:space="preserve"><value>Delete the box "{0}"? The files in it are not touched.</value></data>
   <data name="Roll up all" xml:space="preserve"><value>Roll up all</value></data>
   <data name="Roll out all" xml:space="preserve"><value>Roll out all</value></data>
-  <data name="Your desktop, put away." xml:space="preserve"><value>Your desktop, put away.</value></data>
-  <data name="Show or hide boxes" xml:space="preserve"><value>Show or hide boxes</value></data>
+  <data name="Show a folder on the desktop" xml:space="preserve"><value>Show a folder on the desktop</value></data>
+  <data name="Find apps and files" xml:space="preserve"><value>Find apps and files</value></data>
+  <data name="Show or hide" xml:space="preserve"><value>Show or hide</value></data>
+  <data name="Clear the desktop for a moment" xml:space="preserve"><value>Clear the desktop for a moment</value></data>
+  <data name="Looks, widgets and more" xml:space="preserve"><value>Looks, widgets and more</value></data>
   <data name="Quit Tidyshelf" xml:space="preserve"><value>Quit Tidyshelf</value></data>
-  <data name="Closing this window keeps Tidyshelf running. Find it again by its icon near the clock." xml:space="preserve"><value>Closing this window keeps Tidyshelf running. Find it again by its icon near the clock.</value></data>
+  <data name="Closing keeps Tidyshelf running by the clock." xml:space="preserve"><value>Closing keeps Tidyshelf running by the clock.</value></data>
+  <data name="1 box on your desktop" xml:space="preserve"><value>1 box on your desktop</value></data>
+  <data name="{0} boxes on your desktop" xml:space="preserve"><value>{0} boxes on your desktop</value></data>
+  <data name="Minimise" xml:space="preserve"><value>Minimise</value></data>
+  <data name="Close" xml:space="preserve"><value>Close</value></data>
   <data name="New Tidyshelf box" xml:space="preserve"><value>New Tidyshelf box</value></data>
   <data name="Sleep" xml:space="preserve"><value>Sleep</value></data>
   <data name="Restart" xml:space="preserve"><value>Restart</value></data>
