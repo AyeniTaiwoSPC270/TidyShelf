@@ -308,8 +308,8 @@ Same method as Stage 1. Logic goes in `Tidyshelf.Core` with tests; screens in `T
 
 ### Task 19: Schedule and Pomodoro
 - **Produces:** `DateTime? Recurrence.Next(Event e, DateTime after)`; `PomodoroTimer(TimeProvider clock)` with Focus 25, Break 5.
-- [ ] Tests: daily, weekly and monthly recurrence including 31st and DST; timer phases with a fake clock; reminders missed while asleep fire once.
-- [ ] Calendar view, to-dos, Windows notifications. PC check.
+- [x] Tests: daily, weekly and monthly recurrence including 31st and DST; timer phases with a fake clock; reminders missed while asleep fire once.
+- [x] Calendar view, to-dos, Windows notifications. PC check.
 
 ### Task 20: Weather, quick tools bar, AI bar
 - [ ] Weather from Open-Meteo (no key; check its terms), city chosen by the user, cached 30 minutes. Test parsing from a saved sample and the offline state.

@@ -1,6 +1,7 @@
 using Tidyshelf.App.Tray;
 using Tidyshelf.App.Widgets;
 using Tidyshelf.Core.Model;
+using Tidyshelf.Core.Widgets;
 using Forms = System.Windows.Forms;
 
 namespace Tidyshelf.App;
@@ -15,12 +16,38 @@ internal partial class AppHost
     {
         Widgets = CreateWidgets().ToList();
         ShowWidgets();
+        // The timer and reminders run whether or not their widgets are showing.
+        _minute.Tick += (_, _) => CheckTimers();
+        _minute.Start();
+    }
+
+    private readonly System.Windows.Threading.DispatcherTimer _minute = new() { Interval = TimeSpan.FromSeconds(1) };
+
+    public PomodoroTimer Pomodoro { get; } = new();
+
+    private void CheckTimers()
+    {
+        if (Pomodoro.Tick())
+            _tray.Notify(Pomodoro.Phase == PomodoroPhase.Break ? L.T("Focus finished. Take a short break.") : L.T("Break over. Back to focus."));
+
+        var now = DateTime.Now;
+        var last = Boxes.State.RemindersCheckedAt ?? now;
+        var due = Recurrence.Due(Boxes.State.Events, last, now);
+        foreach (var e in due) _tray.Notify(L.F("Reminder: {0}", e.Title));
+        var save = due.Count > 0 || Boxes.State.RemindersCheckedAt == null || now - last > TimeSpan.FromMinutes(1);
+        if (due.Count > 0 || save)
+        {
+            Boxes.State.RemindersCheckedAt = now;
+            Boxes.Changed();
+        }
     }
 
     private IEnumerable<Widget> CreateWidgets()
     {
         yield return new ClockWidget(Boxes.State, Boxes.Changed);
         yield return new NotesWidget(Boxes.State, Boxes.Changed);
+        yield return new ScheduleWidget(Boxes.State, Boxes.Changed);
+        yield return new PomodoroWidget(Pomodoro);
     }
 
     public bool IsEnabled(string id) => Boxes.State.Widgets.TryGetValue(id, out var s) && s.Enabled;
@@ -58,6 +85,7 @@ internal partial class AppHost
 
     partial void StopFeatures()
     {
+        _minute.Stop();
         foreach (var window in _widgetWindows.Values) window.Close();
         _widgetWindows.Clear();
     }

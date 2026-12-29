@@ -19,7 +19,11 @@ public class SnapshotService(string folder, TimeProvider? clock = null)
 
     public Snapshot Create(AppState s, string name, SnapshotType type)
     {
+        // Bookkeeping that changes by itself must not create a new automatic snapshot.
+        var (checkedAt, known) = (s.RemindersCheckedAt, s.KnownDesktopItems);
+        (s.RemindersCheckedAt, s.KnownDesktopItems) = (null, []);
         var state = Json.Write(s);
+        (s.RemindersCheckedAt, s.KnownDesktopItems) = (checkedAt, known);
         if (type == SnapshotType.Auto)
         {
             var latest = List().FirstOrDefault(i => i.Type == SnapshotType.Auto);

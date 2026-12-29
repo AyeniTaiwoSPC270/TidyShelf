@@ -15,6 +15,8 @@ public partial class BoxManager
         State.Widgets = saved.Widgets;
         State.Notes = saved.Notes;
         State.ClockZones = saved.ClockZones;
+        State.Events = saved.Events;
+        State.Todos = saved.Todos;
         OnReplaced(saved);
         SaveNow();
         ApplyIconVisibility();

@@ -1,4 +1,5 @@
 using Tidyshelf.Core.Rules;
+using Tidyshelf.Core.Widgets;
 
 namespace Tidyshelf.Core.Model;
 
@@ -18,6 +19,10 @@ public class AppState
 
     /// <summary>Extra time zones shown by the clock, as system time zone ids.</summary>
     public List<string> ClockZones { get; set; } = [];
+
+    public List<Event> Events { get; set; } = [];
+    public List<Todo> Todos { get; set; } = [];
+    public DateTime? RemindersCheckedAt { get; set; }
 
     /// <summary>Desktop items seen before, so only genuinely new ones are announced.</summary>
     public List<string> KnownDesktopItems { get; set; } = [];
