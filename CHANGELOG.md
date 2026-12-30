@@ -1,5 +1,8 @@
 # Changes
 
+## 0.7.3
+- Point at an app on the dock to see its windows. Click one to switch to it, or close it from there.
+
 ## 0.7.2
 - The mouse pointer no longer stutters while Tidyshelf is busy drawing.
 

@@ -69,6 +69,7 @@ internal sealed class DockWindow : Window
         {
             _timer.Stop();
             InstalledApps.Changed -= AppsRead;
+            ClosePreview();
             if (_replaces) WindowsBar.Release(_handle);
         };
         _timer.Tick += (_, _) => Tick();
@@ -140,6 +141,7 @@ internal sealed class DockWindow : Window
         var full = FullScreen(front);
         _host.WatchKeys(!full);
         Visibility = full ? Visibility.Hidden : Visibility.Visible;
+        if (full) ClosePreview();
         if (_replaces) WindowsBar.KeepHidden();
         if (!full) Update();
     }
@@ -158,6 +160,7 @@ internal sealed class DockWindow : Window
         if (_dragging) return;
         var items = DockModel.Build(_host.Boxes.Settings.DockPins, InstalledApps.All, _open.List());
         var front = Front;
+        if (_preview is { } shown && !items.Any(i => i.Windows.Select(w => w.Handle).SequenceEqual(shown.Windows))) ClosePreview();
         _divider.Visibility = items.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         foreach (var gone in _icons.Keys.Where(id => items.All(i => !i.App.Id.Equals(id, StringComparison.OrdinalIgnoreCase))).ToList())
         {
@@ -280,6 +283,7 @@ internal sealed class DockWindow : Window
         private readonly Image _image;
         private DockItem _item;
         private Point? _pressed;
+        private readonly DispatcherTimer _hover = new() { Interval = TimeSpan.FromMilliseconds(400) };
 
         public DockIcon(DockWindow dock, AppEntry app)
         {
@@ -291,6 +295,10 @@ internal sealed class DockWindow : Window
             System.Windows.Automation.AutomationProperties.SetName(this, app.Name);
             MouseEnter += (_, _) => SetResourceReference(BackgroundProperty, "HoverFill");
             MouseLeave += (_, _) => Background = Brushes.Transparent;
+            _hover.Tick += (_, _) => { _hover.Stop(); if (IsMouseOver && _pressed == null) Ui.Safe(() => _dock.Preview(this, _item)); };
+            MouseEnter += (_, _) => _hover.Start();
+            MouseLeave += (_, _) => _hover.Stop();
+            PreviewMouseDown += (_, _) => { _hover.Stop(); _dock.ClosePreview(); };
             MouseLeftButtonDown += (_, e) => { _pressed = e.GetPosition(_dock); CaptureMouse(); };
             MouseMove += OnDrag;
             MouseLeftButtonUp += (_, _) => Release(run: true);
@@ -308,7 +316,8 @@ internal sealed class DockWindow : Window
             var active = item.Windows.Any(w => w.Handle == front);
             _mark.Width = item.Windows.Count == 0 ? 0 : active ? 18 : 5;
             _mark.Opacity = active ? 1 : 0.7;
-            ToolTip = item.Windows.Count == 1 ? item.Windows[0].Title : item.App.Name;
+            // An app with windows shows their pictures, which say more than its name.
+            ToolTip = item.Windows.Count == 0 ? item.App.Name : null;
         }
 
         private void OnDrag(object sender, MouseEventArgs e)
@@ -365,6 +374,27 @@ internal sealed class DockWindow : Window
                 menu.Items.Add(Entry(item.Windows.Count > 1 ? L.T("Close all windows") : L.T("Close"), () => { foreach (var window in item.Windows) Native.AskToClose(new IntPtr(window.Handle)); }));
             menu.IsOpen = true;
         }
+    }
+
+    private DockPreview? _preview;
+
+    private void Preview(FrameworkElement icon, DockItem item)
+    {
+        ClosePreview();
+        if (item.Windows.Count == 0 || _dragging) return;
+        _host.HideStart();
+        var middle = Left + icon.TranslatePoint(new Point(icon.ActualWidth / 2, 0), this).X;
+        var preview = new DockPreview(item.Windows, middle, Edge, () => icon.IsMouseOver, ClosePreview);
+        preview.Closed += (_, _) => { if (_preview == preview) _preview = null; };
+        _preview = preview;
+        preview.Show();
+    }
+
+    private void ClosePreview()
+    {
+        var open = _preview;
+        _preview = null;
+        open?.Close();
     }
 
     public void Refresh() => Update();

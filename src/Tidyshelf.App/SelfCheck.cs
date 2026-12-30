@@ -303,6 +303,24 @@ internal static class SelfCheck
             report.AppendLine("note: lowered box is " + Order());
             await Step("REAL lowered box is back on the desktop", () => { if (Native.GetWindowLongPtr(handle, Native.GwlpHwndParent) == IntPtr.Zero || (Native.GetWindowLongPtr(handle, Native.GwlExStyle).ToInt64() & 8) != 0) throw new InvalidDataException(Order()); });
             await Step("REAL picture afterwards", () => Picture("after"));
+
+            // A window of one colour, so that the dock's picture of it can be told from anything else.
+            var coloured = new Window { Title = "Preview colour", Width = 400, Height = 260, Left = 60, Top = 60, Background = Brushes.Magenta, ShowActivated = false };
+            coloured.Show();
+            var shown = new Core.Desktop.OpenWindow(new System.Windows.Interop.WindowInteropHelper(coloured).Handle.ToInt64(), coloured.Title, "", null);
+            DockPreview? pictures = null;
+            await Step("REAL dock window preview", () => { pictures = new DockPreview([shown], SystemParameters.PrimaryScreenWidth - 200, SystemParameters.PrimaryScreenHeight - 120, () => true, () => { }); pictures.Show(); });
+            await Task.Delay(1000);
+            await Step("REAL picture of the window preview", () => Picture("windows"));
+            await Step("REAL dock preview shows the window", () =>
+            {
+                var at = pictures!.FirstPicture;
+                using var dot = new System.Drawing.Bitmap(1, 1);
+                using (var graphics = System.Drawing.Graphics.FromImage(dot)) graphics.CopyFromScreen((int)at.X, (int)at.Y, 0, 0, new System.Drawing.Size(1, 1));
+                var colour = dot.GetPixel(0, 0);
+                if (colour.R < 200 || colour.G > 60 || colour.B < 200) throw new InvalidDataException($"The colour there is {colour.R},{colour.G},{colour.B}.");
+            });
+            await Step("REAL dock preview closes", () => { pictures!.Close(); coloured.Close(); });
         }
 
         report.AppendLine(failures == 0 ? "RESULT: every screen opened" : $"RESULT: {failures} failure(s)");
