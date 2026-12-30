@@ -1,5 +1,8 @@
 # Changes
 
+## 0.7.2
+- The mouse pointer no longer stutters while Tidyshelf is busy drawing.
+
 ## 0.7.1
 - Fixed an error box ("Could not find a part of the path") on the very first start.
 

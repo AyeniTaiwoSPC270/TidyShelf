@@ -56,7 +56,7 @@ jobs:
         if: always()
         shell: pwsh
         run: |
-          $runs = "none", "pdf", "tone", "playing", "both" | ForEach-Object {
+          $runs = "none", "pdf", "tone", "playing", "both", "mouse" | ForEach-Object {
             $run = Start-Process "$env:RUNNER_TEMP\check\Tidyshelf.App.exe" "--exit-check $_" -PassThru
             $null = $run.Handle
             [pscustomobject]@{ Part = $_; Run = $run }

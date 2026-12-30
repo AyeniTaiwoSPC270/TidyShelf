@@ -9,6 +9,7 @@ internal static class ExitCheck
 {
     public static async Task Run(Application app, string part)
     {
+        var code = 0;
         var folder = Directory.CreateTempSubdirectory("tidyshelf-exit-").FullName;
         try
         {
@@ -27,15 +28,45 @@ internal static class ExitCheck
                 if (part == "both") await Ask();
             }
             if (part == "playing") await Ask();
+            if (part == "mouse") code = await Mouse();
             await Task.Delay(500);
         }
-        finally { app.Shutdown(); }
+        finally { app.Shutdown(code); }
 
         static async Task Ask()
         {
             var playing = new NowPlaying();
             for (var i = 0; i < 5; i++) { await playing.Read(); await Task.Delay(300); }
         }
+    }
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern void mouse_event(uint flags, int x, int y, uint data, IntPtr extra);
+
+    /// <summary>The pointer must keep moving while the app is busy, or the whole PC seems to stutter.</summary>
+    private static async Task<int> Mouse()
+    {
+        using var clicks = new DesktopClicks();
+        await Task.Delay(500);
+        var slowest = Task.Run(async () =>
+        {
+            await Task.Delay(300);
+            var longest = 0L;
+            for (var i = 0; i < 5; i++)
+            {
+                var before = System.Windows.Forms.Cursor.Position;
+                var clock = System.Diagnostics.Stopwatch.StartNew();
+                mouse_event(1 /* move */, i % 2 == 0 ? 20 : -20, 0, 0, IntPtr.Zero);
+                while (System.Windows.Forms.Cursor.Position == before && clock.ElapsedMilliseconds < 3000) await Task.Delay(1);
+                longest = Math.Max(longest, clock.ElapsedMilliseconds);
+                await Task.Delay(50);
+            }
+            return longest;
+        });
+        // Stands for a slow piece of drawing on the interface thread.
+        Thread.Sleep(3000);
+        var took = await slowest;
+        File.WriteAllText(Path.Combine(AppContext.BaseDirectory, "mouse-check.txt"), $"The pointer took {took} ms at most.\n");
+        return took < 100 ? 0 : 1;
     }
 
     /// <summary>Plays a quiet tone with a title, as a music app would.</summary>

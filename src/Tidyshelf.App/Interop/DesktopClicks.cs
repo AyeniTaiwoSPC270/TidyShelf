@@ -22,7 +22,8 @@ public sealed class DesktopClicks : IDisposable
     [DllImport("user32.dll")] private static extern uint GetDoubleClickTime();
 
     private readonly HookProc _proc;
-    private readonly IntPtr _hook;
+    private IntPtr _hook;
+    private Dispatcher? _thread;
     private readonly Dispatcher _dispatcher = Dispatcher.CurrentDispatcher;
     private Point? _down;
     private Point _lastClick;
@@ -34,7 +35,20 @@ public sealed class DesktopClicks : IDisposable
     public DesktopClicks()
     {
         _proc = Hook;
-        _hook = SetWindowsHookEx(14 /* WH_MOUSE_LL */, _proc, GetModuleHandle(null), 0);
+        // Windows holds every movement of the pointer until this has seen it, so it has a thread of its own
+        // that is never busy. On the interface thread the whole PC stuttered whenever something was drawn.
+        var ready = new ManualResetEventSlim();
+        var thread = new Thread(() =>
+        {
+            _hook = SetWindowsHookEx(14 /* WH_MOUSE_LL */, _proc, GetModuleHandle(null), 0);
+            _thread = Dispatcher.CurrentDispatcher;
+            ready.Set();
+            Dispatcher.Run();
+            UnhookWindowsHookEx(_hook);
+        }) { IsBackground = true, Name = "Mouse" };
+        thread.SetApartmentState(ApartmentState.STA);
+        thread.Start();
+        ready.Wait();
     }
 
     private IntPtr Hook(int code, IntPtr w, IntPtr l)
@@ -103,5 +117,5 @@ public sealed class DesktopClicks : IDisposable
         return ClassOf(window) == "SysListView32" && SendMessage(window, 0x1032 /* LVM_GETSELECTEDCOUNT */, IntPtr.Zero, IntPtr.Zero) != IntPtr.Zero;
     }
 
-    public void Dispose() => UnhookWindowsHookEx(_hook);
+    public void Dispose() => _thread?.InvokeShutdown();
 }

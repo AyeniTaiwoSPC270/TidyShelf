@@ -60,10 +60,11 @@ internal static class DesktopBackdrop
             // Every fifth look also checks that the screen still agrees with the picture.
             if (now == _made && ++_ticks % 5 != 0) return;
             if (Moving) { _made = now; Use(null, null); return; }
-            if (now == _made && (_shot == null || Agrees(_shot) != false)) return;
+            // Comparing copies the whole screen, so it happens away from the thread that draws.
+            if (now == _made && (_shot == null || await Matches(_shot) != false)) return;
 
             var shot = Compose();
-            if (shot != null && Agrees(shot) == false) shot = Photograph() is { } photo && Agrees(photo) == true ? photo : null;
+            if (shot != null && await Matches(shot) == false) shot = Photograph() is { } photo && await Matches(photo) == true ? photo : null;
             var same = now == _made && shot == null && Current == null;
             _made = now;
             if (same) return;
@@ -75,6 +76,8 @@ internal static class DesktopBackdrop
             or InvalidOperationException or System.ComponentModel.Win32Exception or NotImplementedException or OutOfMemoryException) { }
         finally { _busy = false; }
     }
+
+    private static Task<bool?> Matches(Shot shot) => Task.Run(() => Agrees(shot));
 
     private static void Use(Shot? shot, GlassBackdrop? ready)
     {
