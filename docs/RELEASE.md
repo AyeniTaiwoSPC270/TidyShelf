@@ -1,6 +1,6 @@
 Tidyshelf puts your messy desktop into tidy glass boxes. Free, open source, no ads, no account, no telemetry.
 
-**New in 0.7.2:** the mouse pointer no longer freezes while Tidyshelf is busy drawing.
+**New in 0.7.3:** point at an app on the dock to see its windows, and the mouse pointer no longer freezes while Tidyshelf is busy drawing.
 
 This is an early release. Please [report what goes wrong](https://github.com/AyeniTaiwoSPC270/TidyShelf/issues).
 
